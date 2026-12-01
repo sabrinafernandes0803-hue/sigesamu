@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar Localização | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-registro-localizacao">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container navegacao">
+
+            <a class="marca" th:href="@{/}">
+                <img class="logo-sigesamu"
+                     th:src="@{/img/logo_sigesamu.png}"
+                     alt="Logo SIGESAMU">
+
+                <div class="marca-texto">
+                    <strong>SIGESAMU</strong>
+                    <span>Sistema de Gestão do SAMU</span>
+                </div>
+            </a>
+
+            <nav class="menu menu-interno"
+                 aria-label="Navegação do sistema">
+
+                <a th:href="@{/}">
+                    Início
+                </a>
+
+                <a th:href="@{/pacientes/novo}">
+                    Cadastrar paciente
+                </a>
+
+                <a th:href="@{/pacientes}">
+                    Lista de pacientes
+                </a>
+
+                <a th:href="@{/ocorrencias/nova}">
+                    Nova ocorrência
+                </a>
+
+                <a th:href="@{/ocorrencias/listar}">
+                    Consultar ocorrências
+                </a>
+
+                <a th:href="@{/ocorrencias/classificacao}">
+                    Classificação
+                </a>
+
+                <a th:href="@{/ocorrencias/localizacao}"
+                   aria-current="page">
+                    Localização
+                </a>
+
+            </nav>
+
+            <!-- SAIR DO SISTEMA -->
+            <form class="form-sair"
+                  th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="botao-sair">
+                    Sair
+                </button>
+
+            </form>
+
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE OCORRÊNCIAS
+            </span>
+
+            <h1>Registrar Localização</h1>
+
+            <p>
+                Informe ou atualize o endereço do atendimento
+                da ocorrência selecionada.
+            </p>
+
+        </div>
+
+        <section class="painel-formulario painel-registro-endereco">
+
+            <!-- RESUMO DA OCORRÊNCIA -->
+            <div class="resumo-ocorrencia">
+
+                <div>
+                    <span>OCORRÊNCIA</span>
+
+                    <strong th:text="'Nº ' + ${ocorrencia.id}">
+                        Nº 1
+                    </strong>
+                </div>
+
+                <div>
+                    <span>SOLICITANTE</span>
+
+                    <strong th:text="${ocorrencia.solicitante}">
+                        Nome do solicitante
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- MENSAGEM DE ERRO -->
+            <div class="mensagem-endereco-erro"
+                 th:if="${param.erro}">
+                Não foi possível salvar a localização.
+                Verifique os campos obrigatórios.
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <form class="formulario-endereco"
+                  th:action="@{/ocorrencias/localizacao/salvar/{id}(id=${ocorrencia.id})}"
+                  method="post">
+
+                <h2>Endereço do Atendimento</h2>
+
+                <!-- CEP -->
+                <div class="campo-endereco">
+
+                    <label for="cep">
+                        CEP
+                    </label>
+
+                    <input type="text"
+                           id="cep"
+                           name="cep"
+                           maxlength="9"
+                           inputmode="numeric"
+                           autocomplete="postal-code"
+                           placeholder="00000-000"
+                           th:value="${ocorrencia.cep}">
+
+                    <small id="mensagemCep"
+                           role="status"
+                           aria-live="polite">
+                        Digite o CEP para buscar o endereço automaticamente.
+                    </small>
+
+                </div>
+
+                <!-- ENDEREÇO -->
+                <div class="campo-endereco">
+
+                    <label for="endereco">
+                        Endereço <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           id="endereco"
+                           name="endereco"
+                           maxlength="200"
+                           placeholder="Rua, avenida ou estrada"
+                           th:value="${ocorrencia.endereco}"
+                           required>
+
+                </div>
+
+                <!-- CAMPOS EM GRADE -->
+                <div class="grade-endereco">
+
+                    <!-- NÚMERO -->
+                    <div class="campo-endereco">
+
+                        <label for="numero">
+                            Número
+                        </label>
+
+                        <input type="text"
+                               id="numero"
+                               name="numero"
+                               maxlength="20"
+                               placeholder="Ex.: 125"
+                               th:value="${ocorrencia.numero}">
+
+                    </div>
+
+                    <!-- BAIRRO -->
+                    <div class="campo-endereco">
+
+                        <label for="bairro">
+                            Bairro <span>*</span>
+                        </label>
+
+                        <input type="text"
+                               id="bairro"
+                               name="bairro"
+                               maxlength="100"
+                               placeholder="Nome do bairro"
+                               th:value="${ocorrencia.bairro}"
+                               required>
+
+                    </div>
+
+                    <!-- CIDADE -->
+                    <div class="campo-endereco">
+
+                        <label for="cidade">
+                            Cidade <span>*</span>
+                        </label>
+
+                        <input type="text"
+                               id="cidade"
+                               name="cidade"
+                               maxlength="100"
+                               placeholder="Nome da cidade"
+                               th:value="${ocorrencia.cidade}"
+                               required>
+
+                    </div>
+
+                    <!-- ESTADO -->
+                    <div class="campo-endereco">
+
+                        <label for="estado">
+                            Estado (UF) <span>*</span>
+                        </label>
+
+                        <input type="text"
+                               id="estado"
+                               name="estado"
+                               maxlength="2"
+                               placeholder="Ex.: SP"
+                               th:value="${ocorrencia.estado}"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- PONTO DE REFERÊNCIA -->
+                <div class="campo-endereco">
+
+                    <label for="pontoReferencia">
+                        Ponto de referência
+                    </label>
+
+                    <textarea id="pontoReferencia"
+                              name="pontoReferencia"
+                              maxlength="500"
+                              rows="4"
+                              placeholder="Ex.: Próximo à praça central"
+                              th:text="${ocorrencia.pontoReferencia}"></textarea>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="rodape-endereco">
+
+                    <a th:href="@{/ocorrencias/localizacao}"
+                       class="botao-endereco-cancelar">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="botao-endereco-salvar">
+                        Salvar Localização
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+
+    </footer>
+
+    <!-- BUSCA AUTOMÁTICA DE CEP -->
+    <script>
+        const campoCep = document.getElementById("cep");
+        const campoEndereco = document.getElementById("endereco");
+        const campoBairro = document.getElementById("bairro");
+        const campoCidade = document.getElementById("cidade");
+        const campoEstado = document.getElementById("estado");
+        const mensagemCep = document.getElementById("mensagemCep");
+
+        let ultimaConsulta = "";
+
+        async function buscarCep() {
+
+            const cep = campoCep.value.replace(/\D/g, "");
+
+            if (cep.length !== 8) {
+                mensagemCep.textContent =
+                    "Informe um CEP com 8 números.";
+                return;
+            }
+
+            if (cep === ultimaConsulta) {
+                return;
+            }
+
+            ultimaConsulta = cep;
+
+            mensagemCep.textContent =
+                "Buscando endereço...";
+
+            try {
+
+                const resposta = await fetch(
+                    "https://viacep.com.br/ws/" + cep + "/json/"
+                );
+
+                if (!resposta.ok) {
+                    throw new Error("Falha na consulta");
+                }
+
+                const dados = await resposta.json();
+
+                // Ignora resultados de CEPs alterados
+                if (campoCep.value.replace(/\D/g, "") !== cep) {
+                    return;
+                }
+
+                if (dados.erro) {
+                    ultimaConsulta = "";
+
+                    mensagemCep.textContent =
+                        "CEP não encontrado. Confira o número.";
+                    return;
+                }
+
+                campoEndereco.value = dados.logradouro || "";
+                campoBairro.value = dados.bairro || "";
+                campoCidade.value = dados.localidade || "";
+                campoEstado.value = dados.uf || "";
+
+                mensagemCep.textContent =
+                    "Endereço encontrado! Confira os dados.";
+
+                if (!campoEndereco.value) {
+                    campoEndereco.focus();
+                } else if (!campoBairro.value) {
+                    campoBairro.focus();
+                } else {
+                    document.getElementById("numero").focus();
+                }
+
+            } catch (erro) {
+
+                ultimaConsulta = "";
+
+                mensagemCep.textContent =
+                    "Não foi possível consultar o CEP. " +
+                    "Preencha o endereço manualmente.";
+            }
+        }
+
+        // Formatação automática do CEP
+        campoCep.addEventListener("input", function () {
+
+            let valor = this.value
+                .replace(/\D/g, "")
+                .slice(0, 8);
+
+            if (valor.length > 5) {
+                valor = valor.slice(0, 5) + "-" + valor.slice(5);
+            }
+
+            this.value = valor;
+
+            ultimaConsulta = "";
+
+            if (valor.replace(/\D/g, "").length === 8) {
+                buscarCep();
+            } else {
+                mensagemCep.textContent =
+                    "Digite o CEP para buscar o endereço.";
+            }
+        });
+
+        // Consulta ao sair do campo
+        campoCep.addEventListener("blur", buscarCep);
+    </script>
+
+</body>
+</html>

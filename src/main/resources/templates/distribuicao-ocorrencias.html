@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Distribuição de Ocorrências | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-distribuicao">
+
+    <!-- =====================================
+         CABEÇALHO DO SISTEMA
+         ===================================== -->
+
+    <header class="cabecalho">
+
+        <div class="container navegacao">
+
+            <!-- LOGO -->
+            <a class="marca" th:href="@{/}">
+
+                <img class="logo-sigesamu"
+                     th:src="@{/img/logo_sigesamu.png}"
+                     alt="Logo SIGESAMU">
+
+                <div class="marca-texto">
+                    <strong>SIGESAMU</strong>
+                    <span>Sistema de Gestão do SAMU</span>
+                </div>
+
+            </a>
+
+            <!-- MENU DE NAVEGAÇÃO -->
+            <nav class="menu menu-interno"
+                 aria-label="Navegação do sistema">
+
+                <a th:href="@{/}">
+                    Início
+                </a>
+
+                <a th:href="@{/pacientes/novo}">
+                    Cadastrar paciente
+                </a>
+
+                <a th:href="@{/pacientes}">
+                    Pacientes
+                </a>
+
+                <a th:href="@{/ocorrencias/nova}">
+                    Nova ocorrência
+                </a>
+
+                <a th:href="@{/ocorrencias/listar}">
+                    Ocorrências
+                </a>
+
+                <a th:href="@{/ocorrencias/classificacao}">
+                    Classificação
+                </a>
+
+                <a th:href="@{/ocorrencias/localizacao}">
+                    Localização
+                </a>
+
+                <a th:href="@{/equipes}">
+                    Equipes
+                </a>
+
+                <a th:href="@{/ambulancias}">
+                    Ambulâncias
+                </a>
+
+                <a th:href="@{/ocorrencias/distribuicao}"
+                   aria-current="page">
+                    Distribuição
+                </a>
+
+            </nav>
+
+            <!-- BOTÃO SAIR -->
+            <form class="form-sair"
+                  th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="botao-sair">
+                    Sair
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                CENTRAL DE REGULAÇÃO
+            </span>
+
+            <h1>Distribuição de Ocorrências</h1>
+
+            <p>
+                Gerencie a atribuição de equipes e ambulâncias
+                aos atendimentos cadastrados.
+            </p>
+
+        </div>
+
+        <!-- =====================================
+             MENSAGENS DO SISTEMA
+             ===================================== -->
+
+        <div class="alerta-distribuicao alerta-sucesso"
+             th:if="${param.sucesso}">
+
+            Ocorrência distribuída com sucesso!
+
+        </div>
+
+        <div class="alerta-distribuicao alerta-sucesso"
+             th:if="${param.finalizada}">
+
+            Atendimento finalizado com sucesso!
+            Equipe e ambulância liberadas.
+
+        </div>
+
+        <div class="alerta-distribuicao alerta-erro"
+             th:if="${param.erro}">
+
+            Não foi possível distribuir a ocorrência.
+            Verifique se o chamado foi classificado, possui localização, ainda não foi distribuído e se os recursos estão disponíveis.
+
+        </div>
+
+        <div class="alerta-distribuicao alerta-erro"
+             th:if="${param.erroFinalizar}">
+
+            Não foi possível finalizar o atendimento.
+
+        </div>
+
+
+        <!-- =====================================
+             FORMULÁRIO DE DISTRIBUIÇÃO
+             ===================================== -->
+
+        <section class="painel-formulario cartao-distribuicao">
+
+            <div class="titulo-secao-distribuicao">
+
+                <h2>Nova Distribuição</h2>
+
+                <p>
+                    Selecione uma ocorrência, uma equipe e
+                    uma ambulância para realizar o atendimento.
+                </p>
+
+            </div>
+
+            <form th:action="@{/ocorrencias/distribuicao/salvar}"
+                  method="post"
+                  class="formulario-distribuicao">
+
+                <!-- OCORRÊNCIA -->
+                <div class="campo-distribuicao">
+
+                    <label for="ocorrenciaId">
+                        Ocorrência *
+                    </label>
+
+                    <select id="ocorrenciaId"
+                            name="ocorrenciaId"
+                            required>
+
+                        <option value="">
+                            Selecione uma ocorrência
+                        </option>
+
+                        <option th:each="ocorrencia : ${ocorrencias}"
+                                th:value="${ocorrencia.id}"
+                                th:text="|#${ocorrencia.id} - ${ocorrencia.solicitante} - ${ocorrencia.tipoOcorrencia} - ${ocorrencia.prioridade} - ${ocorrencia.cidade}|">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- EQUIPE E AMBULÂNCIA -->
+                <div class="grade-distribuicao">
+
+                    <!-- EQUIPE -->
+                    <div class="campo-distribuicao">
+
+                        <label for="equipeId">
+                            Equipe disponível *
+                        </label>
+
+                        <select id="equipeId"
+                                name="equipeId"
+                                required>
+
+                            <option value="">
+                                Selecione uma equipe
+                            </option>
+
+                            <option th:each="equipe : ${equipes}"
+                                    th:value="${equipe.id}"
+                                    th:text="${equipe.nome}">
+                            </option>
+
+                        </select>
+
+                        <small th:if="${#lists.isEmpty(equipes)}"
+                               class="aviso-indisponibilidade">
+                            Nenhuma equipe disponível.
+                        </small>
+
+                    </div>
+
+                    <!-- AMBULÂNCIA -->
+                    <div class="campo-distribuicao">
+
+                        <label for="ambulanciaId">
+                            Ambulância disponível *
+                        </label>
+
+                        <select id="ambulanciaId"
+                                name="ambulanciaId"
+                                required>
+
+                            <option value="">
+                                Selecione uma ambulância
+                            </option>
+
+                            <option th:each="ambulancia : ${ambulancias}"
+                                    th:value="${ambulancia.id}"
+                                    th:text="|${ambulancia.identificacao} - ${ambulancia.placa}|">
+                            </option>
+
+                        </select>
+
+                        <small th:if="${#lists.isEmpty(ambulancias)}"
+                               class="aviso-indisponibilidade">
+                            Nenhuma ambulância disponível.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- AVISO -->
+                <div class="aviso-recursos">
+
+                    <p>
+                        Ao confirmar a distribuição, a equipe
+                        e a ambulância ficarão ocupadas até
+                        a finalização do atendimento.
+                    </p>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="rodape-formulario-distribuicao">
+
+                    <a th:href="@{/ocorrencias/listar}"
+                       class="botao-distribuicao-voltar">
+                        Consultar Ocorrências
+                    </a>
+
+                    <button type="submit"
+                            class="botao-distribuir"
+                            th:disabled="${#lists.isEmpty(ocorrencias)
+                                or #lists.isEmpty(equipes)
+                                or #lists.isEmpty(ambulancias)}">
+                        Confirmar Distribuição
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- =====================================
+             HISTÓRICO DE DISTRIBUIÇÕES
+             ===================================== -->
+
+        <section class="painel-formulario cartao-distribuicao">
+
+            <div class="titulo-secao-distribuicao">
+
+                <h2>Histórico de Distribuições</h2>
+
+                <p>
+                    Consulte os atendimentos registrados
+                    e finalize aqueles que foram concluídos.
+                </p>
+
+            </div>
+
+            <!-- TABELA -->
+            <div class="rolagem-tabela-distribuicao">
+
+                <table class="tabela-distribuicao">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Ocorrência</th>
+                            <th>Equipe</th>
+                            <th>Ambulância</th>
+                            <th>Data e hora</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="distribuicao : ${distribuicoes}">
+
+                            <!-- ID -->
+                            <td th:text="${distribuicao.id}">
+                                1
+                            </td>
+
+                            <!-- OCORRÊNCIA -->
+                            <td th:text="|#${distribuicao.ocorrencia.id} - ${distribuicao.ocorrencia.solicitante}|">
+                                Ocorrência
+                            </td>
+
+                            <!-- EQUIPE -->
+                            <td th:text="${distribuicao.equipe.nome}">
+                                Equipe Alfa
+                            </td>
+
+                            <!-- AMBULÂNCIA -->
+                            <td th:text="${distribuicao.ambulancia.identificacao}">
+                                USA 01
+                            </td>
+
+                            <!-- DATA -->
+                            <td th:text="${#temporals.format(distribuicao.dataDistribuicao, 'dd/MM/yyyy HH:mm')}">
+                                01/01/2026 10:00
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+
+                                <span class="status-distribuicao"
+                                      th:classappend="${distribuicao.status == 'EM_ATENDIMENTO'
+                                          ? 'status-em-atendimento'
+                                          : 'status-finalizado'}"
+                                      th:text="${distribuicao.status == 'EM_ATENDIMENTO'
+                                          ? 'Em atendimento'
+                                          : 'Finalizado'}">
+
+                                    Em atendimento
+
+                                </span>
+
+                            </td>
+
+                            <!-- AÇÕES -->
+                            <td>
+
+                                <form th:if="${distribuicao.status == 'EM_ATENDIMENTO'}"
+                                      th:action="@{/ocorrencias/distribuicao/finalizar}"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="distribuicaoId"
+                                           th:value="${distribuicao.id}">
+
+                                    <button type="submit"
+                                            class="botao-finalizar"
+                                            onclick="return confirm('Deseja finalizar este atendimento?');">
+
+                                        Finalizar
+
+                                    </button>
+
+                                </form>
+
+                                <span th:if="${distribuicao.status != 'EM_ATENDIMENTO'}"
+                                      class="texto-concluido">
+                                    Concluído
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- SEM REGISTROS -->
+                        <tr th:if="${#lists.isEmpty(distribuicoes)}">
+
+                            <td colspan="7"
+                                class="tabela-vazia">
+                                Nenhuma distribuição registrada.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

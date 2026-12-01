@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestão de Hospitais | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-hospitais">
+
+    <!-- MENU REUTILIZÁVEL -->
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                REDE HOSPITALAR REGIONAL
+            </span>
+
+            <h1>Gestão de Hospitais</h1>
+
+            <p>
+                Cadastre e consulte hospitais de referência
+                de Itapetininga e municípios da região.
+            </p>
+        </div>
+
+        <!-- MENSAGENS -->
+        <div class="mensagem-sucesso"
+             th:if="${param.sucesso}">
+            Hospital cadastrado com sucesso!
+        </div>
+
+        <div class="mensagem-sucesso"
+             th:if="${param.atualizado}">
+            Hospital atualizado com sucesso!
+        </div>
+
+        <div class="mensagem-sucesso"
+             th:if="${param.statusAtualizado}">
+            Status do hospital atualizado!
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.erro}">
+            Não foi possível cadastrar o hospital.
+            Confira os campos e possíveis duplicações.
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.erroStatus}">
+            Não foi possível alterar o status.
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.naoEncontrado}">
+            Hospital não encontrado.
+        </div>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <section class="painel-formulario painel-hospitais">
+
+            <h2>Cadastrar Hospital</h2>
+
+            <form class="formulario-hospitais"
+                  th:action="@{/hospitais/salvar}"
+                  th:object="${hospital}"
+                  method="post">
+
+                <div class="grade-hospitais">
+
+                    <div class="campo-hospital">
+                        <label for="nome">
+                            Nome do Hospital *
+                        </label>
+
+                        <input type="text"
+                               id="nome"
+                               th:field="*{nome}"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="campo-hospital">
+                        <label for="cidade">
+                            Cidade *
+                        </label>
+
+                        <input type="text"
+                               id="cidade"
+                               th:field="*{cidade}"
+                               maxlength="100"
+                               placeholder="Ex.: Itapetininga"
+                               required>
+                    </div>
+
+                    <div class="campo-hospital campo-largo">
+                        <label for="endereco">
+                            Endereço *
+                        </label>
+
+                        <input type="text"
+                               id="endereco"
+                               th:field="*{endereco}"
+                               maxlength="250"
+                               placeholder="Rua, número e bairro"
+                               required>
+                    </div>
+
+                    <div class="campo-hospital">
+                        <label for="telefone">
+                            Telefone
+                        </label>
+
+                        <input type="tel"
+                               id="telefone"
+                               th:field="*{telefone}"
+                               maxlength="30"
+                               placeholder="(15) 0000-0000">
+                    </div>
+
+                    <div class="campo-hospital">
+                        <label for="tipoAtendimento">
+                            Tipo de Atendimento
+                        </label>
+
+                        <select id="tipoAtendimento"
+                                th:field="*{tipoAtendimento}">
+
+                            <option value="">
+                                Selecione
+                            </option>
+
+                            <option value="SUS">SUS</option>
+
+                            <option value="CONVENIO/PARTICULAR">
+                                Convênio / Particular
+                            </option>
+
+                            <option value="SUS/CONVENIO">
+                                SUS / Convênio
+                            </option>
+
+                            <option value="A CONFIRMAR">
+                                A confirmar
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="acoes-hospitais">
+
+                    <a th:href="@{/painel}"
+                       class="botao botao-secundario">
+                        Voltar ao Painel
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Cadastrar Hospital
+                    </button>
+
+                </div>
+
+            <div class="form-row">
+                <div class="form-group"><label for="latitude">Latitude (opcional)</label><input id="latitude" type="number" step="any" min="-90" max="90" th:field="*{latitude}"></div>
+                <div class="form-group"><label for="longitude">Longitude (opcional)</label><input id="longitude" type="number" step="any" min="-180" max="180" th:field="*{longitude}"></div>
+            </div>
+            </form>
+        </section>
+
+        <!-- LISTAGEM DE HOSPITAIS -->
+        <section class="painel-formulario painel-hospitais">
+
+            <div class="topo-lista-hospitais">
+
+                <h2>Hospitais Cadastrados</h2>
+
+                <span>
+                    Total:
+                    <strong th:text="${#lists.size(hospitais)}">
+                        0
+                    </strong>
+                </span>
+
+            </div>
+
+            <!-- FILTRO LOCAL PELO NOME OU CIDADE -->
+            <div class="campo-hospital campo-filtro-hospital">
+
+                <label for="pesquisarHospital">
+                    Pesquisar hospital ou cidade
+                </label>
+
+                <input type="search"
+                       id="pesquisarHospital"
+                       placeholder="Digite um nome ou município"
+                       oninput="filtrarHospitais()">
+
+            </div>
+
+            <div class="tabela-hospitais-rolagem">
+
+                <table class="tabela-hospitais">
+
+                    <thead>
+                        <tr>
+                            <th>Hospital</th>
+                            <th>Cidade</th>
+                            <th>Endereço</th>
+                            <th>Telefone</th>
+                            <th>Atendimento</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaHospitais">
+
+                        <tr th:each="h : ${hospitais}">
+
+                            <td th:text="${h.nome}"></td>
+
+                            <td th:text="${h.cidade}"></td>
+
+                            <td th:text="${h.endereco}"></td>
+
+                            <td th:text="${h.telefone}"></td>
+
+                            <td th:text="${h.tipoAtendimento}"></td>
+
+                            <td>
+                                <span class="status-hospital"
+                                      th:classappend="${h.ativo
+                                          ? ' hospital-ativo'
+                                          : ' hospital-inativo'}"
+                                      th:text="${h.ativo
+                                          ? 'Ativo'
+                                          : 'Inativo'}">
+                                    Ativo
+                                </span>
+                            </td>
+
+                            <td class="acoes-tabela-hospital">
+
+                                <a class="botao-editar-hospital"
+                                   th:href="@{/hospitais/editar/{id}(id=${h.id})}">
+                                    Editar
+                                </a>
+
+                                <form th:action="@{/hospitais/status}"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${h.id}">
+
+                                    <input type="hidden"
+                                           name="ativo"
+                                           th:value="${!h.ativo}">
+
+                                    <button type="submit"
+                                            class="botao-status-hospital"
+                                            th:text="${h.ativo
+                                                ? 'Desativar'
+                                                : 'Ativar'}">
+                                        Desativar
+                                    </button>
+                                </form>
+
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(hospitais)}">
+                            <td colspan="7">
+                                Nenhum hospital cadastrado.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <p class="aviso-demonstracao">
+            Cadastro acadêmico de unidades hospitalares.
+            A presença de um hospital nesta lista não indica
+            disponibilidade de leitos ou autorização
+            de encaminhamento.
+        </p>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+    </footer>
+
+    <script>
+        function filtrarHospitais() {
+            const texto = document
+                .getElementById("pesquisarHospital")
+                .value
+                .toLocaleLowerCase("pt-BR");
+
+            const linhas = document.querySelectorAll(
+                "#listaHospitais tr"
+            );
+
+            linhas.forEach(linha => {
+                const conteudo = linha.textContent
+                    .toLocaleLowerCase("pt-BR");
+
+                linha.style.display =
+                    conteudo.includes(texto) ? "" : "none";
+            });
+        }
+    </script>
+
+</body>
+</html>

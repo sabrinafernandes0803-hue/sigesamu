@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Histórico de Atendimentos | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-historico">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container navegacao">
+
+            <a class="marca" th:href="@{/}">
+                <img class="logo-sigesamu"
+                     th:src="@{/img/logo_sigesamu.png}"
+                     alt="Logo SIGESAMU">
+
+                <div class="marca-texto">
+                    <strong>SIGESAMU</strong>
+                    <span>Sistema de Gestão do SAMU</span>
+                </div>
+            </a>
+
+            <!-- MENU -->
+            <nav class="menu menu-interno"
+                 aria-label="Navegação do sistema">
+
+                <a th:href="@{/}">Início</a>
+
+                <a th:href="@{/pacientes}">
+                    Pacientes
+                </a>
+
+                <a th:href="@{/ocorrencias/listar}">
+                    Ocorrências
+                </a>
+
+                <a th:href="@{/ocorrencias/classificacao}">
+                    Classificação
+                </a>
+
+                <a th:href="@{/ocorrencias/localizacao}">
+                    Localização
+                </a>
+
+                <a th:href="@{/equipes}">
+                    Equipes
+                </a>
+
+                <a th:href="@{/ambulancias}">
+                    Ambulâncias
+                </a>
+
+                <a th:href="@{/ocorrencias/distribuicao}">
+                    Distribuição
+                </a>
+
+                <a th:href="@{/ocorrencias/acompanhamento}">
+                    Acompanhamento
+                </a>
+
+                <a th:href="@{/ocorrencias/historico}"
+                   aria-current="page">
+                    Histórico
+                </a>
+              
+
+            </nav>
+
+            <!-- LOGOUT -->
+            <form class="form-sair"
+                  th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit" class="botao-sair">
+                    Sair
+                </button>
+
+            </form>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE ATENDIMENTOS
+            </span>
+
+            <h1>Histórico de Atendimentos</h1>
+
+            <p>
+                Consulte as distribuições registradas,
+                identifique os recursos utilizados e
+                pesquise atendimentos anteriores.
+            </p>
+
+        </div>
+
+        <!-- INDICADORES -->
+        <section class="indicadores-historico"
+                 aria-label="Resumo dos atendimentos">
+
+            <article class="indicador-historico">
+                <p>Total de distribuições</p>
+
+                <strong th:text="${total}">0</strong>
+            </article>
+
+            <article class="indicador-historico">
+                <p>Em atendimento</p>
+
+                <strong th:text="${emAtendimento}">0</strong>
+            </article>
+
+            <article class="indicador-historico">
+                <p>Finalizados</p>
+
+                <strong th:text="${finalizados}">0</strong>
+            </article>
+
+        </section>
+
+        <!-- FILTROS -->
+        <section class="painel-formulario painel-historico">
+
+            <h2>Pesquisar Histórico</h2>
+
+            <p class="descricao-historico">
+                Utilize os campos abaixo para consultar
+                os atendimentos registrados.
+            </p>
+
+            <form th:action="@{/ocorrencias/historico}"
+                  method="get"
+                  class="formulario-historico">
+
+                <div class="campo-historico">
+
+                    <label for="pesquisa">
+                        Número da ocorrência ou solicitante
+                    </label>
+
+                    <input type="text"
+                           id="pesquisa"
+                           name="pesquisa"
+                           th:value="${pesquisa}"
+                           placeholder="Ex.: 15 ou nome do solicitante">
+
+                </div>
+
+                <div class="grade-historico">
+
+                    <div class="campo-historico">
+
+                        <label for="status">
+                            Status
+                        </label>
+
+                        <select id="status" name="status">
+
+                            <option value="">
+                                Todos
+                            </option>
+
+                            <option value="EM_ATENDIMENTO"
+                                    th:selected="${statusSelecionado == 'EM_ATENDIMENTO'}">
+                                Em atendimento
+                            </option>
+
+                            <option value="FINALIZADO"
+                                    th:selected="${statusSelecionado == 'FINALIZADO'}">
+                                Finalizado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo-historico">
+
+                        <label for="dataInicio">
+                            Data inicial
+                        </label>
+
+                        <input type="date"
+                               id="dataInicio"
+                               name="dataInicio"
+                               th:value="${dataInicio}">
+
+                    </div>
+
+                    <div class="campo-historico">
+
+                        <label for="dataFim">
+                            Data final
+                        </label>
+
+                        <input type="date"
+                               id="dataFim"
+                               name="dataFim"
+                               th:value="${dataFim}">
+
+                    </div>
+
+                </div>
+
+                <div class="acoes-historico">
+
+                    <a th:href="@{/ocorrencias/historico}"
+                       class="botao-historico-voltar">
+                        Limpar Filtros
+                    </a>
+
+                    <button type="submit"
+                            class="botao-historico-pesquisar">
+                        Pesquisar Histórico
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- RESULTADOS -->
+        <section class="painel-formulario painel-historico">
+
+            <div class="topo-historico">
+
+                <div>
+                    <h2>Atendimentos Registrados</h2>
+
+                    <p class="descricao-historico">
+                        <strong th:text="${totalFiltrado}">0</strong>
+                        resultado(s) encontrado(s).
+                    </p>
+                </div>
+
+                <a th:href="@{/ocorrencias/acompanhamento}"
+                   class="botao-historico-voltar">
+                    Ver Acompanhamento
+                </a>
+
+            </div>
+
+            <div class="tabela-historico-rolagem">
+
+                <table class="tabela-historico">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ocorrência</th>
+                            <th>Solicitante</th>
+                            <th>Prioridade</th>
+                            <th>Equipe</th>
+                            <th>Ambulância</th>
+                            <th>Data da distribuição</th>
+                            <th>Status</th>
+                            <th>Encerramento</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="d : ${distribuicoes}">
+
+                            <td th:text="${d.id}">
+                                1
+                            </td>
+
+                            <td th:text="|#${d.ocorrencia.id}|">
+                                #1
+                            </td>
+
+                            <td th:text="${d.ocorrencia.solicitante}">
+                                Solicitante
+                            </td>
+
+                            <td>
+                                <span class="prioridade-historico"
+                                      th:classappend="${d.ocorrencia.prioridade != null
+                                          ? ' prioridade-' + #strings.toLowerCase(d.ocorrencia.prioridade)
+                                          : ''}"
+                                      th:text="${d.ocorrencia.prioridade != null
+                                          ? d.ocorrencia.prioridade
+                                          : 'Não classificada'}">
+                                    Prioridade
+                                </span>
+                            </td>
+
+                            <td th:text="${d.equipe.nome}">
+                                Equipe Alfa
+                            </td>
+
+                            <td th:text="${d.ambulancia.identificacao}">
+                                USA 01
+                            </td>
+
+                            <td th:text="${d.dataDistribuicao != null
+                                ? #temporals.format(d.dataDistribuicao, 'dd/MM/yyyy HH:mm')
+                                : 'Não informado'}">
+                                01/01/2026 10:00
+                            </td>
+
+                            <td>
+                                <span class="status-historico"
+                                      th:classappend="${d.status == 'EM_ATENDIMENTO'
+                                          ? ' status-historico-ativo'
+                                          : ' status-historico-finalizado'}"
+                                      th:text="${d.status == 'EM_ATENDIMENTO'
+                                          ? 'Em atendimento'
+                                          : (d.status == 'FINALIZADO'
+                                          ? 'Finalizado'
+                                          : d.status)}">
+                                    Finalizado
+                                </span><p th:text="${d.etapa}"></p>
+                            </td>
+                            <td th:text="${d.dataEncerramento == null ? '-' : #temporals.format(d.dataEncerramento, 'dd/MM/yyyy HH:mm')}"></td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(distribuicoes)}">
+
+                            <td colspan="9"
+                                class="historico-vazio">
+                                Nenhum atendimento encontrado
+                                com os filtros selecionados.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- NAVEGAÇÃO -->
+            <div class="acoes-historico">
+
+                <a th:href="@{/ocorrencias/distribuicao}"
+                   class="botao-historico-voltar">
+                    Voltar para Distribuição
+                </a>
+
+                <a th:href="@{/ocorrencias/acompanhamento}"
+                   class="botao-historico-pesquisar">
+                    Acompanhar Atendimentos
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+           
+        </div>
+    </footer>
+
+</body>
+</html>

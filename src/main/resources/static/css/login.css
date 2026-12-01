@@ -1,0 +1,129 @@
+
+:root {
+    --vermelho: #d3080c;
+    --vermelho-botao: #bb0609;
+    --vermelho-hover: #990003;
+    --branco: #ffffff;
+    --texto: #333333;
+    --cinza: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.login-page {
+    background-color: var(--vermelho);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--branco);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.logo-img {
+    max-width: 180px;
+    max-height: 140px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.system-title {
+    color: var(--vermelho);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.welcome-text {
+    color: var(--cinza);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    color: var(--texto);
+    font-size: 0.85rem;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 2px rgba(211, 8, 12, 0.15);
+}
+
+.btn-submit {
+    display: block;
+    margin: 12px 0 0 auto;
+    background-color: var(--vermelho-botao);
+    color: var(--branco);
+    border: none;
+    padding: 12px 26px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: var(--vermelho-hover);
+}
+
+.login-error,
+.login-success {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.login-error {
+    background: #fff1f1;
+    color: #a30000;
+}
+
+.login-success {
+    background: #eef7ee;
+    color: #27632b;
+}
+
+@media (max-width: 768px) {
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .btn-submit {
+        width: 100%;
+    }
+}

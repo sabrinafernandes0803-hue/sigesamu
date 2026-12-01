@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Ocorrência | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-editar-ocorrencia">
+
+    <!-- =====================================
+         MENU REUTILIZÁVEL DO SIGESAMU
+         ===================================== -->
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO DA PÁGINA -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE OCORRÊNCIAS
+            </span>
+
+            <h1>Editar Ocorrência</h1>
+
+            <p>
+                Atualize os dados do chamado selecionado.
+            </p>
+
+        </div>
+
+        <!-- =====================================
+             FORMULÁRIO DE EDIÇÃO
+             ===================================== -->
+
+        <section class="painel-formulario painel-editar-ocorrencia">
+
+            <div class="cabecalho-edicao">
+
+                <h2>
+                    Ocorrência
+                    <span th:text="|#${ocorrencia.id}|">#1</span>
+                </h2>
+
+                <span class="identificador-ocorrencia">
+                    Edição de registro
+                </span>
+
+            </div>
+
+            <form class="formulario formulario-editar-ocorrencia"
+                  th:action="@{/ocorrencias/atualizar/{id}(id=${ocorrencia.id})}"
+                  th:object="${ocorrencia}"
+                  method="post">
+
+                <!-- SOLICITANTE E TELEFONE -->
+                <div class="form-row">
+
+                    <div class="form-group w-50">
+
+                        <label for="solicitante">
+                            Solicitante *
+                        </label>
+
+                        <input type="text"
+                               id="solicitante"
+                               th:field="*{solicitante}"
+                               maxlength="150"
+                               placeholder="Nome do solicitante"
+                               required>
+
+                    </div>
+
+                    <div class="form-group w-50">
+
+                        <label for="telefone">
+                            Telefone *
+                        </label>
+
+                        <input type="tel"
+                               id="telefone"
+                               th:field="*{telefone}"
+                               maxlength="20"
+                               placeholder="(00) 00000-0000"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- DATA, HORA E TIPO -->
+                <div class="form-row">
+
+                    <div class="form-group w-50">
+
+                        <label for="dataHora">
+                            Data e Hora *
+                        </label>
+
+                        <input type="datetime-local"
+                               id="dataHora"
+                               th:field="*{dataHora}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group w-50">
+
+                        <label for="tipoOcorrencia">
+                            Tipo de Ocorrência *
+                        </label>
+
+                        <select id="tipoOcorrencia"
+                                th:field="*{tipoOcorrencia}"
+                                required>
+
+                            <option value="clinico">
+                                Clínico
+                            </option>
+
+                            <option value="trauma">
+                                Trauma
+                            </option>
+
+                            <option value="obstetrico">
+                                Obstétrico
+                            </option>
+
+                            <option value="psiquiatrico">
+                                Psiquiátrico
+                            </option>
+
+                            <option value="outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- DESCRIÇÃO -->
+                <div class="form-row">
+
+                    <div class="form-group w-full">
+
+                        <label for="descricao">
+                            Descrição da Ocorrência *
+                        </label>
+
+                        <textarea id="descricao"
+                                  th:field="*{descricao}"
+                                  rows="3"
+                                  placeholder="Descreva a ocorrência..."
+                                  required></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- =====================================
+                     BOTÕES DO FORMULÁRIO
+                     ===================================== -->
+
+                <div class="form-actions acoes-editar-ocorrencia">
+
+                    <a th:href="@{/ocorrencias/listar}"
+                       class="botao botao-secundario">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Salvar Alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- =====================================
+             NAVEGAÇÃO INFERIOR
+             ===================================== -->
+
+        <div class="navegacao-editar-ocorrencia">
+
+            <a th:href="@{/painel}"
+               class="botao botao-secundario">
+                Voltar ao Painel
+            </a>
+
+            <a th:href="@{/ocorrencias/listar}"
+               class="botao botao-secundario">
+                Consultar Ocorrências
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>

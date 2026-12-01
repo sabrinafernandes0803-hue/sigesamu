@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Paciente | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="pagina-interna pagina-pacientes">
+
+<header th:replace="~{fragments/menu :: cabecalhoInterno}">
+</header>
+
+<main class="container conteudo-interno conteudo-compacto">
+
+    <!-- TITULO -->
+
+    <div class="titulo-pagina titulo-pagina-compacto">
+
+        <span class="subtitulo">
+            GESTÃO DE PACIENTES
+        </span>
+
+        <h1 th:text="${paciente.id == null}
+                ? 'Cadastro de Paciente'
+                : 'Editar Paciente'">
+            Cadastro de Paciente
+        </h1>
+
+        <p>
+            Informe os dados do paciente para registrar
+            e acompanhar seus atendimentos.
+        </p>
+
+    </div>
+
+    <!-- MENSAGENS DE ERRO -->
+
+    <div th:if="${erro}"
+         class="mensagem-erro-pacientes"
+         role="alert"
+         th:text="${erro}">
+    </div>
+
+    <!-- FORMULARIO -->
+
+    <section class="painel-formulario painel-formulario-compacto">
+
+        <form class="formulario formulario-compacto"
+              th:action="@{/pacientes/salvar}"
+              th:object="${paciente}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <!-- NOME -->
+
+            <div class="form-row">
+
+                <div class="form-group w-full">
+
+                    <label for="nome">
+                        Nome Completo *
+                    </label>
+
+                    <input type="text"
+                           id="nome"
+                           th:field="*{nome}"
+                           maxlength="150"
+                           placeholder="Nome completo ou Não Identificado"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- CPF E CARTAO SUS -->
+
+            <div class="form-row">
+
+                <div class="form-group w-50">
+
+                    <label for="cpf">CPF</label>
+
+                    <input type="text"
+                           id="cpf"
+                           th:field="*{cpf}"
+                           maxlength="14"
+                           inputmode="numeric"
+                           placeholder="000.000.000-00">
+
+                    <small>
+                        Informe os 11 números do CPF, se disponível.
+                    </small>
+
+                </div>
+
+                <div class="form-group w-50">
+
+                    <label for="sus">
+                        Cartão SUS
+                    </label>
+
+                    <input type="text"
+                           id="sus"
+                           th:field="*{sus}"
+                           maxlength="20"
+                           inputmode="numeric"
+                           placeholder="Número do Cartão SUS">
+
+                    <small>
+                        Informe os 15 números, se disponível.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- DATA DE NASCIMENTO E SEXO -->
+
+            <div class="form-row">
+
+                <div class="form-group w-50">
+
+                    <label for="dataNascimento">
+                        Data de Nascimento
+                    </label>
+
+                    <input type="date"
+                           id="dataNascimento"
+                           th:field="*{dataNascimento}">
+
+                </div>
+
+                <div class="form-group w-50">
+
+                    <label for="sexo">
+                        Sexo *
+                    </label>
+
+                    <select id="sexo"
+                            th:field="*{sexo}"
+                            required>
+
+                        <option value="">
+                            Selecione...
+                        </option>
+
+                        <option value="M">
+                            Masculino
+                        </option>
+
+                        <option value="F">
+                            Feminino
+                        </option>
+
+                        <option value="O">
+                            Outro
+                        </option>
+
+                        <option value="I">
+                            Não informado
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- TELEFONE E OCORRENCIA -->
+
+            <div class="form-row">
+
+                <div class="form-group w-50">
+
+                    <label for="telefone">
+                        Telefone
+                    </label>
+
+                    <input type="tel"
+                           id="telefone"
+                           th:field="*{telefone}"
+                           maxlength="20"
+                           placeholder="(15) 99999-9999">
+
+                </div>
+
+                <div class="form-group w-50">
+
+                    <label for="ocorrenciaId">
+                        Adicionar ocorrência relacionada
+                    </label>
+
+                    <select id="ocorrenciaId"
+                            name="ocorrenciaId">
+
+                        <option value="">
+                            Não adicionar ocorrência
+                        </option>
+
+                        <option th:each="ocorrencia : ${ocorrencias}"
+                                th:value="${ocorrencia.id}"
+                                th:text="|#${ocorrencia.id} - ${ocorrencia.solicitante}|"
+                                th:disabled="${ocorrenciasVinculadas.contains(ocorrencia.id)}"
+                                th:selected="${ocorrenciaSelecionada != null
+                                    and ocorrenciaSelecionada == ocorrencia.id
+                                    and !ocorrenciasVinculadas.contains(ocorrencia.id)}">
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Os vínculos anteriores são preservados ao salvar.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- OCORRENCIAS JA VINCULADAS -->
+
+            <div class="form-row"
+                 th:if="${not #lists.isEmpty(ocorrenciasVinculadas)}">
+
+                <div class="form-group w-full">
+
+                    <label>
+                        Ocorrências vinculadas
+                    </label>
+
+                    <div>
+
+                        <span th:each="id, iter : ${ocorrenciasVinculadas}"
+                              th:text="|#${id}${iter.last ? '' : ', '}|">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ALERGIAS -->
+
+            <div class="form-row">
+
+                <div class="form-group w-full">
+
+                    <label for="alergias">
+                        Alergias / Condições Prévias
+                    </label>
+
+                    <input type="text"
+                           id="alergias"
+                           th:field="*{alergias}"
+                           maxlength="500"
+                           placeholder="Informe alergias conhecidas">
+
+                </div>
+
+            </div>
+
+            <!-- OBSERVACOES -->
+
+            <div class="form-row">
+
+                <div class="form-group w-full">
+
+                    <label for="observacoes">
+                        Observações Médicas
+                    </label>
+
+                    <textarea id="observacoes"
+                              th:field="*{observacoes}"
+                              maxlength="1000"
+                              rows="3"
+                              placeholder="Informações adicionais...">
+                    </textarea>
+
+                </div>
+
+            </div>
+
+            <!-- BOTOES -->
+
+            <div class="form-actions form-actions-compacto">
+
+                <a th:href="@{/pacientes}"
+                   class="btn-limpar">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="btn-salvar"
+                        th:text="${paciente.id == null}
+                            ? 'Salvar Paciente'
+                            : 'Atualizar Paciente'">
+                    Salvar Paciente
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="rodape">
+
+    <div class="container">
+
+        <strong>SIGESAMU</strong>
+
+        <p>Projeto acadêmico de gestão do SAMU.</p>
+
+    </div>
+
+</footer>
+
+<!-- VALIDACAO DA DATA E MASCARA DO CPF -->
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const cpf = document.getElementById("cpf");
+        const nascimento = document.getElementById("dataNascimento");
+
+        function formatarCpf(valor) {
+
+            valor = valor.replace(/\D/g, "").slice(0, 11);
+
+            valor = valor.replace(
+                /(\d{3})(\d)/,
+                "$1.$2"
+            );
+
+            valor = valor.replace(
+                /(\d{3})(\d)/,
+                "$1.$2"
+            );
+
+            valor = valor.replace(
+                /(\d{3})(\d{1,2})$/,
+                "$1-$2"
+            );
+
+            return valor;
+        }
+
+        if (cpf) {
+
+            cpf.addEventListener("input", function () {
+
+                cpf.value = formatarCpf(cpf.value);
+
+            });
+        }
+
+        if (nascimento) {
+
+            const hoje = new Date();
+
+            const ano = hoje.getFullYear();
+
+            const mes = String(
+                hoje.getMonth() + 1
+            ).padStart(2, "0");
+
+            const dia = String(
+                hoje.getDate()
+            ).padStart(2, "0");
+
+            nascimento.max = ano + "-" + mes + "-" + dia;
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciamento de Usuários | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-usuarios">
+
+    <!-- MENU REUTILIZÁVEL -->
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                ADMINISTRAÇÃO DO SISTEMA
+            </span>
+
+            <h1>Gerenciamento de Usuários</h1>
+
+            <p>
+                Cadastre, edite e gerencie
+                os usuários do SIGESAMU.
+            </p>
+
+        </div>
+
+        <!-- MENSAGENS -->
+        <div class="mensagem-sucesso"
+             th:if="${param.sucesso}">
+            Usuário cadastrado com sucesso!
+        </div>
+
+        <div class="mensagem-sucesso"
+             th:if="${param.atualizado}">
+            Dados do usuário atualizados com sucesso!
+        </div>
+
+        <div class="mensagem-sucesso"
+             th:if="${param.statusAtualizado}">
+            Status atualizado com sucesso!
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.erro}">
+            Não foi possível cadastrar o usuário.
+            Verifique os dados, a senha, o perfil e o e-mail.
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.erroStatus}">
+            Não foi possível alterar o status.
+            A própria conta ou o último administrador
+            pode estar protegido.
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.naoEncontrado}">
+            Usuário não encontrado.
+        </div>
+
+        <!-- CADASTRO -->
+        <section class="painel-formulario painel-usuarios">
+
+            <h2>Cadastrar Novo Usuário</h2>
+
+            <form th:action="@{/usuarios/salvar}"
+                  method="post"
+                  class="formulario-usuarios">
+
+                <div class="grade-usuarios">
+
+                    <div class="campo-usuario">
+                        <label for="nome">Nome completo *</label>
+
+                        <input type="text"
+                               id="nome"
+                               name="nome"
+                               maxlength="150"
+                               placeholder="Nome do usuário"
+                               required>
+                    </div>
+
+                    <div class="campo-usuario">
+                        <label for="email">E-mail *</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               maxlength="150"
+                               placeholder="usuario@exemplo.com"
+                               autocomplete="off"
+                               required>
+                    </div>
+
+                    <div class="campo-usuario">
+                        <label for="senha">Senha *</label>
+
+                        <input type="password"
+                               id="senha"
+                               name="senha"
+                               minlength="8"
+                               placeholder="Mínimo de 8 caracteres"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <div class="campo-usuario">
+                        <label for="perfil">Perfil *</label>
+
+                        <select id="perfil"
+                                name="perfil"
+                                required>
+
+                            <option value="ATENDENTE">
+                                Atendente
+                            </option>
+
+                            <option value="OPERADOR">
+                                Operador
+                            </option>
+
+                            <option value="ADMIN">
+                                Administrador
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <p class="observacao-usuarios">
+                    As senhas são protegidas com BCrypt.
+                    O e-mail do administrador original
+                    é reservado.
+                </p>
+
+                <div class="acoes-usuarios">
+
+                    <a th:href="@{/painel}"
+                       class="botao botao-secundario">
+                        Voltar ao Painel
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Cadastrar Usuário
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- LISTAGEM -->
+        <section class="painel-formulario painel-usuarios">
+
+            <h2>Usuários Cadastrados</h2>
+
+            <p class="descricao-usuarios">
+                Consulte os usuários registrados no MySQL.
+            </p>
+
+            <div class="tabela-usuarios-rolagem">
+
+                <table class="tabela-usuarios">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Perfil</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="usuario : ${usuarios}">
+
+                            <td th:text="${usuario.id}">
+                                1
+                            </td>
+
+                            <td th:text="${usuario.nome}">
+                                Nome
+                            </td>
+
+                            <td th:text="${usuario.email}">
+                                email@exemplo.com
+                            </td>
+
+                            <td>
+                                <span class="perfil-usuario"
+                                      th:text="${usuario.perfil == 'ADMIN'
+                                          ? 'Administrador'
+                                          : (usuario.perfil == 'OPERADOR'
+                                              ? 'Operador'
+                                              : 'Atendente')}">
+                                    Atendente
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="status-usuario"
+                                      th:classappend="${usuario.ativo
+                                          ? ' usuario-ativo'
+                                          : ' usuario-inativo'}"
+                                      th:text="${usuario.ativo
+                                          ? 'Ativo'
+                                          : 'Inativo'}">
+                                    Ativo
+                                </span>
+                            </td>
+
+                            <td class="coluna-acoes-usuario">
+
+                                <a class="botao-editar-usuario"
+                                   th:href="@{/usuarios/editar/{id}(id=${usuario.id})}">
+                                    Editar
+                                </a>
+
+                                <form th:action="@{/usuarios/status}"
+                                      method="post"
+                                      class="form-status-usuario">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${usuario.id}">
+
+                                    <input type="hidden"
+                                           name="ativo"
+                                           th:value="${!usuario.ativo}">
+
+                                    <button type="submit"
+                                            class="botao-status-usuario"
+                                            th:text="${usuario.ativo
+                                                ? 'Desativar'
+                                                : 'Ativar'}">
+                                        Desativar
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${usuarios == null
+                            or #lists.isEmpty(usuarios)}">
+
+                            <td colspan="6"
+                                class="sem-usuarios">
+                                Nenhum usuário cadastrado.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <p class="aviso-demonstracao">
+            Projeto acadêmico independente,
+            não oficial do SAMU.
+        </p>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+    </footer>
+
+</body>
+</html>

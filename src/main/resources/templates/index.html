@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SIGESAMU | Sistema de Gestão do SAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-institucional">
+
+    <!-- =====================================
+         CABEÇALHO
+         ===================================== -->
+
+    <header class="cabecalho">
+
+        <div class="container navegacao">
+
+            <!-- LOGO -->
+            <a class="marca" th:href="@{/}">
+
+                <img class="logo-sigesamu"
+                     th:src="@{/img/logo_sigesamu.png}"
+                     alt="Logo do SIGESAMU">
+
+                <div class="marca-texto">
+
+                    <strong>SIGESAMU</strong>
+
+                    <span>
+                        Sistema de Gestão do SAMU
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- ACESSO AO SISTEMA -->
+            <a class="botao-entrar"
+               th:href="@{/login}">
+                Entrar no sistema
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main>
+
+        <!-- =====================================
+             APRESENTAÇÃO
+             ===================================== -->
+
+        <section class="principal" id="inicio">
+
+            <div class="container principal-conteudo">
+
+                <div class="apresentacao">
+
+                    <span class="etiqueta">
+                        SISTEMA DE GESTÃO DE URGÊNCIA
+                    </span>
+
+                    <h1>
+                        Gestão integrada de
+                        <span>
+                            atendimentos de urgência.
+                        </span>
+                    </h1>
+
+                    <p>
+                        Atendimento voltado
+                        à organização das informações
+                        relacionadas ao atendimento móvel
+                        de urgência, contribuindo para
+                        o estudo dos processos operacionais
+                        e administrativos.
+                    </p>
+
+                </div>
+
+                <!-- IMAGEM -->
+                <div class="imagem-principal">
+
+                    <img th:src="@{/img/ambulancia.jpg}"
+                         alt="Ambulância de atendimento de urgência">
+
+                    <div class="imagem-legenda">
+
+                        <strong>
+                            ATENDIMENTO MÓVEL DE URGÊNCIA
+                        </strong>
+
+                        <span>
+                            Assistência e organização
+                            no atendimento às emergências.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             SOBRE O SIGESAMU
+             ===================================== -->
+
+        <section class="sobre secao" id="sobre">
+
+            <div class="container">
+
+                <span class="subtitulo">
+                    SOBRE O PROJETO
+                </span>
+
+                <h2>
+                    Conheça o SIGESAMU
+                </h2>
+
+                <p>
+                    O SIGESAMU é desenvolvido com o objetivo de
+                    demonstrar a aplicação da tecnologia
+                    da informação na gestão de serviços
+                    de atendimento móvel de urgência.
+                </p>
+
+                <p>
+                    O sistema reúne funcionalidades
+                    relacionadas ao cadastro de pacientes,
+                    registro de ocorrências, classificação
+                    de prioridades, gerenciamento de equipes,
+                    controle de ambulâncias e acompanhamento
+                    de atendimentos.
+                </p>
+
+                <p>
+                    A proposta é integrar essas informações
+                    em um ambiente digital organizado,
+                    permitindo compreender como sistemas
+                    informatizados podem apoiar processos
+                    administrativos e operacionais.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             INFORMAÇÕES SOBRE O SAMU
+             OCUPANDO TODA A LARGURA
+             ===================================== -->
+
+        <section class="secao-informativa" id="samu">
+
+            <div class="container">
+
+                <div class="conteudo-samu-direita"
+                     style="width: 100%; max-width: none; margin: 0;">
+
+                    <!-- TÍTULO E DESCRIÇÃO -->
+                    <div class="cabecalho-informativo"
+                         style="width: 100%; max-width: none; text-align: left;">
+
+                        <span class="subtitulo">
+                            SERVIÇO DE ATENDIMENTO MÓVEL DE URGÊNCIA
+                        </span>
+
+                        <p>
+                            Um serviço público essencial
+                            para o atendimento de situações
+                            de urgência e emergência.
+                        </p>
+
+                    </div>
+
+                    <!-- CARD INFORMATIVO -->
+                    <div class="informacoes-samu"
+                         style="display: block; width: 100%; max-width: none;">
+
+                        <article class="informacao-samu"
+                                 style="width: 100%; max-width: none; box-sizing: border-box;">
+
+                            <h3>
+                                Quando acionar o SIGESAMU?
+                            </h3>
+
+                            <p>
+                                O serviço deve ser acionado
+                                em situações de urgência ou
+                                emergência, acidentes graves
+                                e perda de consciência.
+                            </p>
+
+                            <p>
+                                O atendimento é solicitado
+                                gratuitamente pelo telefone ###.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             FUNCIONAMENTO DO ATENDIMENTO
+             ===================================== -->
+
+        <section class="funcionamento-samu secao"
+                 id="funcionamento">
+
+            <div class="container">
+
+                <div class="cabecalho-informativo">
+
+                    <span class="subtitulo">
+                        PROCESSO DE ATENDIMENTO
+                    </span>
+
+                    <h2>
+                        Como funciona o SIGESAMU?
+                    </h2>
+
+                    <p>
+                        O atendimento envolve etapas
+                        organizadas para oferecer
+                        uma resposta adequada às
+                        situações de urgência.
+                    </p>
+
+                </div>
+
+                <div class="etapas-samu">
+
+                    <!-- ETAPA 01 -->
+                    <article class="etapa-samu">
+
+                        <h3>
+                            Acionamento
+                        </h3>
+
+                        <p>
+                            A pessoa solicita atendimento
+                            pelo telefone gratuito ###,
+                            informando a localização
+                            e a situação apresentada.
+                        </p>
+
+                    </article>
+
+                    <!-- ETAPA 02 -->
+                    <article class="etapa-samu">
+
+                        <h3>
+                            Avaliação
+                        </h3>
+
+                        <p>
+                            A central de regulação
+                            analisa as informações
+                            e orienta o solicitante
+                            conforme a ocorrência.
+                        </p>
+
+                    </article>
+
+                    <!-- ETAPA 03 -->
+                    <article class="etapa-samu">
+
+                        <h3>
+                            Envio de Recursos
+                        </h3>
+
+                        <p>
+                            Quando necessário,
+                            uma equipe e uma unidade
+                            de atendimento são
+                            direcionadas ao local.
+                        </p>
+
+                    </article>
+
+                    <!-- ETAPA 04 -->
+                    <article class="etapa-samu">
+
+                        <h3>
+                            Atendimento
+                        </h3>
+
+                        <p>
+                            Os profissionais realizam
+                            a assistência indicada
+                            e, quando necessário,
+                            encaminham o paciente
+                            ao serviço de saúde adequado.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             IMPORTÂNCIA DA TECNOLOGIA
+             ===================================== -->
+
+        <section class="chamada secao">
+
+            <div class="container">
+
+                <h2>
+                    Tecnologia e gestão a serviço da informação
+                </h2>
+
+                <p>
+                    Sistemas informatizados podem
+                    contribuir para a organização
+                    de registros, o acompanhamento
+                    de ocorrências e a gestão
+                    de recursos utilizados
+                    nos atendimentos.
+                </p>
+
+                <p>
+                    O SIGESAMU demonstra, em um
+                    ambiente acadêmico, como
+                    essas funcionalidades podem
+                    ser integradas em uma
+                    plataforma de gestão.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>
+                SIGESAMU
+            </strong>
+
+            <p>
+                Sistema de Gestão do SAMU
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

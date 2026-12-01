@@ -1,0 +1,7719 @@
+
+/* ==================================================
+   SIGESAMU - SISTEMA DE GESTAO DO SAMU
+   CSS PRINCIPAL
+   ================================================== */
+
+/* 1. CORES E CONFIGURACOES GERAIS */
+
+:root {
+    --vermelho: #f70324;
+    --vermelho-hover: #c70606;
+    --laranja: #f86a0c;
+    --azul: #0e227c;
+    --branco: #FFFFFF;
+
+    --fundo: #f7f8fc;
+    --borda: #dfe3ee;
+    --texto-secundario: #536078;
+
+    --sombra: 0 4px 18px rgba(14, 34, 124, 0.06);
+    --raio: 10px;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--branco);
+    color: var(--azul);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    transition: color 0.2s ease,
+                background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 2. CABECALHO */
+
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 95px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.logo-sigesamu {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.marca-texto strong {
+    color: var(--azul);
+    font-size: 23px;
+}
+
+.marca-texto span {
+    color: var(--azul);
+    font-size: 12px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.menu a {
+    color: var(--azul);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu a:hover {
+    color: var(--vermelho);
+}
+
+/* 3. BOTOES GERAIS */
+
+.botao,
+.botao-entrar,
+.btn-limpar,
+.btn-salvar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.botao-primario,
+.botao-entrar,
+.btn-salvar {
+    background: var(--vermelho);
+    color: var(--branco);
+    border: 1px solid var(--vermelho);
+}
+
+.botao-primario:hover,
+.botao-entrar:hover,
+.btn-salvar:hover:not(:disabled) {
+    background: var(--vermelho-hover);
+    border-color: var(--vermelho-hover);
+    color: var(--branco);
+}
+
+.botao-secundario,
+.btn-limpar {
+    background: var(--branco);
+    color: var(--azul);
+    border: 1px solid var(--azul);
+}
+
+.botao-secundario:hover,
+.btn-limpar:hover {
+    background: rgba(14, 34, 124, 0.06);
+}
+
+.btn-salvar:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* 4. PAGINA INICIAL */
+
+.principal {
+    padding: 85px 0;
+    background: linear-gradient(
+        120deg,
+        #FFFFFF 60%,
+        rgba(248, 106, 12, 0.08)
+    );
+}
+
+.principal-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.etiqueta,
+.subtitulo,
+.modulos-etiqueta {
+    color: var(--vermelho);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.apresentacao h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.apresentacao h1 span {
+    color: var(--vermelho);
+}
+
+.apresentacao p {
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* 5. IMAGEM PRINCIPAL */
+
+.imagem-principal {
+    position: relative;
+}
+
+.imagem-principal img {
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.imagem-legenda {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    padding: 15px;
+    border-radius: 7px;
+    background: var(--azul);
+    color: var(--branco);
+}
+
+.imagem-legenda strong,
+.imagem-legenda span {
+    display: block;
+}
+
+.imagem-legenda strong {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.imagem-legenda span {
+    font-size: 13px;
+}
+
+/* 6. SECOES */
+
+.secao {
+    padding: 85px 0;
+}
+
+.secao h2 {
+    font-size: 34px;
+    margin: 12px 0 25px;
+}
+
+.sobre p {
+    max-width: 800px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* 7. MODULOS DA PAGINA INICIAL */
+
+.modulos {
+    padding: 85px 0;
+    background: var(--fundo);
+}
+
+.modulos-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.modulos-cabecalho h2 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.modulos-cabecalho p {
+    font-size: 15px;
+}
+
+.modulos-total {
+    padding: 9px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.modulos-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.modulo-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+    padding: 28px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: var(--branco);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.modulo-card:hover {
+    border-color: var(--vermelho);
+    box-shadow: var(--sombra);
+}
+
+.modulo-numero {
+    color: var(--vermelho);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.modulo-card h3 {
+    font-size: 20px;
+    margin: 18px 0 10px;
+}
+
+.modulo-card p {
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.modulo-card a,
+.modulo-pendente {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--borda);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.modulo-card a {
+    color: var(--vermelho);
+    text-decoration: none;
+}
+
+.modulo-card a:hover {
+    text-decoration: underline;
+}
+
+.modulo-pendente {
+    color: var(--texto-secundario);
+}
+
+/* 8. CHAMADA */
+
+.chamada {
+    background: var(--azul);
+    color: var(--branco);
+    text-align: center;
+}
+
+.chamada p {
+    margin-bottom: 20px;
+}
+
+.aviso-acesso {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid var(--laranja);
+    border-radius: 6px;
+}
+
+/* 9. RODAPE */
+
+.rodape {
+    background: var(--azul);
+    color: var(--branco);
+    padding: 35px 0;
+    border-top: 3px solid var(--laranja);
+}
+
+.rodape p {
+    margin: 8px 0;
+}
+
+.rodape small {
+    font-size: 12px;
+}
+
+/* 10. PAGINAS INTERNAS */
+
+.pagina-interna {
+    min-height: 100vh;
+    background: var(--fundo);
+}
+
+.conteudo-interno {
+    padding: 50px 0 80px;
+}
+
+.titulo-pagina {
+    margin-bottom: 25px;
+}
+
+.titulo-pagina h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.titulo-pagina p {
+    color: var(--texto-secundario);
+    font-size: 15px;
+}
+
+/* 11. PAINEIS E FORMULARIOS */
+
+.painel-formulario {
+    width: 100%;
+    max-width: 850px;
+    padding: 35px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.w-full {
+    flex: 1 1 100%;
+}
+
+.w-50 {
+    flex: 1 1 250px;
+}
+
+.form-group label {
+    color: var(--azul);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #bdc5d7;
+    border-radius: 6px;
+    background: var(--branco);
+    color: var(--azul);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--laranja);
+    outline-offset: 1px;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.aviso-demonstracao {
+    margin-top: 22px;
+    padding: 12px 15px;
+    border-left: 3px solid var(--laranja);
+    border-radius: 5px;
+    background: rgba(248, 106, 12, 0.08);
+    font-size: 13px;
+}
+
+/* 12. CLASSIFICACAO DA OCORRENCIA */
+
+.informacao-prioridade {
+    padding: 18px;
+    margin-top: 10px;
+    background: rgba(248, 106, 12, 0.08);
+    border-left: 4px solid var(--laranja);
+    border-radius: 6px;
+    color: var(--azul);
+}
+
+.informacao-prioridade strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.informacao-prioridade span {
+    color: var(--vermelho);
+    font-weight: 700;
+}
+
+/* 13. LOCALIZACAO DA OCORRENCIA */
+
+.informacao-localizacao {
+    padding: 18px;
+    margin-top: 15px;
+    background: rgba(248, 106, 12, 0.08);
+    border-left: 4px solid var(--laranja);
+    border-radius: 6px;
+}
+
+.informacao-localizacao strong {
+    display: block;
+    color: var(--vermelho);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.informacao-localizacao p {
+    color: var(--azul);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 14. DISTRIBUICAO DE OCORRENCIAS */
+
+.informacao-distribuicao {
+    padding: 18px;
+    margin-top: 15px;
+    background: rgba(248, 106, 12, 0.08);
+    border-left: 4px solid var(--laranja);
+    border-radius: 6px;
+}
+
+.informacao-distribuicao strong {
+    display: block;
+    color: var(--vermelho);
+    margin-bottom: 8px;
+}
+
+.informacao-distribuicao p {
+    color: var(--azul);
+    line-height: 1.6;
+}
+
+/* 15. ACOMPANHAMENTO DO ATENDIMENTO */
+
+.informacao-acompanhamento {
+    padding: 18px;
+    margin: 20px 0;
+    background: rgba(248, 106, 12, 0.08);
+    border-left: 4px solid var(--laranja);
+    border-radius: 6px;
+}
+
+.informacao-acompanhamento strong {
+    color: var(--vermelho);
+}
+
+.informacao-acompanhamento p {
+    color: var(--azul);
+    margin-top: 8px;
+}
+
+.titulo-etapas {
+    color: var(--azul);
+    font-size: 20px;
+    margin: 25px 0 18px;
+}
+
+.lista-etapas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.etapa {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: var(--branco);
+}
+
+.etapa-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e9e9e9;
+    color: var(--azul);
+    font-weight: 700;
+}
+
+.etapa strong {
+    color: var(--azul);
+}
+
+.etapa p {
+    margin-top: 4px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.etapa-concluida {
+    border-color: var(--laranja);
+}
+
+.etapa-concluida .etapa-numero {
+    background: var(--laranja);
+    color: var(--branco);
+}
+
+.etapa-atual {
+    border: 2px solid var(--vermelho);
+    background: rgba(247, 3, 36, 0.04);
+}
+
+.etapa-atual .etapa-numero {
+    background: var(--vermelho);
+    color: var(--branco);
+}
+
+/* 16. LISTAGEM DE OCORRENCIAS */
+
+/* Painel maior somente na pagina de listagem */
+.conteudo-interno:has(.formulario-pesquisa)
+.painel-formulario {
+    max-width: 1200px;
+}
+
+/* Cabecalho da listagem */
+.cabecalho-listagem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cabecalho-listagem h2 {
+    color: var(--azul);
+    font-size: 20px;
+}
+
+/* Area com rolagem horizontal */
+.tabela-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+/* Tabela */
+.tabela-ocorrencias {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    table-layout: auto;
+    background: var(--branco);
+}
+
+/* Cabecalho da tabela */
+.tabela-ocorrencias th {
+    padding: 15px;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Celulas da tabela */
+.tabela-ocorrencias td {
+    padding: 15px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--azul);
+    font-size: 14px;
+    line-height: 1.5;
+    vertical-align: middle;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* Largura de cada coluna */
+
+/* ID */
+.tabela-ocorrencias th:nth-child(1),
+.tabela-ocorrencias td:nth-child(1) {
+    width: 55px;
+}
+
+/* Solicitante */
+.tabela-ocorrencias th:nth-child(2),
+.tabela-ocorrencias td:nth-child(2) {
+    min-width: 150px;
+}
+
+/* Telefone */
+.tabela-ocorrencias th:nth-child(3),
+.tabela-ocorrencias td:nth-child(3) {
+    min-width: 130px;
+    white-space: nowrap;
+}
+
+/* Tipo */
+.tabela-ocorrencias th:nth-child(4),
+.tabela-ocorrencias td:nth-child(4) {
+    min-width: 110px;
+}
+
+/* Data e hora */
+.tabela-ocorrencias th:nth-child(5),
+.tabela-ocorrencias td:nth-child(5) {
+    min-width: 155px;
+    white-space: nowrap;
+}
+
+/* Descricao */
+.tabela-ocorrencias th:nth-child(6),
+.tabela-ocorrencias td:nth-child(6) {
+    min-width: 250px;
+    max-width: 400px;
+    overflow-wrap: break-word;
+}
+
+/* Acoes */
+.tabela-ocorrencias th:nth-child(7),
+.tabela-ocorrencias td:nth-child(7) {
+    min-width: 110px;
+    text-align: center;
+}
+
+/* Efeito ao passar o mouse */
+.tabela-ocorrencias tbody tr:hover {
+    background: rgba(248, 106, 12, 0.06);
+}
+
+/* 17. BOTAO EDITAR */
+
+.botao-editar,
+.tabela-ocorrencias .botao-editar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 75px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: var(--laranja);
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    word-break: keep-all;
+}
+
+.botao-editar:hover,
+.tabela-ocorrencias .botao-editar:hover {
+    background: var(--vermelho);
+    color: var(--branco);
+}
+
+/* 18. PESQUISA DE OCORRENCIAS */
+
+.formulario-pesquisa {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.formulario-pesquisa input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    background: var(--branco);
+    color: var(--azul);
+    font-size: 14px;
+}
+
+.formulario-pesquisa input:focus {
+    outline: 2px solid var(--laranja);
+    outline-offset: 1px;
+}
+
+/* 19. MENSAGENS */
+
+.mensagem-vazia {
+    padding: 35px;
+    border-radius: 8px;
+    background: var(--fundo);
+    color: var(--azul);
+    text-align: center;
+}
+
+.mensagem-sucesso {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--laranja);
+    border-radius: 6px;
+    background: rgba(248, 106, 12, 0.08);
+    color: var(--azul);
+}
+
+.mensagem-erro {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--vermelho);
+    border-radius: 6px;
+    background: rgba(247, 3, 36, 0.08);
+    color: var(--vermelho-hover);
+}
+
+/* 20. RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 900px) {
+
+    .navegacao {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .principal-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .modulos-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tabela-rolagem {
+        overflow-x: auto;
+    }
+}
+
+/* 21. RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .logo-sigesamu {
+        width: 55px;
+        height: 55px;
+    }
+
+    .marca-texto strong {
+        font-size: 19px;
+    }
+
+    .marca-texto span {
+        font-size: 10px;
+    }
+
+    .botao-entrar {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .menu {
+        gap: 12px;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .principal,
+    .secao,
+    .modulos {
+        padding: 55px 0;
+    }
+
+    .imagem-principal img {
+        height: 290px;
+    }
+
+    .modulos-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modulos-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .modulo-card {
+        min-height: 0;
+    }
+
+    .conteudo-interno {
+        padding: 35px 0 60px;
+    }
+
+    .titulo-pagina h1 {
+        font-size: 26px;
+    }
+
+    .painel-formulario {
+        padding: 20px;
+    }
+
+    .form-row {
+        gap: 14px;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .form-actions > * {
+        flex: 1 1 auto;
+    }
+
+    .formulario-pesquisa {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .formulario-pesquisa input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cabecalho-listagem {
+        align-items: stretch;
+    }
+
+    .tabela-ocorrencias {
+        min-width: 1100px;
+    }
+}
+
+/* 22. ACESSIBILIDADE */
+
+:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   SIGESAMU - CLASSIFICACAO EM TELA LARGA
+   ========================================== */
+
+/* Aumentar a area da pagina de classificacao */
+.conteudo-interno:has(.tabela-ocorrencias)
+.painel-formulario {
+    max-width: 100%;
+    width: 100%;
+}
+
+/* Usar toda a largura disponivel */
+.conteudo-interno:has(.tabela-ocorrencias) {
+    width: 96%;
+    max-width: 1600px;
+}
+
+/* Remover a rolagem horizontal no desktop */
+.tabela-rolagem {
+    width: 100%;
+    overflow-x: visible;
+}
+
+/* Tabela ajustada ao espaco */
+.tabela-ocorrencias {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Cabecalho */
+.tabela-ocorrencias th {
+    padding: 14px 10px;
+    font-size: 13px;
+    white-space: normal;
+}
+
+/* Celulas */
+.tabela-ocorrencias td {
+    padding: 14px 10px;
+    font-size: 13px;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* Remover larguras minimas anteriores */
+.tabela-ocorrencias th:nth-child(n),
+.tabela-ocorrencias td:nth-child(n) {
+    min-width: 0;
+    max-width: none;
+}
+
+/* ID */
+.tabela-ocorrencias th:nth-child(1),
+.tabela-ocorrencias td:nth-child(1) {
+    width: 5%;
+}
+
+/* Solicitante */
+.tabela-ocorrencias th:nth-child(2),
+.tabela-ocorrencias td:nth-child(2) {
+    width: 17%;
+}
+
+/* Telefone */
+.tabela-ocorrencias th:nth-child(3),
+.tabela-ocorrencias td:nth-child(3) {
+    width: 15%;
+    white-space: normal;
+}
+
+/* Tipo */
+.tabela-ocorrencias th:nth-child(4),
+.tabela-ocorrencias td:nth-child(4) {
+    width: 12%;
+}
+
+/* Data e Hora */
+.tabela-ocorrencias th:nth-child(5),
+.tabela-ocorrencias td:nth-child(5) {
+    width: 18%;
+    white-space: normal;
+}
+
+/* Prioridade ou descricao */
+.tabela-ocorrencias th:nth-child(6),
+.tabela-ocorrencias td:nth-child(6) {
+    width: 18%;
+}
+
+/* Acoes */
+.tabela-ocorrencias th:nth-child(7),
+.tabela-ocorrencias td:nth-child(7) {
+    width: 15%;
+    text-align: center;
+}
+
+/* Botao de classificacao */
+.tabela-ocorrencias .botao-editar {
+    padding: 9px 12px;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Em celulares pequenos, preservar a leitura */
+@media (max-width: 700px) {
+    .tabela-rolagem {
+        overflow-x: auto;
+    }
+
+    .tabela-ocorrencias {
+        min-width: 850px;
+    }
+}
+
+
+/* =====================================
+   LOCALIZACAO DE OCORRENCIAS
+===================================== */
+
+.pagina-localizacao {
+    width: 96%;
+    max-width: 1500px;
+}
+
+.pagina-localizacao .painel-formulario {
+    width: 100%;
+    max-width: 100%;
+}
+
+.pagina-localizacao .tabela-ocorrencias {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+.pagina-localizacao .tabela-ocorrencias th,
+.pagina-localizacao .tabela-ocorrencias td {
+    overflow-wrap: break-word;
+    padding: 12px 8px;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(n),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(n) {
+    min-width: 0;
+    max-width: none;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(1),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(1) {
+    width: 5%;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(2),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(2) {
+    width: 17%;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(3),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(3) {
+    width: 16%;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(4),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(4) {
+    width: 20%;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(5),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(5) {
+    width: 14%;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(6),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(6) {
+    width: 14%;
+}
+
+.pagina-localizacao .tabela-ocorrencias th:nth-child(7),
+.pagina-localizacao .tabela-ocorrencias td:nth-child(7) {
+    width: 14%;
+}
+
+.pagina-localizacao .tabela-rolagem {
+    overflow-x: visible;
+}
+
+.acoes-localizacao {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+@media (max-width: 800px) {
+    .pagina-localizacao .tabela-rolagem {
+        overflow-x: auto;
+    }
+
+    .pagina-localizacao .tabela-ocorrencias {
+        min-width: 850px;
+    }
+}
+
+
+/* =========================================
+   SIGESAMU - FORMULARIO DE LOCALIZACAO
+========================================= */
+
+.pagina-endereco,
+.pagina-endereco * {
+    box-sizing: border-box;
+}
+
+.pagina-endereco {
+    min-height: 100vh;
+    background: #f5f7fb;
+    padding: 45px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: Arial, sans-serif;
+    color: #1D2A44;
+}
+
+.cartao-endereco {
+    width: 100%;
+    max-width: 780px;
+    background: #FFFFFF;
+    border: 1px solid #e2e7ef;
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: 0 8px 30px rgba(29,42,68,0.07);
+}
+
+/* CABECALHO */
+
+.topo-endereco {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.icone-endereco {
+    width: 54px;
+    height: 54px;
+    background: #fff0f0;
+    color: #D92B2B;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    flex-shrink: 0;
+}
+
+.topo-endereco h1 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #1D2A44;
+}
+
+.topo-endereco p {
+    margin: 0;
+    font-size: 14px;
+    color: #647084;
+    line-height: 1.5;
+}
+
+/* RESUMO DA OCORRENCIA */
+
+.resumo-ocorrencia {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 18px;
+    background: #f5f7fb;
+    border: 1px solid #e6eaf1;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.resumo-ocorrencia div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.resumo-ocorrencia span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #647084;
+}
+
+.resumo-ocorrencia strong {
+    font-size: 15px;
+    color: #1D2A44;
+    overflow-wrap: anywhere;
+}
+
+/* FORMULARIO */
+
+.formulario-endereco h2 {
+    margin: 0 0 22px;
+    font-size: 18px;
+    color: #1D2A44;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6eaf1;
+}
+
+.campo-endereco {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo-endereco label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1D2A44;
+}
+
+.campo-endereco label span {
+    color: #D92B2B;
+}
+
+.campo-endereco input,
+.campo-endereco textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #d6dce6;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1D2A44;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.campo-endereco input {
+    height: 46px;
+}
+
+.campo-endereco textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.campo-endereco input::placeholder,
+.campo-endereco textarea::placeholder {
+    color: #8993a3;
+}
+
+.campo-endereco input:focus,
+.campo-endereco textarea:focus {
+    border-color: #1D2A44;
+    box-shadow: 0 0 0 3px rgba(29,42,68,.10);
+}
+
+/* CAMPOS EM DUAS COLUNAS */
+
+.grade-endereco {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+/* BOTOES */
+
+.rodape-endereco {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #e6eaf1;
+}
+
+.botao-endereco-cancelar,
+.botao-endereco-salvar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.botao-endereco-cancelar {
+    color: #1D2A44;
+    background: #FFFFFF;
+    border: 1px solid #d6dce6;
+}
+
+.botao-endereco-cancelar:hover {
+    background: #f5f7fb;
+}
+
+.botao-endereco-salvar {
+    color: #FFFFFF;
+    background: #D92B2B;
+    border: 1px solid #D92B2B;
+}
+
+.botao-endereco-salvar:hover {
+    background: #b92222;
+}
+
+/* MENSAGEM DE ERRO */
+
+.mensagem-endereco-erro {
+    background: #fff0f0;
+    border: 1px solid #D92B2B;
+    border-radius: 8px;
+    padding: 14px;
+    color: #b92222;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .pagina-endereco {
+        padding: 18px 12px;
+    }
+
+    .cartao-endereco {
+        padding: 24px 18px;
+    }
+
+    .topo-endereco h1 {
+        font-size: 21px;
+    }
+
+    .grade-endereco,
+    .resumo-ocorrencia {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape-endereco {
+        flex-direction: column-reverse;
+    }
+
+    .botao-endereco-cancelar,
+    .botao-endereco-salvar {
+        width: 100%;
+    }
+}
+
+/* MENSAGEM DA BUSCA AUTOMATICA DE CEP */
+
+.campo-endereco #mensagemCep {
+    display: block;
+    font-size: 12px;
+    color: #536078;
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   SIGESAMU - EQUIPES E AMBULANCIAS
+===================================== */
+
+.pagina-recursos,
+.pagina-recursos * {
+    box-sizing: border-box;
+}
+
+.pagina-recursos {
+    min-height: 100vh;
+    background: #f5f7fb;
+    padding: 45px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: #1D2A44;
+}
+
+.cartao-recursos {
+    width: 100%;
+    max-width: 1000px;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #e2e7ef;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(29,42,68,.07);
+}
+
+.topo-recursos {
+    margin-bottom: 28px;
+}
+
+.topo-recursos h1 {
+    color: #1D2A44;
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+.topo-recursos p {
+    color: #536078;
+    margin: 0;
+}
+
+.formulario-recursos {
+    margin-bottom: 35px;
+}
+
+.grade-recursos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.campo-recursos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo-recursos label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.campo-recursos input,
+.campo-recursos select,
+.campo-recursos textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #d6dce6;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #1D2A44;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.campo-recursos input:focus,
+.campo-recursos select:focus,
+.campo-recursos textarea:focus {
+    outline: none;
+    border-color: #1D2A44;
+    box-shadow: 0 0 0 3px rgba(29,42,68,.1);
+}
+
+.acoes-recursos {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.botao-recurso-voltar,
+.botao-recurso-salvar {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao-recurso-voltar {
+    background: #FFFFFF;
+    color: #1D2A44;
+    border: 1px solid #d6dce6;
+}
+
+.botao-recurso-salvar {
+    background: #D92B2B;
+    color: #FFFFFF;
+    border: 1px solid #D92B2B;
+}
+
+.botao-recurso-salvar:hover {
+    background: #b92222;
+}
+
+.cartao-recursos h2 {
+    margin: 30px 0 18px;
+    font-size: 19px;
+    color: #1D2A44;
+}
+
+.tabela-recursos-rolagem {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-recursos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela-recursos th {
+    background: #1D2A44;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 14px;
+}
+
+.tabela-recursos td {
+    padding: 14px;
+    border-bottom: 1px solid #e6eaf1;
+    overflow-wrap: anywhere;
+}
+
+.tabela-recursos tbody tr:hover {
+    background: #f5f7fb;
+}
+
+.mensagem-recursos {
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.mensagem-recursos.sucesso {
+    background: #f0f7f2;
+    color: #24633b;
+}
+
+.mensagem-recursos.erro {
+    background: #fff0f0;
+    color: #b92222;
+}
+
+@media (max-width: 600px) {
+
+    .pagina-recursos {
+        padding: 18px 12px;
+    }
+
+    .cartao-recursos {
+        padding: 22px 16px;
+    }
+
+    .grade-recursos {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .acoes-recursos {
+        flex-direction: column;
+    }
+
+    .botao-recurso-voltar,
+    .botao-recurso-salvar {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   SIGESAMU - DISTRIBUICAO DE OCORRENCIAS
+========================================= */
+
+.pagina-distribuicao {
+    background: #f4f6fa;
+    color: #1D2A44;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.pagina-distribuicao * {
+    box-sizing: border-box;
+}
+
+.conteudo-distribuicao {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* CABECALHO */
+
+.cabecalho-distribuicao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.subtitulo-distribuicao {
+    color: #D92B2B;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.cabecalho-distribuicao h1 {
+    font-size: 29px;
+    margin: 8px 0;
+    color: #1D2A44;
+}
+
+.cabecalho-distribuicao p {
+    color: #647084;
+}
+
+.voltar-distribuicao {
+    padding: 12px 18px;
+    background: #FFFFFF;
+    color: #1D2A44;
+    border: 1px solid #dce1ea;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* CARTOES */
+
+.cartao-distribuicao {
+    background: #FFFFFF;
+    border: 1px solid #e2e6ee;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 22px rgba(29,42,68,0.05);
+}
+
+.titulo-secao-distribuicao {
+    margin-bottom: 25px;
+}
+
+.titulo-secao-distribuicao h2 {
+    font-size: 21px;
+    margin: 0 0 8px;
+    color: #1D2A44;
+}
+
+.titulo-secao-distribuicao p {
+    margin: 0;
+    color: #647084;
+    font-size: 14px;
+}
+
+/* FORMULARIO */
+
+.formulario-distribuicao {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.grade-distribuicao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.campo-distribuicao {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo-distribuicao label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo-distribuicao select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    background: #FFFFFF;
+    color: #1D2A44;
+    border: 1px solid #d6dce6;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.campo-distribuicao select:focus {
+    outline: none;
+    border-color: #1D2A44;
+    box-shadow: 0 0 0 3px rgba(29,42,68,0.1);
+}
+
+/* BOTOES */
+
+.rodape-formulario-distribuicao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.rodape-formulario-distribuicao p {
+    font-size: 13px;
+    color: #647084;
+    max-width: 480px;
+}
+
+.botao-distribuir {
+    background: #D92B2B;
+    color: #FFFFFF;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.botao-distribuir:hover {
+    background: #b92222;
+}
+
+/* TABELA */
+
+.rolagem-tabela-distribuicao {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-distribuicao {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabela-distribuicao th {
+    background: #1D2A44;
+    color: #FFFFFF;
+    padding: 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabela-distribuicao td {
+    padding: 15px;
+    border-bottom: 1px solid #e7eaf0;
+    vertical-align: middle;
+}
+
+.tabela-distribuicao tbody tr:hover {
+    background: #f7f9fc;
+}
+
+.tabela-vazia {
+    text-align: center;
+    color: #647084;
+    padding: 35px !important;
+}
+
+/* STATUS */
+
+.status-distribuicao {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-em-atendimento {
+    background: #fff2df;
+    color: #a35c00;
+}
+
+.status-finalizado {
+    background: #eaf5ed;
+    color: #24703c;
+}
+
+/* FINALIZAR */
+
+.botao-finalizar {
+    background: #1D2A44;
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-finalizar:hover {
+    background: #344666;
+}
+
+/* ALERTAS */
+
+.alerta-distribuicao {
+    padding: 15px 18px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.alerta-sucesso {
+    background: #eaf5ed;
+    color: #24703c;
+}
+
+.alerta-erro {
+    background: #fff0f0;
+    color: #b92222;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .conteudo-distribuicao {
+        padding: 20px 12px;
+    }
+
+    .cabecalho-distribuicao {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cartao-distribuicao {
+        padding: 20px 15px;
+    }
+
+    .grade-distribuicao {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape-formulario-distribuicao {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .botao-distribuir {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   SIGESAMU - ACOMPANHAMENTO
+===================================== */
+
+.pagina-acompanhamento {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4f6fa;
+    color: #1D2A44;
+}
+
+.pagina-acompanhamento * {
+    box-sizing: border-box;
+}
+
+.conteudo-acompanhamento {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.cabecalho-acompanhamento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.identificacao-acompanhamento {
+    color: #D92B2B;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.cabecalho-acompanhamento h1 {
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.cabecalho-acompanhamento p {
+    color: #647084;
+}
+
+.voltar-acompanhamento {
+    background: #FFFFFF;
+    color: #1D2A44;
+    border: 1px solid #dce1ea;
+    border-radius: 8px;
+    padding: 12px 18px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.indicadores-acompanhamento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.indicador-acompanhamento {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e6ee;
+    border-top: 4px solid #1D2A44;
+}
+
+.indicador-acompanhamento:nth-child(2) {
+    border-top-color: #F2994A;
+}
+
+.indicador-acompanhamento:nth-child(3) {
+    border-top-color: #D92B2B;
+}
+
+.indicador-acompanhamento p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #647084;
+}
+
+.indicador-acompanhamento strong {
+    font-size: 34px;
+    color: #1D2A44;
+}
+
+.cartao-acompanhamento {
+    background: #FFFFFF;
+    border: 1px solid #e2e6ee;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.titulo-acompanhamento {
+    margin-bottom: 25px;
+}
+
+.titulo-acompanhamento h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.titulo-acompanhamento p {
+    font-size: 14px;
+    color: #647084;
+    margin: 0;
+}
+
+.rolagem-acompanhamento {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-acompanhamento {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabela-acompanhamento th {
+    padding: 15px;
+    background: #1D2A44;
+    color: #FFFFFF;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabela-acompanhamento td {
+    padding: 15px;
+    border-bottom: 1px solid #e7eaf0;
+    vertical-align: middle;
+}
+
+.tabela-acompanhamento tbody tr:hover {
+    background: #f7f9fc;
+}
+
+.etiqueta-acompanhamento {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.etiqueta-andamento {
+    background: #fff2df;
+    color: #a35c00;
+}
+
+.etiqueta-finalizado {
+    background: #eaf5ed;
+    color: #24703c;
+}
+
+.acompanhamento-vazio {
+    text-align: center;
+    padding: 35px !important;
+    color: #647084;
+}
+
+@media (max-width: 768px) {
+
+    .conteudo-acompanhamento {
+        padding: 20px 12px;
+    }
+
+    .cabecalho-acompanhamento {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .indicadores-acompanhamento {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-acompanhamento {
+        padding: 20px 15px;
+    }
+}
+
+
+/* =====================================
+   SIGESAMU - FILTROS DE ACOMPANHAMENTO
+===================================== */
+
+.filtros-acompanhamento {
+    margin-bottom: 25px;
+}
+
+.formulario-filtros-acompanhamento {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campo-filtro-acompanhamento {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo-filtro-acompanhamento label {
+    color: #1D2A44;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo-filtro-acompanhamento input,
+.campo-filtro-acompanhamento select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    background: #FFFFFF;
+    color: #1D2A44;
+    border: 1px solid #d6dce6;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.campo-filtro-acompanhamento input:focus,
+.campo-filtro-acompanhamento select:focus {
+    outline: none;
+    border-color: #1D2A44;
+    box-shadow: 0 0 0 3px rgba(29, 42, 68, 0.1);
+}
+
+.grade-filtros-acompanhamento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.acoes-filtros-acompanhamento {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.botao-limpar-acompanhamento,
+.botao-filtrar-acompanhamento {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.botao-limpar-acompanhamento {
+    background: #FFFFFF;
+    color: #1D2A44;
+    border: 1px solid #d6dce6;
+}
+
+.botao-filtrar-acompanhamento {
+    background: #D92B2B;
+    color: #FFFFFF;
+    border: 1px solid #D92B2B;
+}
+
+.botao-filtrar-acompanhamento:hover {
+    background: #b92222;
+}
+
+@media (max-width: 768px) {
+
+    .grade-filtros-acompanhamento {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-filtros-acompanhamento {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .botao-limpar-acompanhamento,
+    .botao-filtrar-acompanhamento {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   SIGESAMU - LISTA DE PACIENTES
+===================================== */
+
+.pesquisa-pacientes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pesquisa-pacientes input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.tabela-responsiva-pacientes {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-pacientes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tabela-pacientes th {
+    background: #1D2A44;
+    color: #FFFFFF;
+    padding: 14px;
+    text-align: left;
+}
+
+.tabela-pacientes td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.botao-editar-pacientes {
+    display: inline-block;
+    background: #F2994A;
+    color: #1D2A44;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.sem-registros-pacientes {
+    text-align: center;
+    padding: 25px;
+}
+
+.mensagem-sucesso-pacientes,
+.mensagem-erro-pacientes {
+    background: #FFFFFF;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.mensagem-sucesso-pacientes {
+    border-left: 5px solid #F2994A;
+    color: #1D2A44;
+}
+
+.mensagem-erro-pacientes {
+    border-left: 5px solid #D92B2B;
+    color: #D92B2B;
+}
+
+@media (max-width: 768px) {
+    .pesquisa-pacientes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* ==========================================
+   SIGESAMU - MENU INTERNO E IDENTIDADE VISUAL
+   ========================================== */
+
+:root {
+    --vermelho: #d3080c;
+    --vermelho-hover: #990003;
+    --laranja: #bb0609;
+    --azul: #30343b;
+    --branco: #ffffff;
+    --fundo: #f4f5f7;
+    --borda: #e1e3e8;
+    --texto-secundario: #666d78;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pagina-interna {
+    background: var(--fundo);
+}
+
+.cabecalho {
+    background: var(--vermelho);
+    border-bottom: none;
+}
+
+.marca-texto strong,
+.marca-texto span,
+.cabecalho .menu a {
+    color: #ffffff;
+}
+
+.cabecalho .menu a:hover {
+    color: #ffe3e3;
+}
+
+.menu-interno {
+    gap: 16px;
+}
+
+.menu-interno a {
+    text-decoration: none;
+}
+
+.menu-interno a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.form-sair {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.botao-sair {
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+.botao-sair:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.painel-formulario {
+    background: #ffffff;
+}
+
+.btn-salvar {
+    background: var(--vermelho);
+    border-color: var(--vermelho);
+    color: #ffffff;
+}
+
+.btn-salvar:hover:not(:disabled) {
+    background: var(--vermelho-hover);
+    border-color: var(--vermelho-hover);
+}
+
+.rodape {
+    background: var(--vermelho);
+    border-top-color: #bb0609;
+}
+
+@media (max-width: 900px) {
+    .navegacao {
+        flex-wrap: wrap;
+    }
+
+    .menu-interno {
+        justify-content: center;
+    }
+
+    .form-sair {
+        margin-left: auto;
+    }
+}
+
+
+/* ==========================================
+   SIGESAMU - LISTA DE PACIENTES
+   ========================================== */
+
+.conteudo-lista-pacientes {
+    width: 94%;
+    max-width: 1400px;
+}
+
+.painel-lista-pacientes {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 25px;
+    padding: 30px;
+}
+
+.painel-lista-pacientes h2 {
+    color: #30343b;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.pesquisa-pacientes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pesquisa-pacientes input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 15px;
+    border: 1px solid #d6dce6;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+}
+
+.pesquisa-pacientes input:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+.tabela-responsiva-pacientes {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.tabela-pacientes {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.tabela-pacientes th {
+    padding: 15px;
+    background: #d3080c;
+    color: #ffffff;
+    text-align: left;
+    font-weight: 700;
+}
+
+.tabela-pacientes td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e1e3e8;
+    color: #30343b;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.tabela-pacientes tbody tr:hover {
+    background: #fff5f5;
+}
+
+.botao-editar-pacientes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    background: #bb0609;
+    color: #ffffff;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.botao-editar-pacientes:hover {
+    background: #990003;
+    color: #ffffff;
+}
+
+.sem-registros-pacientes {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+.mensagem-sucesso-pacientes,
+.mensagem-erro-pacientes {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.mensagem-sucesso-pacientes {
+    background: #edf7ef;
+    color: #24633b;
+    border-left: 4px solid #24633b;
+}
+
+.mensagem-erro-pacientes {
+    background: #fff1f1;
+    color: #a30000;
+    border-left: 4px solid #d3080c;
+}
+
+@media (max-width: 700px) {
+
+    .conteudo-lista-pacientes {
+        width: 94%;
+    }
+
+    .painel-lista-pacientes {
+        padding: 20px 15px;
+    }
+
+    .pesquisa-pacientes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pesquisa-pacientes input,
+    .pesquisa-pacientes button,
+    .pesquisa-pacientes a {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tabela-pacientes {
+        min-width: 850px;
+    }
+}
+
+
+/* ==========================================
+   SIGESAMU - CADASTRO DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-interna {
+    background-color: #f4f5f7;
+}
+
+.titulo-pagina {
+    margin-bottom: 28px;
+}
+
+.titulo-pagina .subtitulo {
+    color: #d3080c;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.titulo-pagina h1 {
+    color: #30343b;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.titulo-pagina p {
+    color: #666d78;
+}
+
+.painel-formulario {
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.form-group label {
+    color: #30343b;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid #cbd2dc;
+    color: #30343b;
+    background: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+.btn-salvar {
+    background: #d3080c;
+    border: 1px solid #d3080c;
+    color: #ffffff;
+}
+
+.btn-salvar:hover {
+    background: #990003;
+    border-color: #990003;
+}
+
+.mensagem-sucesso {
+    background: #edf7ef;
+    color: #24633b;
+    border-left: 4px solid #24633b;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .titulo-pagina h1 {
+        font-size: 25px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions > * {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* ==========================================
+   SIGESAMU - CLASSIFICAÇÃO DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-classificacao {
+    background: #f4f5f7;
+}
+
+.pagina-classificacao .conteudo-interno {
+    width: 96%;
+    max-width: 1500px;
+}
+
+.pagina-classificacao .painel-formulario {
+    width: 100%;
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.pagina-classificacao .cabecalho-listagem h2 {
+    color: #30343b;
+}
+
+.pagina-classificacao .tabela-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e1e3e8;
+}
+
+.pagina-classificacao .tabela-ocorrencias {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.pagina-classificacao .tabela-ocorrencias th {
+    background: #d3080c;
+    color: #ffffff;
+    padding: 14px 12px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.pagina-classificacao .tabela-ocorrencias td {
+    padding: 14px 12px;
+    color: #30343b;
+    border-bottom: 1px solid #e1e3e8;
+    font-size: 13px;
+}
+
+.pagina-classificacao .tabela-ocorrencias tbody tr:hover {
+    background: #fff5f5;
+}
+
+.pagina-classificacao .prioridade-pendente {
+    color: #777777;
+    font-weight: 500;
+}
+
+.pagina-classificacao .prioridade-definida {
+    color: #d3080c;
+    font-weight: 700;
+}
+
+.pagina-classificacao .botao-editar {
+    background: #bb0609;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pagina-classificacao .botao-editar:hover {
+    background: #990003;
+    color: #ffffff;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-classificacao .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-classificacao .painel-formulario {
+        padding: 20px 15px;
+    }
+
+    .pagina-classificacao .cabecalho-listagem {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-classificacao .tabela-ocorrencias {
+        min-width: 850px;
+    }
+}
+
+
+/* CORES DA CLASSIFICAÇÃO DE OCORRÊNCIAS */
+
+.selecao-prioridade {
+    font-weight: 700;
+    background-color: #ffffff;
+}
+
+/* Vermelho */
+.selecao-prioridade .opcao-vermelho {
+    color: #d3080c;
+    font-weight: bold;
+}
+
+/* Laranja */
+.selecao-prioridade .opcao-laranja {
+    color: #e67e00;
+    font-weight: bold;
+}
+
+/* Amarelo */
+.selecao-prioridade .opcao-amarelo {
+    color: #c49a00;
+    font-weight: bold;
+}
+
+/* Verde */
+.selecao-prioridade .opcao-verde {
+    color: #198754;
+    font-weight: bold;
+}
+
+/* ==========================================
+   SIGESAMU - CORES DAS PRIORIDADES
+   ========================================== */
+
+/* Vermelho - Emergência */
+.pagina-classificacao .prioridade-definida.prioridade-vermelho {
+    color: #d3080c !important;
+}
+
+/* Laranja - Muito urgente */
+.pagina-classificacao .prioridade-definida.prioridade-laranja {
+    color: #e67e00 !important;
+}
+
+/* Amarelo - Urgente */
+.pagina-classificacao .prioridade-definida.prioridade-amarelo {
+    color: #c49a00 !important;
+}
+
+/* Verde - Pouco urgente */
+.pagina-classificacao .prioridade-definida.prioridade-verde {
+    color: #198754 !important;
+}
+
+/* Ocorrências ainda não classificadas */
+.pagina-classificacao .prioridade-pendente {
+    color: #777777;
+    font-weight: 500;
+}
+
+/* ==========================================
+   SIGESAMU - LOCALIZAÇÃO DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-localizacao {
+    background-color: #f4f5f7;
+}
+
+.pagina-localizacao .conteudo-interno {
+    width: 96%;
+    max-width: 1500px;
+}
+
+.pagina-localizacao .painel-formulario {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.pagina-localizacao .cabecalho-listagem h2 {
+    color: #30343b;
+    font-size: 20px;
+}
+
+.pagina-localizacao .tabela-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-localizacao .tabela-ocorrencias {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.pagina-localizacao .tabela-ocorrencias th {
+    background: #d3080c;
+    color: #ffffff;
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-localizacao .tabela-ocorrencias td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e1e3e8;
+    color: #30343b;
+    font-size: 13px;
+}
+
+.pagina-localizacao .tabela-ocorrencias tbody tr:hover {
+    background: #fff5f5;
+}
+
+.pagina-localizacao .botao-editar {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #bb0609;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pagina-localizacao .botao-editar:hover {
+    background: #990003;
+    color: #ffffff;
+}
+
+.pagina-localizacao .sem-registros-localizacao {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+.pagina-localizacao .alerta-sucesso {
+    background: #edf7ef;
+    color: #24633b;
+    border-left: 4px solid #24633b;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.pagina-localizacao .alerta-erro {
+    background: #fff1f1;
+    color: #a30000;
+    border-left: 4px solid #d3080c;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-localizacao .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-localizacao .painel-formulario {
+        padding: 20px 15px;
+    }
+
+    .pagina-localizacao .cabecalho-listagem {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-localizacao .tabela-ocorrencias {
+        min-width: 850px;
+    }
+}
+
+
+/* ==========================================
+   SIGESAMU - FORMULÁRIO DE LOCALIZAÇÃO
+   ========================================== */
+
+.pagina-registro-localizacao {
+    background: #f4f5f7;
+}
+
+.pagina-registro-localizacao .conteudo-interno {
+    max-width: 1100px;
+}
+
+.pagina-registro-localizacao .painel-registro-endereco {
+    width: 100%;
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    padding: 35px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.pagina-registro-localizacao .resumo-ocorrencia {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #f4f5f7;
+    border-left: 4px solid #d3080c;
+    border-radius: 6px;
+}
+
+.pagina-registro-localizacao .resumo-ocorrencia > div {
+    flex: 1;
+    min-width: 180px;
+}
+
+.pagina-registro-localizacao .resumo-ocorrencia span {
+    display: block;
+    color: #666d78;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.pagina-registro-localizacao .resumo-ocorrencia strong {
+    color: #30343b;
+    font-size: 16px;
+}
+
+.pagina-registro-localizacao .formulario-endereco h2 {
+    color: #30343b;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.pagina-registro-localizacao .campo-endereco {
+    margin-bottom: 20px;
+}
+
+.pagina-registro-localizacao .campo-endereco label {
+    display: block;
+    margin-bottom: 8px;
+    color: #30343b;
+    font-weight: 600;
+}
+
+.pagina-registro-localizacao .campo-endereco label span {
+    color: #d3080c;
+}
+
+.pagina-registro-localizacao .campo-endereco input,
+.pagina-registro-localizacao .campo-endereco textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-registro-localizacao .campo-endereco input:focus,
+.pagina-registro-localizacao .campo-endereco textarea:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+.pagina-registro-localizacao .grade-endereco {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.pagina-registro-localizacao #mensagemCep {
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+    color: #666d78;
+}
+
+.pagina-registro-localizacao .mensagem-endereco-erro {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #fff1f1;
+    border-left: 4px solid #d3080c;
+    border-radius: 6px;
+    color: #a30000;
+}
+
+.pagina-registro-localizacao .rodape-endereco {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.pagina-registro-localizacao .botao-endereco-salvar {
+    background: #d3080c;
+    color: #ffffff;
+    border: 1px solid #d3080c;
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-registro-localizacao .botao-endereco-salvar:hover {
+    background: #990003;
+}
+
+.pagina-registro-localizacao .botao-endereco-cancelar {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pagina-registro-localizacao .botao-endereco-cancelar:hover {
+    background: #f4f5f7;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-registro-localizacao .painel-registro-endereco {
+        padding: 20px 15px;
+    }
+
+    .pagina-registro-localizacao .grade-endereco {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-registro-localizacao .rodape-endereco {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-registro-localizacao .rodape-endereco > * {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* =====================================
+   SIGESAMU - GESTÃO DE EQUIPES
+   ===================================== */
+
+.pagina-equipes {
+    background: #f4f5f7;
+}
+
+.pagina-equipes .conteudo-interno {
+    max-width: 1200px;
+}
+
+.pagina-equipes .painel-equipes {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.pagina-equipes .painel-equipes h2 {
+    font-size: 21px;
+    color: #30343b;
+    margin-bottom: 25px;
+}
+
+.pagina-equipes .campo-recursos {
+    margin-bottom: 20px;
+}
+
+.pagina-equipes .campo-recursos label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #30343b;
+}
+
+.pagina-equipes .campo-recursos input,
+.pagina-equipes .campo-recursos textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-equipes .campo-recursos input:focus,
+.pagina-equipes .campo-recursos textarea:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211,8,12,0.12);
+}
+
+.pagina-equipes .acoes-recursos {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.pagina-equipes .botao-recurso-salvar {
+    background: #d3080c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-equipes .botao-recurso-salvar:hover {
+    background: #990003;
+}
+
+.pagina-equipes .botao-recurso-voltar {
+    padding: 12px 22px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pagina-equipes .tabela-recursos-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-equipes .tabela-recursos {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.pagina-equipes .tabela-recursos th {
+    background: #d3080c;
+    color: #ffffff;
+    padding: 14px;
+    text-align: left;
+}
+
+.pagina-equipes .tabela-recursos td {
+    padding: 14px;
+    border-bottom: 1px solid #e1e3e8;
+    color: #30343b;
+}
+
+.pagina-equipes .tabela-recursos tbody tr:hover {
+    background: #fff5f5;
+}
+
+.pagina-equipes .status-equipe {
+    font-weight: 600;
+}
+
+.pagina-equipes .sem-equipes {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+@media (max-width: 700px) {
+    .pagina-equipes .painel-equipes {
+        padding: 20px 15px;
+    }
+
+    .pagina-equipes .acoes-recursos {
+        flex-direction: column;
+    }
+
+    .pagina-equipes .acoes-recursos > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - GESTÃO DE AMBULÂNCIAS
+   ========================================== */
+
+.pagina-ambulancias {
+    background: #f4f5f7;
+}
+
+.pagina-ambulancias .conteudo-interno {
+    max-width: 1200px;
+}
+
+.pagina-ambulancias .painel-ambulancias {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.pagina-ambulancias .painel-ambulancias h2 {
+    color: #30343b;
+    font-size: 21px;
+    margin-bottom: 24px;
+}
+
+.pagina-ambulancias .grade-ambulancias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pagina-ambulancias .campo-ambulancia label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #30343b;
+}
+
+.pagina-ambulancias .campo-ambulancia input,
+.pagina-ambulancias .campo-ambulancia select {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-ambulancias .campo-ambulancia input:focus,
+.pagina-ambulancias .campo-ambulancia select:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211,8,12,0.12);
+}
+
+.pagina-ambulancias .acoes-ambulancias {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.pagina-ambulancias .botao-ambulancia-salvar {
+    padding: 12px 22px;
+    background: #d3080c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-ambulancias .botao-ambulancia-salvar:hover {
+    background: #990003;
+}
+
+.pagina-ambulancias .botao-ambulancia-voltar {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #ffffff;
+    color: #30343b;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pagina-ambulancias .botao-ambulancia-voltar:hover {
+    background: #f4f5f7;
+}
+
+.pagina-ambulancias .tabela-ambulancias-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-ambulancias .tabela-ambulancias {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.pagina-ambulancias .tabela-ambulancias th {
+    padding: 14px;
+    background: #d3080c;
+    color: #ffffff;
+    text-align: left;
+    font-size: 14px;
+}
+
+.pagina-ambulancias .tabela-ambulancias td {
+    padding: 14px;
+    color: #30343b;
+    border-bottom: 1px solid #e1e3e8;
+    font-size: 14px;
+}
+
+.pagina-ambulancias .tabela-ambulancias tbody tr:hover {
+    background: #fff5f5;
+}
+
+.pagina-ambulancias .status-ambulancia {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #eeeeee;
+    color: #444444;
+}
+
+.pagina-ambulancias .status-disponivel {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+.pagina-ambulancias .status-indisponivel {
+    background: #fff0f0;
+    color: #d3080c;
+}
+
+.pagina-ambulancias .status-manutencao {
+    background: #fff2e4;
+    color: #b86100;
+}
+
+.pagina-ambulancias .sem-ambulancias {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-ambulancias .painel-ambulancias {
+        padding: 20px 15px;
+    }
+
+    .pagina-ambulancias .grade-ambulancias {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-ambulancias .acoes-ambulancias {
+        flex-direction: column;
+    }
+
+    .pagina-ambulancias .acoes-ambulancias > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - DISTRIBUIÇÃO DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-distribuicao {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.pagina-distribuicao .conteudo-interno {
+    width: 96%;
+    max-width: 1400px;
+}
+
+/* CARTÕES */
+
+.pagina-distribuicao .cartao-distribuicao {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+.pagina-distribuicao .titulo-secao-distribuicao {
+    margin-bottom: 25px;
+}
+
+.pagina-distribuicao .titulo-secao-distribuicao h2 {
+    margin-bottom: 8px;
+    color: #30343b;
+    font-size: 21px;
+}
+
+.pagina-distribuicao .titulo-secao-distribuicao p {
+    color: #666d78;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FORMULÁRIO */
+
+.pagina-distribuicao .campo-distribuicao {
+    margin-bottom: 20px;
+}
+
+.pagina-distribuicao .campo-distribuicao label {
+    display: block;
+    margin-bottom: 8px;
+    color: #30343b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-distribuicao .campo-distribuicao select {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: #30343b;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.pagina-distribuicao .campo-distribuicao select:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211,8,12,0.12);
+}
+
+/* EQUIPE E AMBULÂNCIA LADO A LADO */
+
+.pagina-distribuicao .grade-distribuicao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* RECURSOS INDISPONÍVEIS */
+
+.pagina-distribuicao .aviso-indisponibilidade {
+    display: block;
+    margin-top: 8px;
+    color: #d3080c;
+    font-size: 12px;
+}
+
+/* AVISO DE DISTRIBUIÇÃO */
+
+.pagina-distribuicao .aviso-recursos {
+    padding: 15px;
+    margin: 5px 0 22px;
+    background: #f4f5f7;
+    border-left: 4px solid #d3080c;
+    border-radius: 6px;
+}
+
+.pagina-distribuicao .aviso-recursos p {
+    margin: 0;
+    color: #555d68;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* BOTÕES */
+
+.pagina-distribuicao .rodape-formulario-distribuicao {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.pagina-distribuicao .botao-distribuir {
+    padding: 12px 22px;
+    background: #d3080c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-distribuicao .botao-distribuir:hover {
+    background: #990003;
+}
+
+.pagina-distribuicao .botao-distribuir:disabled {
+    background: #b9b9b9;
+    cursor: not-allowed;
+}
+
+.pagina-distribuicao .botao-distribuicao-voltar {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #ffffff;
+    color: #30343b;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-distribuicao .botao-distribuicao-voltar:hover {
+    background: #f4f5f7;
+}
+
+/* MENSAGENS */
+
+.pagina-distribuicao .alerta-distribuicao {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pagina-distribuicao .alerta-sucesso {
+    background: #edf7ef;
+    color: #24633b;
+    border-left: 4px solid #198754;
+}
+
+.pagina-distribuicao .alerta-erro {
+    background: #fff1f1;
+    color: #a30000;
+    border-left: 4px solid #d3080c;
+}
+
+/* TABELA */
+
+.pagina-distribuicao .rolagem-tabela-distribuicao {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-distribuicao .tabela-distribuicao {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.pagina-distribuicao .tabela-distribuicao th {
+    padding: 14px 12px;
+    background: #d3080c;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.pagina-distribuicao .tabela-distribuicao td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e1e3e8;
+    color: #30343b;
+    font-size: 13px;
+}
+
+.pagina-distribuicao .tabela-distribuicao tbody tr:hover {
+    background: #fff5f5;
+}
+
+/* STATUS */
+
+.pagina-distribuicao .status-distribuicao {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagina-distribuicao .status-em-atendimento {
+    background: #fff1e4;
+    color: #b86100;
+}
+
+.pagina-distribuicao .status-finalizado {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+/* BOTÃO FINALIZAR */
+
+.pagina-distribuicao .botao-finalizar {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #bb0609;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pagina-distribuicao .botao-finalizar:hover {
+    background: #990003;
+}
+
+.pagina-distribuicao .texto-concluido {
+    color: #198754;
+    font-weight: 600;
+}
+
+/* TABELA VAZIA */
+
+.pagina-distribuicao .tabela-vazia {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-distribuicao .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-distribuicao .cartao-distribuicao {
+        padding: 20px 15px;
+    }
+
+    .pagina-distribuicao .grade-distribuicao {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .pagina-distribuicao .rodape-formulario-distribuicao {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-distribuicao .rodape-formulario-distribuicao > * {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+/* ==========================================
+   SIGESAMU - ACOMPANHAMENTO DOS ATENDIMENTOS
+   ========================================== */
+
+.pagina-acompanhamento {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CONTEÚDO */
+
+.pagina-acompanhamento .conteudo-interno {
+    width: 96%;
+    max-width: 1500px;
+}
+
+/* INDICADORES */
+
+.pagina-acompanhamento .indicadores-acompanhamento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.pagina-acompanhamento .indicador-acompanhamento {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-left: 4px solid #d3080c;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.pagina-acompanhamento .indicador-acompanhamento p {
+    margin: 0 0 12px;
+    color: #666d78;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-acompanhamento .indicador-acompanhamento strong {
+    display: block;
+    color: #30343b;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* CARTÕES */
+
+.pagina-acompanhamento .cartao-acompanhamento {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.pagina-acompanhamento .titulo-acompanhamento {
+    margin-bottom: 24px;
+}
+
+.pagina-acompanhamento .titulo-acompanhamento h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    color: #30343b;
+}
+
+.pagina-acompanhamento .titulo-acompanhamento p {
+    margin: 0;
+    color: #666d78;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FORMULÁRIO DE PESQUISA */
+
+.pagina-acompanhamento .campo-filtro-acompanhamento {
+    margin-bottom: 20px;
+}
+
+.pagina-acompanhamento .campo-filtro-acompanhamento label {
+    display: block;
+    margin-bottom: 8px;
+    color: #30343b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-acompanhamento .campo-filtro-acompanhamento input,
+.pagina-acompanhamento .campo-filtro-acompanhamento select {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-acompanhamento .campo-filtro-acompanhamento input:focus,
+.pagina-acompanhamento .campo-filtro-acompanhamento select:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+/* FILTROS LADO A LADO */
+
+.pagina-acompanhamento .grade-filtros-acompanhamento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* BOTÕES */
+
+.pagina-acompanhamento .acoes-filtros-acompanhamento {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.pagina-acompanhamento .botao-filtrar-acompanhamento {
+    padding: 12px 22px;
+    background: #d3080c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-acompanhamento .botao-filtrar-acompanhamento:hover {
+    background: #990003;
+}
+
+.pagina-acompanhamento .botao-limpar-acompanhamento,
+.pagina-acompanhamento .botao-voltar-distribuicao {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #ffffff;
+    color: #30343b;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-acompanhamento .botao-limpar-acompanhamento:hover,
+.pagina-acompanhamento .botao-voltar-distribuicao:hover {
+    background: #f4f5f7;
+}
+
+/* RESULTADOS E CONTADOR */
+
+.pagina-acompanhamento .topo-resultados-acompanhamento {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.pagina-acompanhamento .atualizacao-acompanhamento {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #f4f5f7;
+    border: 1px solid #e1e3e8;
+    border-radius: 6px;
+    color: #666d78;
+    font-size: 12px;
+}
+
+.pagina-acompanhamento .indicador-atualizacao {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #198754;
+}
+
+.pagina-acompanhamento .atualizacao-acompanhamento strong {
+    color: #d3080c;
+}
+
+/* TABELA */
+
+.pagina-acompanhamento .rolagem-acompanhamento {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-acompanhamento .tabela-acompanhamento {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.pagina-acompanhamento .tabela-acompanhamento th {
+    padding: 14px 12px;
+    background: #d3080c;
+    color: #ffffff;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-acompanhamento .tabela-acompanhamento td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e1e3e8;
+    color: #30343b;
+    font-size: 13px;
+}
+
+.pagina-acompanhamento .tabela-acompanhamento tbody tr:hover {
+    background: #fff5f5;
+}
+
+/* PRIORIDADES */
+
+.pagina-acompanhamento .prioridade-acompanhamento {
+    font-weight: 700;
+    color: #666d78;
+}
+
+.pagina-acompanhamento .prioridade-vermelho {
+    color: #d3080c !important;
+}
+
+.pagina-acompanhamento .prioridade-laranja {
+    color: #e67e00 !important;
+}
+
+.pagina-acompanhamento .prioridade-amarelo {
+    color: #c49a00 !important;
+}
+
+.pagina-acompanhamento .prioridade-verde {
+    color: #198754 !important;
+}
+
+/* STATUS DO ATENDIMENTO */
+
+.pagina-acompanhamento .etiqueta-acompanhamento {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagina-acompanhamento .etiqueta-andamento {
+    background: #fff1e4;
+    color: #b86100;
+}
+
+.pagina-acompanhamento .etiqueta-finalizado {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+/* TABELA VAZIA */
+
+.pagina-acompanhamento .acompanhamento-vazio {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+/* NAVEGAÇÃO INFERIOR */
+
+.pagina-acompanhamento .acoes-rodape-acompanhamento {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .pagina-acompanhamento .indicadores-acompanhamento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .pagina-acompanhamento .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-acompanhamento .cartao-acompanhamento {
+        padding: 20px 15px;
+    }
+
+    .pagina-acompanhamento .indicadores-acompanhamento {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-acompanhamento .grade-filtros-acompanhamento {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .pagina-acompanhamento .acoes-filtros-acompanhamento {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-acompanhamento .acoes-filtros-acompanhamento > * {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .pagina-acompanhamento .acoes-rodape-acompanhamento {
+        justify-content: stretch;
+    }
+
+    .pagina-acompanhamento .botao-voltar-distribuicao {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .pagina-acompanhamento .atualizacao-acompanhamento {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - US10 STATUS DAS AMBULÂNCIAS
+   ========================================== */
+
+.pagina-ambulancias .descricao-status-ambulancias {
+    margin-bottom: 20px;
+    color: #666d78;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pagina-ambulancias .tabela-ambulancias {
+    min-width: 950px;
+}
+
+/* FORMULÁRIO DE ALTERAÇÃO */
+
+.pagina-ambulancias .form-status-ambulancia {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagina-ambulancias .form-status-ambulancia select {
+    min-width: 150px;
+    padding: 9px 10px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.pagina-ambulancias .form-status-ambulancia select:focus {
+    outline: none;
+    border-color: #d3080c;
+}
+
+.pagina-ambulancias .botao-alterar-status {
+    padding: 10px 14px;
+    background: #bb0609;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagina-ambulancias .botao-alterar-status:hover {
+    background: #990003;
+}
+
+/* CORES DOS STATUS */
+
+.pagina-ambulancias .status-ambulancia.status-disponivel {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+.pagina-ambulancias .status-ambulancia.status-em_atendimento {
+    background: #fff1e4;
+    color: #b86100;
+}
+
+.pagina-ambulancias .status-ambulancia.status-indisponivel {
+    background: #fff0f0;
+    color: #d3080c;
+}
+
+.pagina-ambulancias .status-ambulancia.status-manutencao {
+    background: #ededed;
+    color: #555555;
+}
+
+/* AMBULÂNCIA OCUPADA */
+
+.pagina-ambulancias .aviso-status-bloqueado {
+    display: block;
+    color: #b86100;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-ambulancias .aviso-status-bloqueado small {
+    display: block;
+    margin-top: 5px;
+    color: #666d78;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* LINK PARA DISTRIBUIÇÃO */
+
+.pagina-ambulancias .link-distribuicao {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-ambulancias .form-status-ambulancia {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-ambulancias .form-status-ambulancia select,
+    .pagina-ambulancias .botao-alterar-status {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - US11 HISTÓRICO DE ATENDIMENTOS
+   ========================================== */
+
+.pagina-historico {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-historico .conteudo-interno {
+    width: 96%;
+    max-width: 1500px;
+}
+
+/* INDICADORES */
+
+.pagina-historico .indicadores-historico {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.pagina-historico .indicador-historico {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-left: 4px solid #d3080c;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.pagina-historico .indicador-historico p {
+    margin: 0 0 12px;
+    color: #666d78;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-historico .indicador-historico strong {
+    font-size: 32px;
+    color: #30343b;
+}
+
+/* PAINÉIS */
+
+.pagina-historico .painel-historico {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.pagina-historico .painel-historico h2 {
+    margin-bottom: 10px;
+    color: #30343b;
+    font-size: 21px;
+}
+
+.pagina-historico .descricao-historico {
+    margin-bottom: 20px;
+    color: #666d78;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FILTROS */
+
+.pagina-historico .campo-historico {
+    margin-bottom: 20px;
+}
+
+.pagina-historico .campo-historico label {
+    display: block;
+    margin-bottom: 8px;
+    color: #30343b;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.pagina-historico .campo-historico input,
+.pagina-historico .campo-historico select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-historico .campo-historico input:focus,
+.pagina-historico .campo-historico select:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+.pagina-historico .grade-historico {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* BOTÕES */
+
+.pagina-historico .acoes-historico {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pagina-historico .botao-historico-pesquisar {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #d3080c;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pagina-historico .botao-historico-pesquisar:hover {
+    background: #990003;
+}
+
+.pagina-historico .botao-historico-voltar {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #ffffff;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    color: #30343b;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pagina-historico .botao-historico-voltar:hover {
+    background: #f4f5f7;
+}
+
+/* RESULTADOS */
+
+.pagina-historico .topo-historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pagina-historico .tabela-historico-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-historico .tabela-historico {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.pagina-historico .tabela-historico th {
+    padding: 14px 12px;
+    background: #d3080c;
+    color: #ffffff;
+    text-align: left;
+    font-size: 13px;
+}
+
+.pagina-historico .tabela-historico td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e1e3e8;
+    color: #30343b;
+    font-size: 13px;
+}
+
+.pagina-historico .tabela-historico tbody tr:hover {
+    background: #fff5f5;
+}
+
+/* PRIORIDADES */
+
+.pagina-historico .prioridade-historico {
+    font-weight: 700;
+    color: #666d78;
+}
+
+.pagina-historico .prioridade-vermelho {
+    color: #d3080c !important;
+}
+
+.pagina-historico .prioridade-laranja {
+    color: #e67e00 !important;
+}
+
+.pagina-historico .prioridade-amarelo {
+    color: #c49a00 !important;
+}
+
+.pagina-historico .prioridade-verde {
+    color: #198754 !important;
+}
+
+/* STATUS */
+
+.pagina-historico .status-historico {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagina-historico .status-historico-ativo {
+    background: #fff1e4;
+    color: #b86100;
+}
+
+.pagina-historico .status-historico-finalizado {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+.pagina-historico .historico-vazio {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .pagina-historico .grade-historico {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .pagina-historico .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-historico .indicadores-historico {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-historico .painel-historico {
+        padding: 20px 15px;
+    }
+
+    .pagina-historico .grade-historico {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .pagina-historico .acoes-historico {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-historico .acoes-historico > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+
+/* ==========================================
+   SIGESAMU - US12 PESQUISA DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-pesquisa-ocorrencias {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-pesquisa-ocorrencias .conteudo-interno {
+    width: 96%;
+    max-width: 1500px;
+}
+
+.pagina-pesquisa-ocorrencias .painel-pesquisa-ocorrencias {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+/* CABEÇALHO DA LISTAGEM */
+
+.pagina-pesquisa-ocorrencias .cabecalho-listagem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.pagina-pesquisa-ocorrencias .cabecalho-listagem h2 {
+    color: #30343b;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.pagina-pesquisa-ocorrencias .descricao-pesquisa {
+    color: #666d78;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* FORMULÁRIO DE PESQUISA */
+
+.pagina-pesquisa-ocorrencias .formulario-pesquisa {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #f4f5f7;
+    border-radius: 8px;
+}
+
+.pagina-pesquisa-ocorrencias .campo-pesquisa-ocorrencia {
+    flex: 1;
+    min-width: 220px;
+}
+
+.pagina-pesquisa-ocorrencias .campo-pesquisa-ocorrencia label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #30343b;
+    font-size: 14px;
+}
+
+.pagina-pesquisa-ocorrencias .campo-pesquisa-ocorrencia input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-pesquisa-ocorrencias .campo-pesquisa-ocorrencia input:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211,8,12,0.12);
+}
+
+.pagina-pesquisa-ocorrencias .formulario-pesquisa .btn-salvar {
+    padding: 12px 22px;
+    background: #d3080c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-pesquisa-ocorrencias .formulario-pesquisa .btn-salvar:hover {
+    background: #990003;
+}
+
+.pagina-pesquisa-ocorrencias .formulario-pesquisa .botao-secundario {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #ffffff;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    color: #30343b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* RESULTADOS */
+
+.pagina-pesquisa-ocorrencias .resumo-resultados-ocorrencias {
+    margin-bottom: 15px;
+    color: #666d78;
+    font-size: 13px;
+}
+
+.pagina-pesquisa-ocorrencias .resumo-resultados-ocorrencias strong {
+    color: #d3080c;
+}
+
+/* TABELA */
+
+.pagina-pesquisa-ocorrencias .tabela-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th {
+    background: #d3080c;
+    color: #ffffff;
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias td {
+    padding: 14px 12px;
+    color: #30343b;
+    border-bottom: 1px solid #e1e3e8;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias tbody tr:hover {
+    background: #fff5f5;
+}
+
+.pagina-pesquisa-ocorrencias .descricao-ocorrencia {
+    max-width: 250px;
+    overflow-wrap: anywhere;
+}
+
+/* PRIORIDADES */
+
+.pagina-pesquisa-ocorrencias .prioridade-pesquisa {
+    font-weight: 700;
+    color: #666d78;
+}
+
+.pagina-pesquisa-ocorrencias .prioridade-vermelho {
+    color: #d3080c !important;
+}
+
+.pagina-pesquisa-ocorrencias .prioridade-laranja {
+    color: #e67e00 !important;
+}
+
+.pagina-pesquisa-ocorrencias .prioridade-amarelo {
+    color: #c49a00 !important;
+}
+
+.pagina-pesquisa-ocorrencias .prioridade-verde {
+    color: #198754 !important;
+}
+
+/* BOTÃO EDITAR */
+
+.pagina-pesquisa-ocorrencias .botao-editar {
+    display: inline-block;
+    padding: 9px 15px;
+    background: #bb0609;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-pesquisa-ocorrencias .botao-editar:hover {
+    background: #990003;
+    color: #ffffff;
+}
+
+/* ATALHOS PARA OUTROS MÓDULOS */
+
+.pagina-pesquisa-ocorrencias .atalhos-ocorrencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.pagina-pesquisa-ocorrencias .atalho-ocorrencias {
+    display: inline-block;
+    padding: 11px 15px;
+    border: 1px solid #d3080c;
+    border-radius: 6px;
+    color: #d3080c;
+    background: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-pesquisa-ocorrencias .atalho-ocorrencias:hover {
+    background: #fff1f1;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-pesquisa-ocorrencias .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-pesquisa-ocorrencias .painel-pesquisa-ocorrencias {
+        padding: 20px 15px;
+    }
+
+    .pagina-pesquisa-ocorrencias .formulario-pesquisa {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .pagina-pesquisa-ocorrencias .campo-pesquisa-ocorrencia {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pagina-pesquisa-ocorrencias .formulario-pesquisa .btn-salvar,
+    .pagina-pesquisa-ocorrencias .formulario-pesquisa .botao-secundario {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - AJUSTE DA TABELA DE OCORRÊNCIAS
+   ========================================== */
+
+/* Centraliza o conteúdo principal */
+.pagina-pesquisa-ocorrencias .conteudo-interno {
+    width: 98%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Ajusta o painel à largura disponível */
+.pagina-pesquisa-ocorrencias .painel-pesquisa-ocorrencias {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Mantém a tabela dentro do painel */
+.pagina-pesquisa-ocorrencias .tabela-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+/* Distribui melhor o espaço entre as colunas */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Ajusta cabeçalhos e células */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th,
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias td {
+    padding: 13px 9px;
+    font-size: 12px;
+    line-height: 1.5;
+    vertical-align: middle;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Largura das oito colunas */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(1) {
+    width: 4%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(2) {
+    width: 14%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(3) {
+    width: 12%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(4) {
+    width: 9%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(5) {
+    width: 15%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(6) {
+    width: 10%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(7) {
+    width: 25%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(8) {
+    width: 11%;
+}
+
+/* Limita o texto da descrição */
+.pagina-pesquisa-ocorrencias .descricao-ocorrencia {
+    max-width: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Mantém a coluna Ações organizada */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:last-child,
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias td:last-child {
+    text-align: center;
+}
+
+/* Botão Editar */
+.pagina-pesquisa-ocorrencias .botao-editar {
+    display: inline-block;
+    padding: 9px 14px;
+    background: #bb0609;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pagina-pesquisa-ocorrencias .botao-editar:hover {
+    background: #990003;
+}
+
+/* Em telas menores mantém rolagem horizontal */
+@media (max-width: 1100px) {
+
+    .pagina-pesquisa-ocorrencias .tabela-ocorrencias {
+        min-width: 950px;
+    }
+
+    .pagina-pesquisa-ocorrencias .painel-pesquisa-ocorrencias {
+        padding: 15px;
+    }
+}
+
+/* ==========================================
+   US12 - PESQUISA AVANÇADA DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-pesquisa-ocorrencias .pesquisa-avancada {
+    display: block;
+    width: 100%;
+    padding: 22px;
+    margin-bottom: 24px;
+    background: #f4f5f7;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* CAMPOS ORGANIZADOS EM GRADE */
+
+.pagina-pesquisa-ocorrencias .grade-pesquisa-avancada {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pagina-pesquisa-ocorrencias
+.grade-pesquisa-avancada
+.campo-pesquisa-ocorrencia {
+    min-width: 0;
+    width: 100%;
+}
+
+/* CAMPOS DE TEXTO, NÚMERO, DATA E SELEÇÃO */
+
+.pagina-pesquisa-ocorrencias
+.pesquisa-avancada
+input,
+
+.pagina-pesquisa-ocorrencias
+.pesquisa-avancada
+select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-pesquisa-ocorrencias
+.pesquisa-avancada
+input:focus,
+
+.pagina-pesquisa-ocorrencias
+.pesquisa-avancada
+select:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+/* BOTÕES */
+
+.pagina-pesquisa-ocorrencias .acoes-pesquisa-avancada {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.pagina-pesquisa-ocorrencias
+.acoes-pesquisa-avancada
+.btn-salvar {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #d3080c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-pesquisa-ocorrencias
+.acoes-pesquisa-avancada
+.btn-salvar:hover {
+    background: #990003;
+}
+
+.pagina-pesquisa-ocorrencias
+.acoes-pesquisa-avancada
+.botao-secundario {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .pagina-pesquisa-ocorrencias
+    .grade-pesquisa-avancada {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pagina-pesquisa-ocorrencias .pesquisa-avancada {
+        padding: 15px;
+    }
+
+    .pagina-pesquisa-ocorrencias
+    .grade-pesquisa-avancada {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-pesquisa-ocorrencias
+    .acoes-pesquisa-avancada {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-pesquisa-ocorrencias
+    .acoes-pesquisa-avancada > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - PAINEL PRINCIPAL DE GESTÃO
+   ========================================== */
+
+.pagina-painel {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-painel .conteudo-interno {
+    width: 96%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* APRESENTAÇÃO */
+
+.pagina-painel .boas-vindas-painel {
+    margin-bottom: 35px;
+}
+
+.pagina-painel .boas-vindas-painel h1 {
+    color: #30343b;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.pagina-painel .boas-vindas-painel p {
+    max-width: 750px;
+    color: #666d78;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* CABEÇALHO DOS MÓDULOS */
+
+.pagina-painel .cabecalho-secao-painel {
+    margin-bottom: 25px;
+}
+
+.pagina-painel .cabecalho-secao-painel h2 {
+    color: #30343b;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.pagina-painel .cabecalho-secao-painel p {
+    color: #666d78;
+    font-size: 14px;
+}
+
+/* GRADE DOS MÓDULOS */
+
+.pagina-painel .grade-modulos-painel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* CARTÕES */
+
+.pagina-painel .card-modulo-painel {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.pagina-painel .card-modulo-painel:hover {
+    border-color: #d3080c;
+    transform: translateY(-2px);
+}
+
+.pagina-painel .numero-modulo-painel {
+    color: #d3080c;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.pagina-painel .card-modulo-painel h3 {
+    color: #30343b;
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.pagina-painel .card-modulo-painel p {
+    color: #666d78;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 25px;
+}
+
+/* LINKS DOS MÓDULOS */
+
+.pagina-painel .links-modulo-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.pagina-painel .links-modulo-painel a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: #d3080c;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-painel .links-modulo-painel a:hover {
+    background: #990003;
+}
+
+/* FLUXO DE ATENDIMENTO */
+
+.pagina-painel .fluxo-painel {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.pagina-painel .fluxo-painel h2 {
+    color: #30343b;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.pagina-painel .fluxo-painel p {
+    color: #666d78;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.pagina-painel .etapas-fluxo-painel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pagina-painel .etapas-fluxo-painel span {
+    display: block;
+    padding: 15px;
+    background: #f4f5f7;
+    border-left: 3px solid #d3080c;
+    border-radius: 6px;
+    color: #30343b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* AVISO */
+
+.pagina-painel .aviso-painel {
+    margin: 20px 0 35px;
+    color: #666d78;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+
+    .pagina-painel .grade-modulos-painel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pagina-painel .etapas-fluxo-painel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .pagina-painel .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-painel .boas-vindas-painel h1 {
+        font-size: 26px;
+    }
+
+    .pagina-painel .grade-modulos-painel {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-painel .etapas-fluxo-painel {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-painel .card-modulo-painel {
+        padding: 20px;
+    }
+
+    .pagina-painel .fluxo-painel {
+        padding: 20px;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - PÁGINA INSTITUCIONAL
+   ========================================== */
+
+.pagina-institucional {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ROLAGEM SUAVE */
+
+.pagina-institucional {
+    scroll-behavior: smooth;
+}
+
+.pagina-institucional section[id] {
+    scroll-margin-top: 110px;
+}
+
+/* SEÇÃO INFORMATIVA */
+
+.pagina-institucional .secao-informativa {
+    background: #f4f5f7;
+    padding: 70px 0;
+}
+
+.pagina-institucional .cabecalho-informativo {
+    margin-bottom: 35px;
+}
+
+.pagina-institucional .cabecalho-informativo h2 {
+    font-size: 30px;
+    color: #1d2a44;
+    margin: 10px 0 14px;
+}
+
+.pagina-institucional .cabecalho-informativo p {
+    max-width: 750px;
+    color: #666d78;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* INFORMAÇÕES SOBRE O SAMU */
+
+.pagina-institucional .informacoes-samu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.pagina-institucional .informacao-samu {
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+
+.pagina-institucional .numero-informacao {
+    display: block;
+    margin-bottom: 18px;
+    color: #d3080c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-institucional .informacao-samu h3 {
+    margin: 0 0 15px;
+    color: #1d2a44;
+    font-size: 20px;
+}
+
+.pagina-institucional .informacao-samu p {
+    margin: 0 0 12px;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pagina-institucional .informacao-samu p:last-child {
+    margin-bottom: 0;
+}
+
+/* COMO FUNCIONA O SAMU */
+
+.pagina-institucional .funcionamento-samu {
+    padding: 70px 0;
+    background: #ffffff;
+}
+
+.pagina-institucional .etapas-samu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pagina-institucional .etapa-samu {
+    padding: 25px;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.pagina-institucional .etapa-samu span {
+    display: block;
+    color: #d3080c;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.pagina-institucional .etapa-samu h3 {
+    color: #1d2a44;
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.pagina-institucional .etapa-samu p {
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+
+    .pagina-institucional .etapas-samu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .pagina-institucional .secao-informativa,
+    .pagina-institucional .funcionamento-samu {
+        padding: 45px 0;
+    }
+
+    .pagina-institucional .informacoes-samu,
+    .pagina-institucional .etapas-samu {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-institucional .informacao-samu,
+    .pagina-institucional .etapa-samu {
+        padding: 22px;
+    }
+
+    .pagina-institucional .cabecalho-informativo h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* ==========================================
+   SIGESAMU - MENU INTERNO REUTILIZÁVEL
+   ========================================== */
+
+.pagina-interna .cabecalho .navegacao {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 96%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.pagina-interna .cabecalho .marca {
+    flex-shrink: 0;
+}
+
+.pagina-interna .menu-interno {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    min-width: 0;
+}
+
+.pagina-interna .menu-interno a {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pagina-interna .menu-interno a:hover {
+    text-decoration: underline;
+}
+
+.pagina-interna .form-sair {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+@media (max-width: 1000px) {
+
+    .pagina-interna .cabecalho .navegacao {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .pagina-interna .menu-interno {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .pagina-interna .form-sair {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pagina-interna .menu-interno {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 10px 0;
+    }
+
+    .pagina-interna .menu-interno a {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - STATUS DAS EQUIPES
+   ========================================== */
+
+.pagina-equipes .status-equipe {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagina-equipes .status-equipe.status-disponivel {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+.pagina-equipes .status-equipe.status-em_atendimento {
+    background: #fff1e4;
+    color: #b86100;
+}
+
+.pagina-equipes .status-equipe.status-indisponivel {
+    background: #fff0f0;
+    color: #d3080c;
+}
+
+.pagina-equipes .status-equipe.status-manutencao {
+    background: #ededed;
+    color: #555555;
+}
+
+/* LINK PARA AMBULÂNCIAS */
+
+.pagina-equipes .link-equipes {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.pagina-equipes .link-equipes:hover {
+    background: #990003;
+    color: #ffffff;
+}
+/* =========================================
+   PACIENTE - FORMULÁRIO MAIS COMPACTO
+========================================= */
+
+.conteudo-compacto {
+    padding-top: 18px;
+    padding-bottom: 24px;
+}
+
+.titulo-pagina-compacto {
+    margin-bottom: 14px;
+}
+
+.titulo-pagina-compacto h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+}
+
+.titulo-pagina-compacto p {
+    margin-bottom: 0;
+    font-size: 0.98rem;
+}
+
+.painel-formulario-compacto {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    border-radius: 14px;
+}
+
+.formulario-compacto .form-row {
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.formulario-compacto .form-group label {
+    font-size: 0.96rem;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+}
+
+.formulario-compacto .form-group input,
+.formulario-compacto .form-group select,
+.formulario-compacto .form-group textarea {
+    padding: 12px 14px;
+    font-size: 0.98rem;
+    border-radius: 10px;
+}
+
+.formulario-compacto .form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-actions-compacto {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.pagina-pacientes .painel-formulario {
+    box-sizing: border-box;
+}
+
+.pagina-pacientes .w-50 {
+    flex: 1 1 calc(50% - 7px);
+}
+
+.pagina-pacientes .w-full {
+    flex: 1 1 100%;
+}
+
+/* Melhora visual em telas grandes */
+@media (min-width: 1200px) {
+    .painel-formulario-compacto {
+        max-width: 920px;
+    }
+
+    .formulario-compacto .form-group input,
+    .formulario-compacto .form-group select,
+    .formulario-compacto .form-group textarea {
+        padding: 10px 12px;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .painel-formulario-compacto {
+        padding: 18px 16px;
+    }
+
+    .formulario-compacto .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .pagina-pacientes .w-50,
+    .pagina-pacientes .w-full {
+        flex: 1 1 100%;
+    }
+
+    .form-actions-compacto {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions-compacto .btn-limpar,
+    .form-actions-compacto .btn-salvar {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - LISTA DE PACIENTES
+   ========================================== */
+
+.pagina-lista-pacientes {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-lista-pacientes .conteudo-lista-pacientes {
+    width: 96%;
+    max-width: 1350px;
+    margin: 0 auto;
+}
+
+/* PAINÉIS */
+
+.pagina-lista-pacientes .painel-lista-pacientes {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO DA LISTAGEM */
+
+.pagina-lista-pacientes .cabecalho-lista-pacientes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pagina-lista-pacientes .cabecalho-lista-pacientes h2 {
+    color: #30343b;
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.pagina-lista-pacientes .cabecalho-lista-pacientes p {
+    color: #666d78;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* PESQUISA */
+
+.pagina-lista-pacientes .pesquisa-pacientes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pagina-lista-pacientes .pesquisa-pacientes input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-lista-pacientes .pesquisa-pacientes input:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211,8,12,0.12);
+}
+
+/* BOTÕES */
+
+.pagina-lista-pacientes .botao-novo-paciente {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #d3080c;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pagina-lista-pacientes .botao-novo-paciente:hover {
+    background: #990003;
+    color: #ffffff;
+}
+
+.pagina-lista-pacientes .botao-voltar-painel-pacientes {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #ffffff;
+    color: #30343b;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-lista-pacientes .botao-voltar-painel-pacientes:hover {
+    background: #f4f5f7;
+}
+
+/* TABELA */
+
+.pagina-lista-pacientes .tabela-responsiva-pacientes {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-lista-pacientes .tabela-pacientes {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.pagina-lista-pacientes .tabela-pacientes th {
+    padding: 14px 12px;
+    background: #d3080c;
+    color: #ffffff;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pagina-lista-pacientes .tabela-pacientes td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e1e3e8;
+    color: #30343b;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.pagina-lista-pacientes .tabela-pacientes tbody tr:hover {
+    background: #fff5f5;
+}
+
+.pagina-lista-pacientes .coluna-acoes-pacientes {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.pagina-lista-pacientes .botao-editar-pacientes {
+    display: inline-block;
+    padding: 9px 16px;
+    background: #bb0609;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pagina-lista-pacientes .botao-editar-pacientes:hover {
+    background: #990003;
+    color: #ffffff;
+}
+
+.pagina-lista-pacientes .sem-registros-pacientes {
+    text-align: center;
+    padding: 30px;
+    color: #666d78;
+}
+
+/* NAVEGAÇÃO INFERIOR */
+
+.pagina-lista-pacientes .acoes-lista-pacientes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-lista-pacientes .conteudo-lista-pacientes {
+        width: 94%;
+    }
+
+    .pagina-lista-pacientes .painel-lista-pacientes {
+        padding: 18px 14px;
+    }
+
+    .pagina-lista-pacientes .pesquisa-pacientes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-lista-pacientes .pesquisa-pacientes input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .pagina-lista-pacientes .cabecalho-lista-pacientes {
+        align-items: stretch;
+    }
+
+    .pagina-lista-pacientes .acoes-lista-pacientes {
+        flex-direction: column;
+    }
+
+    .pagina-lista-pacientes .acoes-lista-pacientes > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - CADASTRO DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-cadastro-ocorrencia {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CENTRALIZA O CONTEÚDO */
+
+.pagina-cadastro-ocorrencia .conteudo-interno {
+    width: 96%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* PAINEL COMPACTO */
+
+.pagina-cadastro-ocorrencia .painel-cadastro-ocorrencia {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+/* CAMPOS */
+
+.pagina-cadastro-ocorrencia .formulario-ocorrencia .form-row {
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+.pagina-cadastro-ocorrencia .formulario-ocorrencia label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #30343b;
+}
+
+.pagina-cadastro-ocorrencia .formulario-ocorrencia input,
+.pagina-cadastro-ocorrencia .formulario-ocorrencia select,
+.pagina-cadastro-ocorrencia .formulario-ocorrencia textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-cadastro-ocorrencia .formulario-ocorrencia textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.pagina-cadastro-ocorrencia .formulario-ocorrencia input:focus,
+.pagina-cadastro-ocorrencia .formulario-ocorrencia select:focus,
+.pagina-cadastro-ocorrencia .formulario-ocorrencia textarea:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211,8,12,0.12);
+}
+
+/* BOTÕES */
+
+.pagina-cadastro-ocorrencia .acoes-cadastro-ocorrencia {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pagina-cadastro-ocorrencia .acoes-cadastro-ocorrencia > * {
+    text-align: center;
+}
+
+/* NAVEGAÇÃO INFERIOR */
+
+.pagina-cadastro-ocorrencia .navegacao-ocorrencia {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-cadastro-ocorrencia .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-cadastro-ocorrencia .painel-cadastro-ocorrencia {
+        padding: 20px 15px;
+    }
+
+    .pagina-cadastro-ocorrencia .formulario-ocorrencia .form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pagina-cadastro-ocorrencia .acoes-cadastro-ocorrencia,
+    .pagina-cadastro-ocorrencia .navegacao-ocorrencia {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-cadastro-ocorrencia .acoes-cadastro-ocorrencia > *,
+    .pagina-cadastro-ocorrencia .navegacao-ocorrencia > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - CONSULTA DE OCORRÊNCIAS
+   ========================================== */
+
+.pagina-pesquisa-ocorrencias .navegacao-lista-ocorrencias {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    gap: 12px;
+}
+
+.pagina-pesquisa-ocorrencias .navegacao-lista-ocorrencias a {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .pagina-pesquisa-ocorrencias .navegacao-lista-ocorrencias {
+        flex-direction: column;
+    }
+
+    .pagina-pesquisa-ocorrencias .navegacao-lista-ocorrencias a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - NAVEGAÇÃO DA CLASSIFICAÇÃO
+   ========================================== */
+
+.pagina-classificacao .acoes-classificacao {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pagina-classificacao .acoes-classificacao a {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-classificacao .acoes-classificacao {
+        flex-direction: column;
+    }
+
+    .pagina-classificacao .acoes-classificacao a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - DEFINIR PRIORIDADE
+   ========================================== */
+
+.pagina-definir-prioridade {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CONTEÚDO CENTRALIZADO */
+
+.pagina-definir-prioridade .conteudo-interno {
+    max-width: 1000px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+/* PAINEL COMPACTO */
+
+.pagina-definir-prioridade .painel-definir-prioridade {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 28px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* INFORMAÇÕES DA OCORRÊNCIA */
+
+.pagina-definir-prioridade .informacao-prioridade {
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    background: #f7f8fa;
+    border: 1px solid #e1e3e8;
+    border-radius: 8px;
+}
+
+.pagina-definir-prioridade .informacao-prioridade strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #30343b;
+    font-size: 13px;
+}
+
+.pagina-definir-prioridade .informacao-prioridade p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #555e69;
+    overflow-wrap: anywhere;
+}
+
+.pagina-definir-prioridade .informacao-prioridade p:last-child {
+    margin-bottom: 0;
+}
+
+/* FORMULÁRIO */
+
+.pagina-definir-prioridade .formulario-definir-prioridade .form-row {
+    margin-bottom: 14px;
+}
+
+.pagina-definir-prioridade .formulario-definir-prioridade label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-definir-prioridade .formulario-definir-prioridade select,
+.pagina-definir-prioridade .formulario-definir-prioridade textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+}
+
+.pagina-definir-prioridade .formulario-definir-prioridade textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.pagina-definir-prioridade .formulario-definir-prioridade select:focus,
+.pagina-definir-prioridade .formulario-definir-prioridade textarea:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+/* BOTÕES */
+
+.pagina-definir-prioridade .acoes-definir-prioridade,
+.pagina-definir-prioridade .navegacao-definir-prioridade {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pagina-definir-prioridade .navegacao-definir-prioridade {
+    margin-top: 18px;
+    margin-bottom: 26px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-definir-prioridade .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-definir-prioridade .painel-definir-prioridade {
+        padding: 18px 16px;
+    }
+
+    .pagina-definir-prioridade .acoes-definir-prioridade,
+    .pagina-definir-prioridade .navegacao-definir-prioridade {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-definir-prioridade .acoes-definir-prioridade > *,
+    .pagina-definir-prioridade .navegacao-definir-prioridade > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   SIGESAMU - EDITAR OCORRÊNCIA
+   ========================================== */
+
+.pagina-editar-ocorrencia {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CENTRALIZA O CONTEÚDO */
+
+.pagina-editar-ocorrencia .conteudo-interno {
+    width: 95%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+/* QUADRO DO FORMULÁRIO */
+
+.pagina-editar-ocorrencia .painel-editar-ocorrencia {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 28px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* IDENTIFICAÇÃO DA OCORRÊNCIA */
+
+.pagina-editar-ocorrencia .cabecalho-edicao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.pagina-editar-ocorrencia .cabecalho-edicao h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #30343b;
+}
+
+.pagina-editar-ocorrencia .identificador-ocorrencia {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 6px;
+    color: #666d78;
+    background: #f4f5f7;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia .form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia .form-group {
+    min-width: 0;
+}
+
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #30343b;
+}
+
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia input,
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia select,
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+}
+
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia input:focus,
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia select:focus,
+.pagina-editar-ocorrencia .formulario-editar-ocorrencia textarea:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+/* BOTÕES */
+
+.pagina-editar-ocorrencia .acoes-editar-ocorrencia,
+.pagina-editar-ocorrencia .navegacao-editar-ocorrencia {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pagina-editar-ocorrencia .navegacao-editar-ocorrencia {
+    margin-top: 18px;
+    margin-bottom: 28px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-editar-ocorrencia .conteudo-interno {
+        width: 94%;
+    }
+
+    .pagina-editar-ocorrencia .painel-editar-ocorrencia {
+        padding: 18px 16px;
+    }
+
+    .pagina-editar-ocorrencia .formulario-editar-ocorrencia .form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pagina-editar-ocorrencia .formulario-editar-ocorrencia .w-50 {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .pagina-editar-ocorrencia .acoes-editar-ocorrencia,
+    .pagina-editar-ocorrencia .navegacao-editar-ocorrencia {
+        flex-direction: column;
+    }
+
+    .pagina-editar-ocorrencia .acoes-editar-ocorrencia > *,
+    .pagina-editar-ocorrencia .navegacao-editar-ocorrencia > * {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   US13 - NOTIFICAÇÕES DO SIGESAMU
+   ========================================== */
+
+.pagina-painel .secao-notificacoes-painel {
+    margin: 24px 0 32px;
+}
+
+.pagina-painel .cabecalho-notificacoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.pagina-painel .cabecalho-notificacoes h2 {
+    margin: 7px 0;
+    font-size: 23px;
+    color: #30343b;
+}
+
+.pagina-painel .cabecalho-notificacoes p {
+    margin: 0;
+    font-size: 14px;
+    color: #666d78;
+}
+
+.pagina-painel .link-consultar-notificacoes {
+    color: #bb0609;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pagina-painel .link-consultar-notificacoes:hover {
+    text-decoration: underline;
+}
+
+/* INDICADORES */
+
+.pagina-painel .grade-indicadores-sigesamu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pagina-painel .card-indicador-sigesamu {
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.pagina-painel .indicador-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagina-painel .indicador-rotulo {
+    color: #555e69;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-painel .indicador-icone {
+    font-size: 22px;
+}
+
+.pagina-painel .indicador-numero {
+    display: block;
+    margin: 12px 0 5px;
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #30343b;
+}
+
+.pagina-painel .card-indicador-sigesamu p {
+    margin: 7px 0 15px;
+    color: #666d78;
+    font-size: 13px;
+}
+
+.pagina-painel .card-indicador-sigesamu a {
+    color: #bb0609;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pagina-painel .card-indicador-sigesamu a:hover {
+    text-decoration: underline;
+}
+
+.pagina-painel .indicador-com-pendencia {
+    border-left: 4px solid #d3080c;
+}
+
+.pagina-painel .indicador-sem-pendencia {
+    border-left: 4px solid #198754;
+}
+
+/* AVISO DE PENDÊNCIAS */
+
+.pagina-painel .aviso-notificacao-sigesamu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 18px;
+    padding: 17px 20px;
+    background: #fff5f5;
+    border: 1px solid #edc5c6;
+    border-left: 4px solid #d3080c;
+    border-radius: 8px;
+}
+
+.pagina-painel .aviso-notificacao-texto strong {
+    color: #a7070b;
+    font-size: 14px;
+}
+
+.pagina-painel .aviso-notificacao-texto p {
+    margin: 6px 0 0;
+    color: #555e69;
+    font-size: 13px;
+}
+
+.pagina-painel .botao-notificacao-sigesamu {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 6px;
+    background: #bb0609;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-painel .botao-notificacao-sigesamu:hover {
+    background: #990003;
+    color: #ffffff;
+}
+
+/* NENHUMA PENDÊNCIA */
+
+.pagina-painel .aviso-sem-pendencias-sigesamu {
+    margin-top: 18px;
+    padding: 15px 18px;
+    background: #f0f8f3;
+    border: 1px solid #c6e5d2;
+    border-radius: 8px;
+}
+
+.pagina-painel .aviso-sem-pendencias-sigesamu strong {
+    font-size: 14px;
+    color: #198754;
+}
+
+.pagina-painel .aviso-sem-pendencias-sigesamu p {
+    margin: 5px 0 0;
+    color: #555e69;
+    font-size: 13px;
+}
+
+/* TELAS MENORES */
+
+@media (max-width: 700px) {
+
+    .pagina-painel .grade-indicadores-sigesamu {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-painel .card-indicador-sigesamu {
+        padding: 18px;
+    }
+
+    .pagina-painel .indicador-numero {
+        font-size: 32px;
+    }
+
+    .pagina-painel .aviso-notificacao-sigesamu {
+        align-items: stretch;
+    }
+
+    .pagina-painel .botao-notificacao-sigesamu {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   US13 - INDICADORES DE RECURSOS
+   ========================================== */
+
+.pagina-painel .grade-indicadores-sigesamu
+.card-indicador-sigesamu:nth-child(3),
+.pagina-painel .grade-indicadores-sigesamu
+.card-indicador-sigesamu:nth-child(5) {
+    border-left: 4px solid #198754;
+}
+
+.pagina-painel .grade-indicadores-sigesamu
+.card-indicador-sigesamu:nth-child(4),
+.pagina-painel .grade-indicadores-sigesamu
+.card-indicador-sigesamu:nth-child(6) {
+    border-left: 4px solid #d3080c;
+}
+
+.pagina-painel .card-indicador-sigesamu {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .pagina-painel .grade-indicadores-sigesamu {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   US13 - CENTRAL DE NOTIFICAÇÕES
+   ========================================== */
+
+.pagina-notificacoes {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-notificacoes .conteudo-interno {
+    max-width: 1150px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.pagina-notificacoes .grade-resumo-notificacoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.pagina-notificacoes .resumo-notificacao {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e1e3e8;
+    border-left: 4px solid #d3080c;
+    border-radius: 9px;
+}
+
+.pagina-notificacoes .resumo-notificacao span {
+    display: block;
+    font-size: 13px;
+    color: #555e69;
+    font-weight: 600;
+}
+
+.pagina-notificacoes .resumo-notificacao strong {
+    display: block;
+    font-size: 32px;
+    margin-top: 8px;
+    color: #30343b;
+}
+
+.pagina-notificacoes .painel-notificacao {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    padding: 22px;
+}
+
+.pagina-notificacoes .topo-notificacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.pagina-notificacoes .topo-notificacao h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.pagina-notificacoes .btn-notificacao {
+    display: inline-block;
+    background: #bb0609;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pagina-notificacoes .btn-notificacao:hover {
+    background: #990003;
+    color: white;
+}
+
+.pagina-notificacoes .tabela-notificacao-rolagem {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pagina-notificacoes .tabela-notificacao {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+}
+
+.pagina-notificacoes .tabela-notificacao th {
+    padding: 12px;
+    text-align: left;
+    background: #d3080c;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.pagina-notificacoes .tabela-notificacao td {
+    padding: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #e1e3e8;
+}
+
+.pagina-notificacoes .status-notificacao {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #fff0f0;
+    color: #bb0609;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.pagina-notificacoes .mensagem-notificacao-vazia {
+    padding: 15px;
+    background: #f4f5f7;
+    border-radius: 6px;
+    color: #555e69;
+}
+
+.pagina-notificacoes .acoes-notificacoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 28px;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-notificacoes .grade-resumo-notificacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-notificacoes .painel-notificacao {
+        padding: 16px;
+    }
+
+    .pagina-notificacoes .acoes-notificacoes {
+        flex-direction: column;
+    }
+
+    .pagina-notificacoes .acoes-notificacoes a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   US14 - GERENCIAMENTO DE USUÁRIOS
+   ========================================== */
+
+.pagina-usuarios {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-usuarios .conteudo-interno {
+    max-width: 1100px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.pagina-usuarios .painel-usuarios {
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    box-sizing: border-box;
+}
+
+.pagina-usuarios .painel-usuarios h2 {
+    margin: 0 0 18px;
+    font-size: 21px;
+}
+
+.pagina-usuarios .grade-usuarios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pagina-usuarios .campo-usuario {
+    min-width: 0;
+}
+
+.pagina-usuarios .campo-usuario label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.pagina-usuarios .campo-usuario input,
+.pagina-usuarios .campo-usuario select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+.pagina-usuarios .campo-usuario input:focus,
+.pagina-usuarios .campo-usuario select:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+.pagina-usuarios .observacao-usuarios,
+.pagina-usuarios .descricao-usuarios {
+    color: #666d78;
+    font-size: 13px;
+}
+
+.pagina-usuarios .observacao-usuarios {
+    margin-top: 14px;
+}
+
+.pagina-usuarios .acoes-usuarios {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.pagina-usuarios .tabela-usuarios-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 7px;
+}
+
+.pagina-usuarios .tabela-usuarios {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.pagina-usuarios .tabela-usuarios th {
+    padding: 13px 12px;
+    text-align: left;
+    background: #d3080c;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.pagina-usuarios .tabela-usuarios td {
+    padding: 12px;
+    border-bottom: 1px solid #e1e3e8;
+    font-size: 13px;
+}
+
+.pagina-usuarios .perfil-usuario,
+.pagina-usuarios .status-usuario {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.pagina-usuarios .perfil-usuario {
+    background: #f1f2f5;
+    color: #30343b;
+}
+
+.pagina-usuarios .usuario-ativo {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+.pagina-usuarios .usuario-inativo {
+    background: #fff0f0;
+    color: #bb0609;
+}
+
+.pagina-usuarios .botao-status-usuario {
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 6px;
+    background: #bb0609;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.pagina-usuarios .botao-status-usuario:hover {
+    background: #990003;
+}
+
+.pagina-usuarios .sem-usuarios {
+    text-align: center;
+    padding: 24px;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-usuarios .grade-usuarios {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-usuarios .painel-usuarios {
+        padding: 18px 15px;
+    }
+
+    .pagina-usuarios .acoes-usuarios {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-usuarios .acoes-usuarios > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   US14 - EDIÇÃO E GERENCIAMENTO DE USUÁRIOS
+   ========================================== */
+
+.pagina-usuarios .coluna-acoes-usuario {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagina-usuarios .botao-editar-usuario {
+    display: inline-block;
+    padding: 9px 13px;
+    background: #30343b;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-usuarios .botao-editar-usuario:hover {
+    background: #1f2329;
+    color: #ffffff;
+}
+
+.pagina-usuarios .form-status-usuario {
+    display: inline-flex;
+    margin: 0;
+}
+
+.pagina-editar-usuario .conteudo-interno {
+    max-width: 980px;
+}
+
+.pagina-editar-usuario .campo-status-edicao {
+    padding: 12px 13px;
+    background: #f4f5f7;
+    border: 1px solid #e1e3e8;
+    border-radius: 6px;
+    color: #30343b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-editar-usuario
+.campo-usuario input[readonly],
+.pagina-editar-usuario
+.campo-usuario select:disabled {
+    background: #f1f2f5;
+    color: #666d78;
+    cursor: not-allowed;
+}
+
+.pagina-editar-usuario .painel-usuarios {
+    margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+    .pagina-usuarios .coluna-acoes-usuario {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-usuarios .coluna-acoes-usuario a,
+    .pagina-usuarios .coluna-acoes-usuario button {
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* ==========================================
+   US16 - GESTÃO DE HOSPITAIS
+   ========================================== */
+
+.pagina-hospitais {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-hospitais .conteudo-interno {
+    max-width: 1250px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.pagina-hospitais .painel-hospitais {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.pagina-hospitais .painel-hospitais h2 {
+    margin: 0 0 20px;
+    font-size: 21px;
+    color: #30343b;
+}
+
+.pagina-hospitais .grade-hospitais {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pagina-hospitais .campo-hospital {
+    min-width: 0;
+}
+
+.pagina-hospitais .campo-largo {
+    grid-column: 1 / -1;
+}
+
+.pagina-hospitais .campo-hospital label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-hospitais .campo-hospital input,
+.pagina-hospitais .campo-hospital select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: white;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 14px;
+}
+
+.pagina-hospitais .campo-hospital input:focus,
+.pagina-hospitais .campo-hospital select:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211, 8, 12, 0.12);
+}
+
+.pagina-hospitais .acoes-hospitais {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pagina-hospitais .topo-lista-hospitais {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pagina-hospitais .topo-lista-hospitais span {
+    font-size: 13px;
+    color: #666d78;
+}
+
+.pagina-hospitais .campo-filtro-hospital {
+    max-width: 420px;
+    margin-bottom: 18px;
+}
+
+.pagina-hospitais .tabela-hospitais-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 7px;
+}
+
+.pagina-hospitais .tabela-hospitais {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.pagina-hospitais .tabela-hospitais th {
+    background: #d3080c;
+    color: white;
+    padding: 13px 12px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.pagina-hospitais .tabela-hospitais td {
+    padding: 12px;
+    border-bottom: 1px solid #e1e3e8;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.pagina-hospitais .tabela-hospitais tr:hover {
+    background: #fff5f5;
+}
+
+.pagina-hospitais .status-hospital {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pagina-hospitais .hospital-ativo {
+    background: #e6f5ec;
+    color: #198754;
+}
+
+.pagina-hospitais .hospital-inativo {
+    background: #fff0f0;
+    color: #bb0609;
+}
+
+.pagina-hospitais .acoes-tabela-hospital {
+    white-space: nowrap;
+}
+
+.pagina-hospitais .acoes-tabela-hospital form {
+    display: inline-block;
+    margin: 0;
+}
+
+.pagina-hospitais .botao-editar-hospital,
+.pagina-hospitais .botao-status-hospital {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagina-hospitais .botao-editar-hospital {
+    text-decoration: none;
+    background: #30343b;
+    color: white;
+    margin-right: 6px;
+}
+
+.pagina-hospitais .botao-status-hospital {
+    background: #bb0609;
+    color: white;
+}
+
+.pagina-hospitais .botao-editar-hospital:hover {
+    background: #1f2329;
+}
+
+.pagina-hospitais .botao-status-hospital:hover {
+    background: #990003;
+}
+
+@media (max-width: 700px) {
+    .pagina-hospitais .grade-hospitais {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-hospitais .campo-largo {
+        grid-column: auto;
+    }
+
+    .pagina-hospitais .painel-hospitais {
+        padding: 18px 15px;
+    }
+
+    .pagina-hospitais .acoes-hospitais {
+        flex-direction: column;
+    }
+
+    .pagina-hospitais .acoes-hospitais > * {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================
+   US17 - ENCAMINHAMENTO DE PACIENTES
+   ========================================== */
+
+.pagina-encaminhamentos {
+    background: #f4f5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-encaminhamentos .conteudo-interno {
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.pagina-encaminhamentos .painel-encaminhamentos {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-sizing: border-box;
+}
+
+.pagina-encaminhamentos .painel-encaminhamentos h2 {
+    margin: 0 0 20px;
+    font-size: 21px;
+    color: #30343b;
+}
+
+.pagina-encaminhamentos .grade-encaminhamento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pagina-encaminhamentos .campo-encaminhamento {
+    min-width: 0;
+}
+
+.pagina-encaminhamentos .campo-largo {
+    grid-column: 1 / -1;
+}
+
+.pagina-encaminhamentos .campo-encaminhamento label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #30343b;
+}
+
+.pagina-encaminhamentos .campo-encaminhamento select,
+.pagina-encaminhamentos .campo-encaminhamento textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd2dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #30343b;
+    font: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.pagina-encaminhamentos .campo-encaminhamento textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.pagina-encaminhamentos .campo-encaminhamento select:focus,
+.pagina-encaminhamentos .campo-encaminhamento textarea:focus {
+    outline: none;
+    border-color: #d3080c;
+    box-shadow: 0 0 0 3px rgba(211,8,12,0.12);
+}
+
+.pagina-encaminhamentos .orientacao-encaminhamento {
+    color: #666d78;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.pagina-encaminhamentos .acoes-encaminhamento {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 26px;
+}
+
+.pagina-encaminhamentos .topo-encaminhamentos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.pagina-encaminhamentos .topo-encaminhamentos h2 {
+    margin: 0;
+}
+
+.pagina-encaminhamentos .topo-encaminhamentos span {
+    color: #666d78;
+    font-size: 13px;
+}
+
+.pagina-encaminhamentos .tabela-encaminhamentos-rolagem {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 7px;
+}
+
+.pagina-encaminhamentos .tabela-encaminhamentos {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+.pagina-encaminhamentos .tabela-encaminhamentos th {
+    padding: 13px 12px;
+    background: #d3080c;
+    color: #ffffff;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pagina-encaminhamentos .tabela-encaminhamentos td {
+    padding: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #e1e3e8;
+    vertical-align: top;
+}
+
+.pagina-encaminhamentos .sem-encaminhamentos {
+    text-align: center;
+    padding: 25px;
+    color: #666d78;
+}
+
+@media (max-width: 700px) {
+
+    .pagina-encaminhamentos .grade-encaminhamento {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-encaminhamentos .campo-largo {
+        grid-column: auto;
+    }
+
+    .pagina-encaminhamentos .painel-encaminhamentos {
+        padding: 18px 15px;
+    }
+
+    .pagina-encaminhamentos .acoes-encaminhamento {
+        flex-direction: column;
+    }
+
+    .pagina-encaminhamentos .acoes-encaminhamento > * {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   US18 - NOTIFICAÇÕES DE NOVAS OCORRÊNCIAS
+   ========================================== */
+
+.pagina-notificacoes .contador-novas-ocorrencias {
+    display: inline-block;
+    min-width: 24px;
+    padding: 4px 9px;
+    margin-left: 8px;
+    border-radius: 20px;
+    background: #d3080c;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.pagina-notificacoes .etiqueta-nova-ocorrencia {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: #fff0f0;
+    color: #bb0609;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-notificacoes .acoes-nova-ocorrencia {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagina-notificacoes .acoes-nova-ocorrencia form {
+    margin: 0;
+}
+
+.pagina-notificacoes .botao-consultar-notificacao,
+.pagina-notificacoes .botao-ler-notificacao {
+    display: inline-block;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.pagina-notificacoes .botao-consultar-notificacao {
+    background: #30343b;
+    color: #ffffff;
+}
+
+.pagina-notificacoes .botao-ler-notificacao {
+    border: 1px solid #cbd2dc;
+    background: #ffffff;
+    color: #30343b;
+}
+
+.pagina-notificacoes .botao-consultar-notificacao:hover {
+    background: #1f2329;
+    color: #ffffff;
+}
+
+.pagina-notificacoes .botao-ler-notificacao:hover {
+    background: #f4f5f7;
+}
+
+.pagina-notificacoes .observacao-novas-ocorrencias {
+    margin: 15px 0 0;
+    color: #666d78;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .pagina-notificacoes .acoes-nova-ocorrencia {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pagina-notificacoes .acoes-nova-ocorrencia > *,
+    .pagina-notificacoes .acoes-nova-ocorrencia button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ================================================
+   SIGESAMU - US17
+   ORGANIZAÇÃO DOS BOTÕES DA LISTA DE OCORRÊNCIAS
+   ================================================ */
+
+/* Coluna de ações da tabela */
+.pagina-pesquisa-ocorrencias .coluna-acoes {
+    min-width: 235px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Botões organizados lado a lado */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Aparência padronizada dos dois botões */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-editar,
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-encaminhar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    width: 105px;
+    min-height: 38px;
+    padding: 8px 10px;
+    margin: 0;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    color: #FFFFFF;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+/* Botão Editar - vermelho SAMU */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-editar {
+    background-color: #D92B2B;
+}
+
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-editar:hover {
+    background-color: #B71C1C;
+    color: #FFFFFF;
+}
+
+/* Botão Encaminhar - azul-marinho */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-encaminhar {
+    background-color: #1D2A44;
+}
+
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-encaminhar:hover {
+    background-color: #30476F;
+    color: #FFFFFF;
+}
+
+/* Destaque ao navegar com teclado */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia a:focus-visible {
+    outline: 3px solid #F2994A;
+    outline-offset: 2px;
+}
+
+/* ==================================================
+   SIGESAMU - CONSULTA DE OCORRÊNCIAS
+   TABELA COMPACTA E RESPONSIVA
+   ================================================== */
+
+/* Aproveita melhor a largura disponível */
+.pagina-pesquisa-ocorrencias .conteudo-interno {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+    box-sizing: border-box;
+}
+
+.pagina-pesquisa-ocorrencias .painel-pesquisa-ocorrencias {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Evita que o conteúdo force a tabela a crescer */
+.pagina-pesquisa-ocorrencias .tabela-rolagem {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabela adaptada à largura do painel */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Células mais compactas */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th,
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias td {
+    padding: 12px 7px;
+    font-size: 11px;
+    line-height: 1.45;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Cabeçalho da tabela */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th {
+    font-weight: 700;
+    text-align: left;
+}
+
+/* Largura de cada coluna */
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(1) {
+    width: 4%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(2) {
+    width: 14%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(3) {
+    width: 12%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(4) {
+    width: 8%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(5) {
+    width: 13%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(6) {
+    width: 9%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(7) {
+    width: 25%;
+}
+
+.pagina-pesquisa-ocorrencias .tabela-ocorrencias th:nth-child(8) {
+    width: 15%;
+}
+
+/* Descrição com quebra de linha */
+.pagina-pesquisa-ocorrencias .descricao-ocorrencia {
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-overflow: clip;
+    max-width: none;
+}
+
+/* Coluna de ações sem largura fixa exagerada */
+.pagina-pesquisa-ocorrencias .coluna-acoes {
+    min-width: 0;
+    width: auto;
+    text-align: center;
+}
+
+/* Botões um abaixo do outro, sem cortes */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+}
+
+/* Botões padronizados */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-editar,
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-encaminhar {
+    display: flex;
+    width: 100%;
+    max-width: 110px;
+    min-height: 32px;
+    margin: 0;
+    padding: 7px 5px;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Editar */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-editar {
+    background-color: #D92B2B;
+}
+
+/* Encaminhar */
+.pagina-pesquisa-ocorrencias .acoes-ocorrencia .botao-encaminhar {
+    background-color: #1D2A44;
+}
+
+/* Para telas pequenas, permite rolagem
+   em vez de esconder informações */
+@media (max-width: 850px) {
+    .pagina-pesquisa-ocorrencias .tabela-ocorrencias {
+        min-width: 850px;
+    }
+}

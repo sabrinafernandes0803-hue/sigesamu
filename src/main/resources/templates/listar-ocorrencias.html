@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Consultar Ocorrências | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-pesquisa-ocorrencias">
+
+    <!-- CABEÇALHO REUTILIZÁVEL -->
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE OCORRÊNCIAS
+            </span>
+
+            <h1>Consulta de Ocorrências</h1>
+
+            <p>
+                Consulte os chamados cadastrados, pesquise
+                por solicitante e acesse as outras etapas
+                do atendimento.
+            </p>
+
+        </div>
+
+        <!-- PAINEL DE CONSULTA -->
+        <section class="painel-formulario painel-pesquisa-ocorrencias">
+
+            <!-- CABEÇALHO DA LISTAGEM -->
+            <div class="cabecalho-listagem">
+
+                <div>
+                    <h2>Ocorrências Cadastradas</h2>
+
+                    <p class="descricao-pesquisa">
+                        Registros existentes no SIGESAMU.
+                    </p>
+                </div>
+
+                <a class="botao botao-primario"
+                   th:href="@{/ocorrencias/nova}">
+                    + Nova Ocorrência
+                </a>
+
+            </div>
+
+            <!-- MENSAGENS DO SISTEMA -->
+            <div th:if="${param.atualizada}"
+                 class="mensagem-sucesso">
+                Ocorrência atualizada com sucesso!
+            </div>
+
+            <div th:if="${param.naoEncontrada}"
+                 class="mensagem-erro">
+                Ocorrência não encontrada.
+            </div>
+
+            <!-- PESQUISA AVANÇADA -->
+            <form th:action="@{/ocorrencias/listar}"
+                  method="get"
+                  class="formulario-pesquisa pesquisa-avancada">
+
+                <div class="grade-pesquisa-avancada">
+
+                    <!-- NÚMERO DA OCORRÊNCIA -->
+                    <div class="campo-pesquisa-ocorrencia">
+
+                        <label for="id">
+                            Número da ocorrência
+                        </label>
+
+                        <input type="number"
+                               id="id"
+                               name="id"
+                               min="1"
+                               th:value="${idPesquisado}"
+                               placeholder="Ex.: 15">
+
+                    </div>
+
+                    <!-- NOME DO SOLICITANTE -->
+                    <div class="campo-pesquisa-ocorrencia">
+
+                        <label for="nome">
+                            Nome do solicitante
+                        </label>
+
+                        <input type="search"
+                               id="nome"
+                               name="nome"
+                               th:value="${nomePesquisado}"
+                               placeholder="Nome do solicitante">
+
+                    </div>
+
+                    <!-- TIPO DA OCORRÊNCIA -->
+                    <div class="campo-pesquisa-ocorrencia">
+
+                        <label for="tipo">
+                            Tipo da ocorrência
+                        </label>
+
+                        <select id="tipo" name="tipo">
+
+                            <option value="">
+                                Todos os tipos
+                            </option>
+
+                            <option value="clinico"
+                                    th:selected="${tipoSelecionado == 'clinico'}">
+                                Clínico
+                            </option>
+
+                            <option value="trauma"
+                                    th:selected="${tipoSelecionado == 'trauma'}">
+                                Trauma
+                            </option>
+
+                            <option value="obstetrico"
+                                    th:selected="${tipoSelecionado == 'obstetrico'}">
+                                Obstétrico
+                            </option>
+
+                            <option value="psiquiatrico"
+                                    th:selected="${tipoSelecionado == 'psiquiatrico'}">
+                                Psiquiátrico
+                            </option>
+
+                            <option value="outros"
+                                    th:selected="${tipoSelecionado == 'outros'}">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PRIORIDADE -->
+                    <div class="campo-pesquisa-ocorrencia">
+
+                        <label for="prioridade">
+                            Prioridade
+                        </label>
+
+                        <select id="prioridade"
+                                name="prioridade">
+
+                            <option value="">
+                                Todas as prioridades
+                            </option>
+
+                            <option value="VERMELHO"
+                                    th:selected="${prioridadeSelecionada == 'VERMELHO'}">
+                                Vermelho
+                            </option>
+
+                            <option value="LARANJA"
+                                    th:selected="${prioridadeSelecionada == 'LARANJA'}">
+                                Laranja
+                            </option>
+
+                            <option value="AMARELO"
+                                    th:selected="${prioridadeSelecionada == 'AMARELO'}">
+                                Amarelo
+                            </option>
+
+                            <option value="VERDE"
+                                    th:selected="${prioridadeSelecionada == 'VERDE'}">
+                                Verde
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- DATA INICIAL -->
+                    <div class="campo-pesquisa-ocorrencia">
+
+                        <label for="dataInicio">
+                            Data inicial
+                        </label>
+
+                        <input type="date"
+                               id="dataInicio"
+                               name="dataInicio"
+                               th:value="${dataInicio}">
+
+                    </div>
+
+                    <!-- DATA FINAL -->
+                    <div class="campo-pesquisa-ocorrencia">
+
+                        <label for="dataFim">
+                            Data final
+                        </label>
+
+                        <input type="date"
+                               id="dataFim"
+                               name="dataFim"
+                               th:value="${dataFim}">
+
+                    </div>
+
+                </div>
+
+                <!-- BOTÕES DA PESQUISA -->
+                <div class="acoes-pesquisa-avancada">
+
+                    <a th:href="@{/ocorrencias/listar}"
+                       class="botao botao-secundario">
+                        Limpar Filtros
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Pesquisar Ocorrências
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- RESUMO DOS RESULTADOS -->
+            <div class="resumo-resultados-ocorrencias">
+
+                <span>
+                    Registros encontrados:
+
+                    <strong th:text="${ocorrencias != null
+                        ? #lists.size(ocorrencias)
+                        : 0}">
+                        0
+                    </strong>
+                </span>
+
+            </div>
+
+            <!-- NENHUMA OCORRÊNCIA -->
+            <div th:if="${ocorrencias == null or #lists.isEmpty(ocorrencias)}"
+                 class="mensagem-vazia">
+
+                Nenhuma ocorrência encontrada.
+
+            </div>
+
+            <!-- TABELA DE OCORRÊNCIAS -->
+            <div class="tabela-rolagem"
+                 th:if="${ocorrencias != null and !#lists.isEmpty(ocorrencias)}">
+
+                <table class="tabela-ocorrencias">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Solicitante</th>
+                            <th>Telefone</th>
+                            <th>Tipo</th>
+                            <th>Data e Hora</th>
+                            <th>Prioridade</th>
+                            <th>Descrição</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="ocorrencia : ${ocorrencias}">
+
+                            <!-- ID -->
+                            <td th:text="${ocorrencia.id}">
+                                1
+                            </td>
+
+                            <!-- SOLICITANTE -->
+                            <td th:text="${ocorrencia.solicitante}">
+                                Solicitante
+                            </td>
+
+                            <!-- TELEFONE -->
+                            <td th:text="${ocorrencia.telefone}">
+                                Telefone
+                            </td>
+
+                            <!-- TIPO -->
+                            <td th:text="${ocorrencia.tipoOcorrencia}">
+                                Tipo
+                            </td>
+
+                            <!-- DATA E HORA -->
+                            <td th:text="${ocorrencia.dataHora != null
+                                ? #temporals.format(
+                                    ocorrencia.dataHora,
+                                    'dd/MM/yyyy HH:mm')
+                                : 'Não informado'}">
+                                Data
+                            </td>
+
+                            <!-- PRIORIDADE -->
+                            <td>
+
+                                <span class="prioridade-pesquisa"
+                                      th:classappend="${ocorrencia.prioridade != null
+                                          ? ' prioridade-' + #strings.toLowerCase(ocorrencia.prioridade)
+                                          : ''}"
+                                      th:text="${ocorrencia.prioridade != null
+                                          and !#strings.isEmpty(ocorrencia.prioridade)
+                                          ? ocorrencia.prioridade
+                                          : 'Não classificada'}">
+
+                                    Prioridade
+
+                                </span>
+
+                            </td>
+
+                            <!-- DESCRIÇÃO -->
+                            <td class="descricao-ocorrencia"
+                                th:title="${ocorrencia.descricao}"
+                                th:text="${ocorrencia.descricao != null
+                                    and !#strings.isEmpty(ocorrencia.descricao)
+                                    ? ocorrencia.descricao
+                                    : 'Não informada'}">
+
+                                Descrição
+
+                            </td>
+
+                            <!-- AÇÕES - US17 -->
+                            <td class="coluna-acoes">
+
+                                <div class="acoes-ocorrencia">
+
+                                    <!-- EDITAR -->
+                                    <a class="botao-editar"
+                                       th:href="@{/ocorrencias/editar/{id}(id=${ocorrencia.id})}">
+                                        Editar
+                                    </a>
+
+                                    <!-- ENCAMINHAR -->
+                                    <a class="botao-encaminhar"
+                                       th:href="@{/ocorrencias/encaminhar/{id}(id=${ocorrencia.id})}">
+                                        Encaminhar
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ATALHOS PARA OUTROS MÓDULOS -->
+            <div class="atalhos-ocorrencias">
+
+                <a th:href="@{/ocorrencias/classificacao}"
+                   class="atalho-ocorrencias">
+                    Classificar Ocorrências
+                </a>
+
+                <a th:href="@{/ocorrencias/localizacao}"
+                   class="atalho-ocorrencias">
+                    Localização
+                </a>
+
+                <a th:href="@{/ocorrencias/distribuicao}"
+                   class="atalho-ocorrencias">
+                    Distribuição
+                </a>
+
+                <a th:href="@{/ocorrencias/historico}"
+                   class="atalho-ocorrencias">
+                    Histórico
+                </a>
+
+            </div>
+
+            <!-- VOLTAR AO PAINEL -->
+            <div class="navegacao-lista-ocorrencias">
+
+                <a th:href="@{/painel}"
+                   class="botao botao-secundario">
+                    Voltar ao Painel Principal
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

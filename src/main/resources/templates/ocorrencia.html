@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Ocorrência | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="pagina-interna pagina-cadastro-ocorrencia">
+
+    <!-- CABECALHO REUTILIZAVEL -->
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <main class="container conteudo-interno">
+
+        <!-- TITULO -->
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                CENTRAL OPERACIONAL
+            </span>
+
+            <h1>Cadastro de Ocorrência</h1>
+
+            <p>
+                Registre os dados do chamado recebido
+                pela central de atendimento.
+            </p>
+
+        </div>
+
+        <!-- MENSAGEM DE SUCESSO -->
+
+        <div th:if="${param.sucesso}"
+             class="mensagem-sucesso"
+             role="status">
+
+            Ocorrência cadastrada com sucesso!
+
+        </div>
+
+        <!-- MENSAGEM DE ERRO -->
+
+        <div th:if="${erro}"
+             class="mensagem-erro-pacientes"
+             role="alert"
+             th:text="${erro}">
+        </div>
+
+        <!-- =====================================
+             US04 - IDENTIFICACAO DO PACIENTE
+             ===================================== -->
+
+        <section class="painel-formulario painel-lista-pacientes">
+
+            <div class="cabecalho-lista-pacientes">
+
+                <div>
+
+                    <h2>Identificação do Paciente</h2>
+
+                    <p>
+                        Pesquise pelo nome, CPF ou Cartão SUS
+                        antes de registrar o chamado.
+                    </p>
+
+                </div>
+
+                <a th:href="@{/pacientes/novo}"
+                   class="botao-novo-paciente"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    + Novo Paciente
+
+                </a>
+
+            </div>
+
+            <!-- PESQUISAR PACIENTES -->
+
+            <form th:action="@{/ocorrencias/nova}"
+                  method="get"
+                  class="pesquisa-pacientes">
+
+                <input type="search"
+                       name="pesquisaPaciente"
+                       id="pesquisaPaciente"
+                       th:value="${pesquisaPaciente}"
+                       placeholder="Digite o nome, CPF ou Cartão SUS"
+                       aria-label="Pesquisar paciente">
+
+                <button type="submit"
+                        class="btn-salvar">
+
+                    Pesquisar
+
+                </button>
+
+                <a th:href="@{/ocorrencias/nova}"
+                   class="btn-limpar">
+
+                    Limpar
+
+                </a>
+
+            </form>
+
+            <p>
+
+                Pacientes encontrados:
+
+                <strong th:text="${#lists.size(pacientes)}">
+                    0
+                </strong>
+
+            </p>
+
+            <small>
+                Caso o paciente não esteja cadastrado,
+                utilize o botão Novo Paciente.
+                Após cadastrá-lo, realize uma nova pesquisa.
+                Faça a pesquisa antes de preencher
+                os dados do chamado.
+            </small>
+
+        </section>
+
+        <!-- =====================================
+             FORMULARIO DE OCORRENCIA
+             ===================================== -->
+
+        <section class="painel-formulario painel-cadastro-ocorrencia">
+
+            <form class="formulario formulario-ocorrencia"
+                  th:action="@{/ocorrencias/salvar}"
+                  th:object="${ocorrencia}"
+                  method="post">
+
+                <input type="hidden"
+                       name="pesquisaPaciente"
+                       th:value="${pesquisaPaciente}">
+
+                <!-- SELECIONAR PACIENTE -->
+
+                <div class="form-row">
+
+                    <div class="form-group w-full">
+
+                        <label for="pacienteId">
+
+                            Paciente do Atendimento *
+
+                        </label>
+
+                        <select id="pacienteId"
+                                name="pacienteId"
+                                required>
+
+                            <option value="">
+
+                                Selecione o paciente...
+
+                            </option>
+
+                            <!-- PACIENTE NAO IDENTIFICADO -->
+
+                            <option value="0"
+                                    th:selected="${pacienteSelecionado != null
+                                        and pacienteSelecionado == 0}">
+
+                                Paciente ainda não identificado
+
+                            </option>
+
+                            <!-- PACIENTES CADASTRADOS -->
+
+                            <option th:each="paciente : ${pacientes}"
+
+                                    th:value="${paciente.id}"
+
+                                    th:text="|#${paciente.id} - ${paciente.nome}|"
+
+                                    th:selected="${pacienteSelecionado != null
+                                        and pacienteSelecionado == paciente.id}">
+
+                            </option>
+
+                        </select>
+
+                        <small>
+                            O paciente selecionado será
+                            vinculado automaticamente
+                            à nova ocorrência.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- SOLICITANTE E TELEFONE -->
+
+                <div class="form-row">
+
+                    <div class="form-group w-50">
+
+                        <label for="solicitante">
+
+                            Nome do Solicitante *
+
+                        </label>
+
+                        <input type="text"
+                               id="solicitante"
+                               th:field="*{solicitante}"
+                               maxlength="150"
+                               placeholder="Nome de quem ligou"
+                               required>
+
+                    </div>
+
+                    <div class="form-group w-50">
+
+                        <label for="telefone">
+
+                            Telefone de Contato *
+
+                        </label>
+
+                        <input type="tel"
+                               id="telefone"
+                               th:field="*{telefone}"
+                               maxlength="20"
+                               placeholder="(00) 00000-0000"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- DATA E TIPO -->
+
+                <div class="form-row">
+
+                    <div class="form-group w-50">
+
+                        <label for="dataHora">
+
+                            Data e Hora *
+
+                        </label>
+
+                        <input type="datetime-local"
+                               id="dataHora"
+                               name="dataHora"
+                               th:value="${ocorrencia.dataHora != null
+                                   ? #temporals.format(
+                                       ocorrencia.dataHora,
+                                       'yyyy-MM-dd''T''HH:mm')
+                                   : ''}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group w-50">
+
+                        <label for="tipoOcorrencia">
+
+                            Tipo de Ocorrência *
+
+                        </label>
+
+                        <select id="tipoOcorrencia"
+                                th:field="*{tipoOcorrencia}"
+                                required>
+
+                            <option value="">
+                                Selecione...
+                            </option>
+
+                            <option value="clinico">
+                                Clínico
+                            </option>
+
+                            <option value="trauma">
+                                Trauma
+                            </option>
+
+                            <option value="obstetrico">
+                                Obstétrico
+                            </option>
+
+                            <option value="psiquiatrico">
+                                Psiquiátrico
+                            </option>
+
+                            <option value="outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- DESCRICAO DA OCORRENCIA -->
+
+                <div class="form-row">
+
+                    <div class="form-group w-full">
+
+                        <label for="descricao">
+
+                            Descrição da Ocorrência *
+
+                        </label>
+
+                        <textarea id="descricao"
+                                  th:field="*{descricao}"
+                                  rows="4"
+                                  maxlength="2000"
+                                  placeholder="Descreva a situação informada..."
+                                  required>
+                        </textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTOES DO FORMULARIO -->
+
+                <div class="form-actions acoes-cadastro-ocorrencia">
+
+                    <button type="reset"
+                            class="btn-limpar">
+
+                        Limpar
+
+                    </button>
+
+                    <a th:href="@{/ocorrencias/listar}"
+                       class="botao botao-secundario">
+
+                        Consultar Ocorrências
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+
+                        Salvar Ocorrência
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- NAVEGACAO INFERIOR -->
+
+        <div class="navegacao-ocorrencia">
+
+            <a th:href="@{/painel}"
+               class="botao botao-secundario">
+
+                Voltar ao Painel
+
+            </a>
+
+            <a th:href="@{/ocorrencias/classificacao}"
+               class="botao botao-secundario">
+
+                Classificar Ocorrências
+
+            </a>
+
+            <a th:href="@{/ocorrencias/localizacao}"
+               class="botao botao-secundario">
+
+                Localização
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- RODAPE -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+    <!-- DATA E HORA AUTOMATICAS -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const campoDataHora =
+                    document.getElementById("dataHora");
+
+                if (campoDataHora
+                        && !campoDataHora.value) {
+
+                    const agora = new Date();
+
+                    const ano = agora.getFullYear();
+
+                    const mes = String(
+                        agora.getMonth() + 1
+                    ).padStart(2, "0");
+
+                    const dia = String(
+                        agora.getDate()
+                    ).padStart(2, "0");
+
+                    const hora = String(
+                        agora.getHours()
+                    ).padStart(2, "0");
+
+                    const minuto = String(
+                        agora.getMinutes()
+                    ).padStart(2, "0");
+
+                    campoDataHora.value =
+                        ano + "-" + mes + "-" + dia
+                        + "T" + hora + ":" + minuto;
+                }
+            }
+        );
+
+    </script>
+
+</body>
+</html>

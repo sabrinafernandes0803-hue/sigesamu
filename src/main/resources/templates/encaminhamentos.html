@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Encaminhamento de Pacientes | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-encaminhamentos">
+
+    <!-- MENU REUTILIZÁVEL -->
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE ATENDIMENTOS
+            </span>
+
+            <h1>Encaminhamento de Pacientes</h1>
+
+            <p>
+                Registre o hospital de destino
+                e consulte os encaminhamentos anteriores.
+            </p>
+
+        </div>
+
+        <!-- MENSAGENS -->
+        <div class="mensagem-sucesso"
+             th:if="${param.sucesso}">
+            Encaminhamento registrado com sucesso!
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.erro}">
+            Não foi possível registrar o encaminhamento.
+            Verifique o paciente, a ocorrência e o hospital.
+        </div>
+
+        <!-- CADASTRO -->
+        <section class="painel-formulario painel-encaminhamentos">
+
+            <h2>Registrar Encaminhamento</h2>
+
+            <form th:action="@{/encaminhamentos/salvar}"
+                  method="post"
+                  class="formulario-encaminhamento">
+
+                <div class="grade-encaminhamento">
+
+                    <!-- PACIENTE -->
+                    <div class="campo-encaminhamento">
+
+                        <label for="pacienteId">
+                            Paciente *
+                        </label>
+
+                        <select id="pacienteId"
+                                name="pacienteId"
+                                required>
+
+                            <option value="">
+                                Selecione um paciente
+                            </option>
+
+                            <option th:each="p : ${pacientes}"
+                                    th:value="${p.id}"
+                                    th:text="|#${p.id} - ${p.nome}|">
+                                Paciente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- OCORRÊNCIA -->
+                    <div class="campo-encaminhamento">
+
+                        <label for="ocorrenciaId">
+                            Ocorrência relacionada *
+                        </label>
+
+                        <select id="ocorrenciaId"
+                                name="ocorrenciaId"
+                                required>
+
+                            <option value="">
+                                Selecione a ocorrência
+                            </option>
+
+                            <option th:each="o : ${ocorrencias}"
+                                    th:value="${o.id}"
+                                    th:text="|#${o.id} - ${o.solicitante}|">
+                                Ocorrência
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- HOSPITAL -->
+                    <div class="campo-encaminhamento campo-largo">
+
+                        <label for="hospitalId">
+                            Hospital de destino *
+                        </label>
+
+                        <select id="hospitalId"
+                                name="hospitalId"
+                                required>
+
+                            <option value="">
+                                Selecione o hospital de destino
+                            </option>
+
+                            <option th:each="h : ${hospitais}"
+                                    th:value="${h.id}"
+                                    th:text="|${h.nome} - ${h.cidade}|">
+                                Hospital
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- OBSERVAÇÕES -->
+                    <div class="campo-encaminhamento campo-largo">
+
+                        <label for="observacoes">
+                            Observações do encaminhamento
+                        </label>
+
+                        <textarea id="observacoes"
+                                  name="observacoes"
+                                  maxlength="1000"
+                                  rows="3"
+                                  placeholder="Informações adicionais sobre o encaminhamento"></textarea>
+
+                    </div>
+
+                </div>
+
+                <p class="orientacao-encaminhamento">
+                    A data e a hora serão registradas
+                    automaticamente quando o encaminhamento
+                    for salvo.
+                </p>
+
+                <div class="acoes-encaminhamento">
+
+                    <a th:href="@{/hospitais}"
+                       class="botao botao-secundario">
+                        Consultar Hospitais
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Registrar Encaminhamento
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="painel-formulario painel-encaminhamentos">
+
+            <div class="topo-encaminhamentos">
+
+                <h2>Encaminhamentos Registrados</h2>
+
+                <span>
+                    Total:
+                    <strong th:text="${#lists.size(encaminhamentos)}">
+                        0
+                    </strong>
+                </span>
+
+            </div>
+
+            <div class="tabela-encaminhamentos-rolagem">
+
+                <table class="tabela-encaminhamentos">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Paciente</th>
+                            <th>Ocorrência</th>
+                            <th>Hospital de Destino</th>
+                            <th>Cidade</th>
+                            <th>Data e Hora</th>
+                            <th>Observações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="e : ${encaminhamentos}">
+
+                            <td th:text="${e.id}">1</td>
+
+                            <td th:text="${e.paciente.nome}">
+                                Paciente
+                            </td>
+
+                            <td th:text="|#${e.ocorrencia.id}|">
+                                #1
+                            </td>
+
+                            <td th:text="${e.hospital.nome}">
+                                Hospital
+                            </td>
+
+                            <td th:text="${e.hospital.cidade}">
+                                Cidade
+                            </td>
+
+                            <td th:text="${e.dataHora != null
+                                ? #temporals.format(
+                                    e.dataHora,
+                                    'dd/MM/yyyy HH:mm'
+                                )
+                                : '-'}">
+                                Data
+                            </td>
+
+                            <td th:text="${e.observacoes != null
+                                and !#strings.isEmpty(e.observacoes)
+                                ? e.observacoes
+                                : '-'}">
+                                Observações
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(encaminhamentos)}">
+
+                            <td colspan="7"
+                                class="sem-encaminhamentos">
+                                Nenhum encaminhamento registrado.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- VOLTAR AO PAINEL -->
+        <div class="acoes-encaminhamento">
+
+            <a th:href="@{/painel}"
+               class="botao botao-secundario">
+                Voltar ao Painel Principal
+            </a>
+
+        </div>
+
+        <p class="aviso-demonstracao">
+            Projeto acadêmico independente.
+            A seleção de um hospital não representa
+            autorização de transferência ou confirmação
+            de disponibilidade de leitos.
+        </p>
+
+    </main>
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+

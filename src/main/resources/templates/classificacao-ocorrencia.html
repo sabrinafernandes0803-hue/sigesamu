@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Classificação de Ocorrências | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-classificacao">
+
+    <!-- =====================================
+         CABEÇALHO REUTILIZÁVEL DO SIGESAMU
+         ===================================== -->
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO DA PÁGINA -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE OCORRÊNCIAS
+            </span>
+
+            <h1>Classificação de Ocorrências</h1>
+
+            <p>
+                Selecione uma ocorrência cadastrada para
+                definir ou atualizar sua prioridade.
+            </p>
+
+        </div>
+
+        <!-- =====================================
+             PAINEL DE CLASSIFICAÇÃO
+             ===================================== -->
+
+        <section class="painel-formulario">
+
+            <!-- CABEÇALHO DA LISTAGEM -->
+            <div class="cabecalho-listagem">
+
+                <h2>Ocorrências para Classificação</h2>
+
+                <a class="botao botao-primario"
+                   th:href="@{/ocorrencias/nova}">
+                    + Nova Ocorrência
+                </a>
+
+            </div>
+
+            <!-- =====================================
+                 MENSAGENS DO SISTEMA
+                 ===================================== -->
+
+            <div class="mensagem-sucesso"
+                 th:if="${param.sucesso}">
+                Classificação salva com sucesso!
+            </div>
+
+            <div class="mensagem-erro"
+                 th:if="${param.erro}">
+                Não foi possível salvar a classificação.
+                Verifique os dados e tente novamente.
+            </div>
+
+            <div class="mensagem-erro"
+                 th:if="${param.naoEncontrada}">
+                Ocorrência não encontrada.
+            </div>
+
+            <!-- =====================================
+                 NENHUMA OCORRÊNCIA
+                 ===================================== -->
+
+            <div class="mensagem-vazia"
+                 th:if="${ocorrencias == null or #lists.isEmpty(ocorrencias)}">
+
+                Nenhuma ocorrência cadastrada até o momento.
+
+                <p>
+                    Cadastre uma ocorrência para começar
+                    a classificação.
+                </p>
+
+            </div>
+
+            <!-- =====================================
+                 TABELA DE OCORRÊNCIAS
+                 ===================================== -->
+
+            <div class="tabela-rolagem"
+                 th:if="${ocorrencias != null and !#lists.isEmpty(ocorrencias)}">
+
+                <table class="tabela-ocorrencias">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Solicitante</th>
+                            <th>Telefone</th>
+                            <th>Tipo</th>
+                            <th>Data e Hora</th>
+                            <th>Prioridade</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="ocorrencia : ${ocorrencias}">
+
+                            <!-- ID -->
+                            <td th:text="${ocorrencia.id}">
+                                1
+                            </td>
+
+                            <!-- SOLICITANTE -->
+                            <td th:text="${ocorrencia.solicitante}">
+                                Solicitante
+                            </td>
+
+                            <!-- TELEFONE -->
+                            <td th:text="${ocorrencia.telefone}">
+                                Telefone
+                            </td>
+
+                            <!-- TIPO -->
+                            <td th:text="${ocorrencia.tipoOcorrencia}">
+                                Tipo
+                            </td>
+
+                            <!-- DATA E HORA -->
+                            <td th:text="${ocorrencia.dataHora != null
+                                ? #temporals.format(
+                                    ocorrencia.dataHora,
+                                    'dd/MM/yyyy HH:mm')
+                                : '-'}">
+                                Data
+                            </td>
+
+                            <!-- =====================================
+                                 PRIORIDADE COM COR DINÂMICA
+                                 ===================================== -->
+                            <td>
+
+                                <!-- NÃO CLASSIFICADA -->
+                                <span class="prioridade-pendente"
+                                      th:if="${ocorrencia.prioridade == null
+                                          or #strings.isEmpty(ocorrencia.prioridade)}">
+                                    Não classificada
+                                </span>
+
+                                <!-- PRIORIDADE DEFINIDA -->
+                                <strong class="prioridade-definida"
+                                        th:unless="${ocorrencia.prioridade == null
+                                            or #strings.isEmpty(ocorrencia.prioridade)}"
+                                        th:classappend="${'prioridade-' + #strings.toLowerCase(ocorrencia.prioridade)}"
+                                        th:text="${ocorrencia.prioridade}">
+                                    Prioridade
+                                </strong>
+
+                            </td>
+
+                            <!-- =====================================
+                                 BOTÃO CLASSIFICAR / ALTERAR
+                                 ===================================== -->
+                            <td class="coluna-acoes">
+
+                                <a class="botao-editar"
+                                   th:href="@{/ocorrencias/classificacao/{id}(id=${ocorrencia.id})}"
+                                   th:text="${ocorrencia.prioridade == null
+                                       or #strings.isEmpty(ocorrencia.prioridade)}
+                                       ? 'Classificar' : 'Alterar'">
+                                    Classificar
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- =====================================
+                 NAVEGAÇÃO INFERIOR
+                 ===================================== -->
+
+            <div class="acoes-classificacao">
+
+                <a th:href="@{/painel}"
+                   class="botao botao-secundario">
+                    Voltar ao Painel
+                </a>
+
+                <a th:href="@{/ocorrencias/listar}"
+                   class="botao botao-secundario">
+                    Consultar Ocorrências
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>

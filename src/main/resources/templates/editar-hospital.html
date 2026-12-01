@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Hospital | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-hospitais">
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+            <span class="subtitulo">
+                GESTÃO DE HOSPITAIS
+            </span>
+
+            <h1>Editar Hospital</h1>
+
+            <p>Atualize os dados da unidade selecionada.</p>
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.erro}">
+            Não foi possível atualizar o hospital.
+            Confira os dados informados.
+        </div>
+
+        <section class="painel-formulario painel-hospitais">
+
+            <h2 th:text="|Hospital #${hospital.id}|">
+                Hospital
+            </h2>
+
+            <form th:action="@{/hospitais/atualizar/{id}(id=${hospital.id})}"
+                  th:object="${hospital}"
+                  method="post">
+
+                <div class="grade-hospitais">
+
+                    <div class="campo-hospital">
+                        <label for="nome">
+                            Nome *
+                        </label>
+
+                        <input type="text"
+                               id="nome"
+                               th:field="*{nome}"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="campo-hospital">
+                        <label for="cidade">
+                            Cidade *
+                        </label>
+
+                        <input type="text"
+                               id="cidade"
+                               th:field="*{cidade}"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="campo-hospital campo-largo">
+                        <label for="endereco">
+                            Endereço *
+                        </label>
+
+                        <input type="text"
+                               id="endereco"
+                               th:field="*{endereco}"
+                               maxlength="250"
+                               required>
+                    </div>
+
+                    <div class="campo-hospital">
+                        <label for="telefone">
+                            Telefone
+                        </label>
+
+                        <input type="tel"
+                               id="telefone"
+                               th:field="*{telefone}"
+                               maxlength="30">
+                    </div>
+
+                    <div class="campo-hospital">
+                        <label for="tipoAtendimento">
+                            Tipo de Atendimento
+                        </label>
+
+                        <select id="tipoAtendimento"
+                                th:field="*{tipoAtendimento}">
+
+                            <option value="SUS">SUS</option>
+
+                            <option value="CONVENIO/PARTICULAR">
+                                Convênio / Particular
+                            </option>
+
+                            <option value="SUS/CONVENIO">
+                                SUS / Convênio
+                            </option>
+
+                            <option value="A CONFIRMAR">
+                                A confirmar
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="acoes-hospitais">
+
+                    <a th:href="@{/hospitais}"
+                       class="botao botao-secundario">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Salvar Alterações
+                    </button>
+
+                </div>
+
+            <div class="form-row">
+                <div class="form-group"><label for="latitude">Latitude (opcional)</label><input id="latitude" type="number" step="any" min="-90" max="90" th:field="*{latitude}"></div>
+                <div class="form-group"><label for="longitude">Longitude (opcional)</label><input id="longitude" type="number" step="any" min="-180" max="180" th:field="*{longitude}"></div>
+            </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+    </footer>
+
+</body>
+</html>

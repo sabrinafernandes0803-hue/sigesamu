@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestão de Equipes | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-equipes">
+
+    <!-- =====================================
+         CABEÇALHO REUTILIZÁVEL
+         ===================================== -->
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE RECURSOS
+            </span>
+
+            <h1>Gestão de Equipes</h1>
+
+            <p>
+                Cadastre e consulte as equipes responsáveis
+                pelos atendimentos do SIGESAMU.
+            </p>
+
+        </div>
+
+        <!-- =====================================
+             MENSAGENS DO SISTEMA
+             ===================================== -->
+
+        <div class="mensagem-recursos sucesso"
+             th:if="${param.sucesso}">
+            Equipe cadastrada com sucesso!
+        </div>
+
+        <div class="mensagem-recursos erro"
+             th:if="${param.erro}">
+            Não foi possível cadastrar a equipe.
+            Verifique os campos obrigatórios.
+        </div>
+
+        <!-- =====================================
+             CADASTRO DE EQUIPES
+             ===================================== -->
+
+        <section sec:authorize="hasRole('ADMIN')" class="painel-formulario painel-equipes">
+
+            <h2>Cadastrar Nova Equipe</h2>
+
+            <form th:action="@{/equipes/salvar}"
+                  th:object="${equipe}"
+                  method="post"
+                  class="formulario-recursos">
+
+                <!-- NOME DA EQUIPE -->
+                <div class="campo-recursos">
+
+                    <label for="nome">
+                        Nome da equipe *
+                    </label>
+
+                    <input id="nome"
+                           type="text"
+                           th:field="*{nome}"
+                           maxlength="100"
+                           placeholder="Ex.: Equipe Alfa"
+                           required>
+
+                </div>
+
+                <!-- INTEGRANTES -->
+                <div class="campo-recursos">
+
+                    <label for="integrantes">
+                        Integrantes
+                    </label>
+
+                    <textarea id="integrantes"
+                              th:field="*{integrantes}"
+                              maxlength="500"
+                              rows="4"
+                              placeholder="Informe os nomes dos integrantes"></textarea>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="acoes-recursos">
+
+                    <a th:href="@{/painel}"
+                       class="botao-recurso-voltar">
+                        Voltar ao Painel
+                    </a>
+
+                    <button type="submit"
+                            class="botao-recurso-salvar">
+                        Cadastrar Equipe
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- =====================================
+             LISTAGEM DE EQUIPES
+             ===================================== -->
+
+        <section class="painel-formulario painel-equipes">
+
+            <h2>Equipes Cadastradas</h2>
+
+            <div class="tabela-recursos-rolagem">
+
+                <table class="tabela-recursos">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome da equipe</th>
+                            <th>Integrantes</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- EQUIPES CADASTRADAS -->
+                        <tr th:each="e : ${equipes}">
+
+                            <!-- ID -->
+                            <td th:text="${e.id}">
+                                1
+                            </td>
+
+                            <!-- NOME -->
+                            <td th:text="${e.nome}">
+                                Equipe Alfa
+                            </td>
+
+                            <!-- INTEGRANTES -->
+                            <td th:text="${e.integrantes != null
+                                and !#strings.isEmpty(e.integrantes)
+                                ? e.integrantes
+                                : 'Não informado'}">
+                                Integrantes
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+
+                                <span class="status-equipe"
+                                      th:classappend="${e.status != null
+                                          ? ' status-' + #strings.toLowerCase(e.status)
+                                          : ''}"
+                                      th:text="${e.status == 'DISPONIVEL'
+                                          ? 'Disponível'
+                                          : (e.status == 'EM_ATENDIMENTO'
+                                          ? 'Em atendimento'
+                                          : (e.status == 'INDISPONIVEL'
+                                          ? 'Indisponível'
+                                          : (e.status == 'MANUTENCAO'
+                                          ? 'Em manutenção'
+                                          : 'Não informado')))}">
+                                    Disponível
+                                </span>
+                                <form sec:authorize="hasRole('ADMIN')" th:if="${e.status != 'EM_ATENDIMENTO'}" th:action="@{/equipes/status}" method="post">
+                                    <input type="hidden" name="id" th:value="${e.id}">
+                                    <input type="hidden" name="status" th:value="${e.status == 'DISPONIVEL' ? 'INDISPONIVEL' : 'DISPONIVEL'}">
+                                    <button class="btn-salvar" type="submit" th:text="${e.status == 'DISPONIVEL' ? 'Indisponibilizar' : 'Disponibilizar'}"></button>
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- NENHUMA EQUIPE -->
+                        <tr th:if="${#lists.isEmpty(equipes)}">
+
+                            <td colspan="4"
+                                class="sem-equipes">
+                                Nenhuma equipe cadastrada.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ACESSO AOS OUTROS MÓDULOS -->
+            <div class="acoes-recursos">
+
+                <a th:href="@{/painel}"
+                   class="botao-recurso-voltar">
+                    Voltar ao Painel
+                </a>
+
+                <a th:href="@{/ambulancias}"
+                   class="botao-recurso-salvar link-equipes">
+                    Gerenciar Ambulâncias
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Notificações | SIGESAMU</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+    <meta http-equiv="refresh" content="30">
+</head>
+
+<body class="pagina-interna pagina-notificacoes">
+
+    <!-- MENU REUTILIZÁVEL -->
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                CENTRAL OPERACIONAL
+            </span>
+
+            <h1>Central de Notificações</h1>
+
+            <p>
+                Acompanhe classificações pendentes,
+                ambulâncias e equipes em atendimento.
+            </p>
+
+        </div> 
+        
+<!-- =====================================
+     US18 - NOTIFICAÇÕES DE NOVAS OCORRÊNCIAS
+     ===================================== -->
+
+<section class="painel-formulario painel-notificacao">
+
+    <div class="topo-notificacao">
+
+        <h2>
+            Novas Ocorrências
+
+            <span class="contador-novas-ocorrencias"
+                  th:text="${totalNotificacoesNovas}">
+                0
+            </span>
+        </h2>
+
+        <a th:href="@{/notificacoes}"
+           class="btn-notificacao">
+            Atualizar Avisos
+        </a>
+
+    </div>
+
+    <!-- MENSAGEM DE LEITURA -->
+    <div class="mensagem-sucesso"
+         th:if="${param.notificacaoLida}">
+        Notificação marcada como lida!
+    </div>
+
+    <div class="mensagem-erro"
+         th:if="${param.erroLeitura}">
+        Não foi possível atualizar a notificação.
+    </div>
+
+    <!-- SEM NOTIFICAÇÕES NOVAS -->
+    <p class="mensagem-notificacao-vazia"
+       th:if="${notificacoesNovas == null
+           or #lists.isEmpty(notificacoesNovas)}">
+
+        Não existem novas ocorrências aguardando leitura.
+
+    </p>
+
+    <!-- LISTA DE NOVAS OCORRÊNCIAS -->
+    <div class="tabela-notificacao-rolagem"
+         th:if="${notificacoesNovas != null
+             and !#lists.isEmpty(notificacoesNovas)}">
+
+        <table class="tabela-notificacao">
+
+            <thead>
+                <tr>
+                    <th>Ocorrência</th>
+                    <th>Solicitante</th>
+                    <th>Tipo</th>
+                    <th>Registrada em</th>
+                    <th>Situação</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="n : ${notificacoesNovas}">
+
+                    <td th:text="|#${n.ocorrencia.id}|">
+                        #1
+                    </td>
+
+                    <td th:text="${n.ocorrencia.solicitante}">
+                        Solicitante
+                    </td>
+
+                    <td th:text="${n.ocorrencia.tipoOcorrencia}">
+                        Clínico
+                    </td>
+
+                    <td th:text="${#temporals.format(
+                        n.criadaEm,
+                        'dd/MM/yyyy HH:mm'
+                    )}">
+                        Data
+                    </td>
+
+                    <td>
+                        <span class="etiqueta-nova-ocorrencia">
+                            Nova
+                        </span>
+                    </td>
+
+                    <td class="acoes-nova-ocorrencia">
+
+                        <a th:href="@{/ocorrencias/listar}"
+                           class="botao-consultar-notificacao">
+                            Consultar
+                        </a>
+
+                        <form th:action="@{/notificacoes/ler/{id}(id=${n.id})}"
+                              method="post">
+
+                            <button type="submit"
+                                    class="botao-ler-notificacao">
+                                Marcar como lida
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="observacao-novas-ocorrencias">
+        As notificações representam novas ocorrências
+        cadastradas após a ativação desta funcionalidade.
+    </p>
+
+</section>
+
+
+        <!-- RESUMO -->
+        <section class="grade-resumo-notificacoes">
+
+            <article class="resumo-notificacao">
+
+                <span>Classificações Pendentes</span>
+
+                <strong th:text="${totalPendentes}">
+                    0
+                </strong>
+
+            </article>
+
+            <article class="resumo-notificacao">
+
+                <span>Ambulâncias em Atendimento</span>
+
+                <strong th:text="${totalAmbulanciasOcupadas}">
+                    0
+                </strong>
+
+            </article>
+
+            <article class="resumo-notificacao">
+
+                <span>Equipes em Atendimento</span>
+
+                <strong th:text="${totalEquipesOcupadas}">
+                    0
+                </strong>
+
+            </article>
+
+        </section>
+
+        <!-- CLASSIFICAÇÕES PENDENTES -->
+        <section class="painel-formulario painel-notificacao">
+
+            <div class="topo-notificacao">
+
+                <h2>Ocorrências Aguardando Classificação</h2>
+
+                <a th:href="@{/ocorrencias/classificacao}"
+                   class="btn-notificacao">
+                    Ver Classificação
+                </a>
+
+            </div>
+
+            <p th:if="${#lists.isEmpty(pendentes)}"
+               class="mensagem-notificacao-vazia">
+                Nenhuma classificação pendente.
+            </p>
+
+            <div class="tabela-notificacao-rolagem"
+                 th:unless="${#lists.isEmpty(pendentes)}">
+
+                <table class="tabela-notificacao">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Solicitante</th>
+                            <th>Tipo</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="o : ${pendentes}">
+
+                            <td th:text="${o.id}">1</td>
+
+                            <td th:text="${o.solicitante}">
+                                Solicitante
+                            </td>
+
+                            <td th:text="${o.tipoOcorrencia}">
+                                Clínico
+                            </td>
+
+                            <td>
+                                <a class="btn-notificacao"
+                                   th:href="@{/ocorrencias/classificacao/{id}(id=${o.id})}">
+                                    Classificar
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- AMBULÂNCIAS OCUPADAS -->
+        <section class="painel-formulario painel-notificacao">
+
+            <div class="topo-notificacao">
+
+                <h2>Ambulâncias em Atendimento</h2>
+
+                <a th:href="@{/ambulancias}"
+                   class="btn-notificacao">
+                    Ver Ambulâncias
+                </a>
+
+            </div>
+
+            <p th:if="${#lists.isEmpty(ambulanciasOcupadas)}"
+               class="mensagem-notificacao-vazia">
+                Nenhuma ambulância em atendimento.
+            </p>
+
+            <div class="tabela-notificacao-rolagem"
+                 th:unless="${#lists.isEmpty(ambulanciasOcupadas)}">
+
+                <table class="tabela-notificacao">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Identificação</th>
+                            <th>Placa</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="a : ${ambulanciasOcupadas}">
+
+                            <td th:text="${a.id}">1</td>
+
+                            <td th:text="${a.identificacao}">
+                                USA 01
+                            </td>
+
+                            <td th:text="${a.placa}">
+                                ABC1D23
+                            </td>
+
+                            <td>
+                                <span class="status-notificacao">
+                                    Em atendimento
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- EQUIPES OCUPADAS -->
+        <section class="painel-formulario painel-notificacao">
+
+            <div class="topo-notificacao">
+
+                <h2>Equipes em Atendimento</h2>
+
+                <a th:href="@{/equipes}"
+                   class="btn-notificacao">
+                    Ver Equipes
+                </a>
+
+            </div>
+
+            <p th:if="${#lists.isEmpty(equipesOcupadas)}"
+               class="mensagem-notificacao-vazia">
+                Nenhuma equipe em atendimento.
+            </p>
+
+            <div class="tabela-notificacao-rolagem"
+                 th:unless="${#lists.isEmpty(equipesOcupadas)}">
+
+                <table class="tabela-notificacao">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome da Equipe</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="e : ${equipesOcupadas}">
+
+                            <td th:text="${e.id}">1</td>
+
+                            <td th:text="${e.nome}">
+                                Equipe Alfa
+                            </td>
+
+                            <td>
+                                <span class="status-notificacao">
+                                    Em atendimento
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="acoes-notificacoes">
+
+            <a th:href="@{/painel}"
+               class="botao botao-secundario">
+                Voltar ao Painel
+            </a>
+
+            <a th:href="@{/notificacoes}"
+               class="btn-notificacao">
+                Atualizar Notificações
+            </a>
+
+        </div>
+
+        <p class="aviso-demonstracao">
+            Projeto acadêmico independente.
+            As notificações são informativas
+            e não substituem sistemas oficiais
+            de atendimento de urgência.
+        </p>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+    </footer>
+
+</body>
+</html>

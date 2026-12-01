@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Principal | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-painel">
+
+    <!-- =====================================
+         CABEÇALHO REUTILIZÁVEL
+         ===================================== -->
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main class="container conteudo-interno">
+
+        <!-- APRESENTAÇÃO DO PAINEL -->
+        <section class="boas-vindas-painel">
+
+            <span class="subtitulo">
+                ÁREA INTERNA DE GESTÃO
+            </span>
+
+            <h1>Painel Principal</h1>
+
+            <p>
+                Bem-vindo ao SIGESAMU.
+                Selecione um módulo para acessar
+                as funcionalidades de gestão
+                dos atendimentos.
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             US13 - INDICADORES E NOTIFICAÇÕES
+             ===================================== -->
+
+        <section class="secao-notificacoes-painel"
+                 aria-labelledby="titulo-notificacoes">
+
+            <div class="cabecalho-notificacoes">
+
+                <div>
+                    <span class="subtitulo">
+                        CENTRAL DE INFORMAÇÕES
+                    </span>
+
+                    <h2 id="titulo-notificacoes">
+                        Notificações e Indicadores
+                    </h2>
+
+                    <p>
+                        Acompanhe os registros e as
+                        classificações pendentes do sistema.
+                    </p>
+                </div>
+
+                <a th:href="@{/ocorrencias/listar}"
+                   class="link-consultar-notificacoes">
+                    Consultar Ocorrências
+                </a>
+
+            </div>
+
+            <!-- INDICADORES -->
+            <div class="grade-indicadores-sigesamu">
+                <article class="card-indicador-sigesamu"><div class="indicador-cabecalho"><span class="indicador-rotulo">Atendimentos finalizados</span></div><strong class="indicador-numero" th:text="${atendimentosFinalizados}">0</strong><p>Distribuições encerradas.</p></article>
+                <article class="card-indicador-sigesamu"><div class="indicador-cabecalho"><span class="indicador-rotulo">Atendimentos ativos</span></div><strong class="indicador-numero" th:text="${atendimentosAtivos}">0</strong><p>Distribuições em andamento.</p></article>
+
+                
+
+                <article class="card-indicador-sigesamu">
+
+                    <div class="indicador-cabecalho">
+                        <span class="indicador-rotulo">
+                            Ambulâncias Disponíveis
+                        </span>
+                        <span class="indicador-icone"
+                            aria-hidden="true">&#128657;</span>
+                    </div>
+
+                    <strong class="indicador-numero"
+                            th:text="${ambulanciasDisponiveis}">
+                        0
+                    </strong>
+
+                    <p>
+                        Ambulâncias livres para novos atendimentos.
+                    </p>
+
+                    <a th:href="@{/ambulancias}">
+                        Gerenciar Ambulâncias
+                    </a>
+
+                </article>
+
+                <!-- =====================================
+                    AMBULÂNCIAS EM ATENDIMENTO
+                    ===================================== -->
+
+                <article class="card-indicador-sigesamu indicador-com-pendencia">
+
+                    <div class="indicador-cabecalho">
+                        <span class="indicador-rotulo">
+                            Ambulâncias em Atendimento
+                        </span>
+                        <span class="indicador-icone"
+                            aria-hidden="true">&#128657;</span>
+                    </div>
+
+                    <strong class="indicador-numero"
+                            th:text="${ambulanciasEmAtendimento}">
+                        0
+                    </strong>
+
+                    <p>
+                        Ambulâncias ocupadas em atendimentos.
+                    </p>
+
+                    <a th:href="@{/ocorrencias/acompanhamento}">
+                        Acompanhar Atendimentos
+                    </a>
+
+                </article>
+
+                <!-- =====================================
+                    EQUIPES DISPONÍVEIS
+                    ===================================== -->
+
+                <article class="card-indicador-sigesamu">
+
+                    <div class="indicador-cabecalho">
+                        <span class="indicador-rotulo">
+                            Equipes Disponíveis
+                        </span>
+                        <span class="indicador-icone"
+                            aria-hidden="true">&#128101;</span>
+                    </div>
+
+                    <strong class="indicador-numero"
+                            th:text="${equipesDisponiveis}">
+                        0
+                    </strong>
+
+                    <p>
+                        Equipes disponíveis para novos atendimentos.
+                    </p>
+
+                    <a th:href="@{/equipes}">
+                        Gerenciar Equipes
+                    </a>
+
+                </article>
+
+                <!-- =====================================
+                    EQUIPES EM ATENDIMENTO
+                    ===================================== -->
+
+                <article class="card-indicador-sigesamu indicador-com-pendencia">
+
+                    <div class="indicador-cabecalho">
+                        <span class="indicador-rotulo">
+                            Equipes em Atendimento
+                        </span>
+                        <span class="indicador-icone"
+                            aria-hidden="true">&#128101;</span>
+                    </div>
+
+                    <strong class="indicador-numero"
+                            th:text="${equipesEmAtendimento}">
+                        0
+                    </strong>
+
+                    <p>
+                        Equipes atualmente ocupadas.
+                    </p>
+
+                    <a th:href="@{/ocorrencias/distribuicao}">
+                        Consultar Distribuições
+                    </a>
+
+                </article>
+
+
+                <!-- TOTAL DE OCORRÊNCIAS -->
+                <article class="card-indicador-sigesamu">
+
+                    <div class="indicador-cabecalho">
+
+                        <span class="indicador-rotulo">
+                            Ocorrências Registradas
+                        </span>
+
+                        <span class="indicador-icone"
+                              aria-hidden="true">
+                            &#128203;
+                        </span>
+
+                    </div>
+
+                    <strong class="indicador-numero"
+                            th:text="${totalOcorrencias != null
+                                ? totalOcorrencias : 0}">
+                        0
+                    </strong>
+
+                    <p>
+                        Total de ocorrências cadastradas
+                        no banco de dados.
+                    </p>
+
+                    <a th:href="@{/ocorrencias/listar}">
+                        Visualizar registros
+                    </a>
+
+                </article>
+
+                <!-- CLASSIFICAÇÕES PENDENTES -->
+                <article class="card-indicador-sigesamu"
+                         th:classappend="${classificacoesPendentes != null
+                             and classificacoesPendentes > 0}
+                             ? ' indicador-com-pendencia'
+                             : ' indicador-sem-pendencia'">
+
+                    <div class="indicador-cabecalho">
+
+                        <span class="indicador-rotulo">
+                            Aguardando Classificação
+                        </span>
+
+                        <span class="indicador-icone"
+                              aria-hidden="true">
+                            &#128276;
+                        </span>
+
+                    </div>
+
+                    <strong class="indicador-numero"
+                            th:text="${classificacoesPendentes != null
+                                ? classificacoesPendentes : 0}">
+                        0
+                    </strong>
+
+                    <p>
+                        Ocorrências que ainda não
+                        receberam uma prioridade.
+                    </p>
+
+                    <a th:href="@{/ocorrencias/classificacao}">
+                        Ver classificações
+                    </a>
+
+                </article>
+
+            </div>
+
+            <!-- AVISO QUANDO EXISTEM PENDÊNCIAS -->
+            <div class="aviso-notificacao-sigesamu"
+                 th:if="${classificacoesPendentes != null
+                     and classificacoesPendentes > 0}"
+                 role="status">
+
+                <div class="aviso-notificacao-texto">
+
+                    <strong>
+                        Atenção: existem classificações pendentes.
+                    </strong>
+
+                    <p>
+                        O sistema possui
+                        <strong th:text="${classificacoesPendentes}">
+                            0
+                        </strong>
+                        ocorrência(s) aguardando classificação.
+                    </p>
+
+                </div>
+
+                <a th:href="@{/ocorrencias/classificacao}"
+                   class="botao-notificacao-sigesamu">
+                    Classificar Agora
+                </a>
+
+            </div>
+
+            <!-- AVISO QUANDO NÃO EXISTEM PENDÊNCIAS -->
+            <div class="aviso-sem-pendencias-sigesamu"
+                 th:if="${classificacoesPendentes != null
+                     and classificacoesPendentes == 0}"
+                 role="status">
+
+                <strong>
+                    Nenhuma classificação pendente.
+                </strong>
+
+                <p>
+                    Todas as ocorrências cadastradas
+                    possuem uma prioridade definida.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             MÓDULOS DO SISTEMA
+             ===================================== -->
+
+        <section class="secao-painel">
+
+            <div class="cabecalho-secao-painel">
+
+                <div>
+
+                    <h2>Módulos do Sistema</h2>
+
+                    <p>
+                        Acesse os cadastros, consultas
+                        e operações disponíveis.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="grade-modulos-painel">
+
+                <!-- =====================================
+                     01 - PACIENTES
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        01
+                    </span>
+
+                    <h3>Pacientes</h3>
+
+                    <p>
+                        Cadastro, consulta e atualização
+                        das informações dos pacientes.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/pacientes/novo}">
+                            Cadastrar Paciente
+                        </a>
+
+                        <a th:href="@{/pacientes}">
+                            Consultar Pacientes
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     02 - OCORRÊNCIAS
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        02
+                    </span>
+
+                    <h3>Ocorrências</h3>
+
+                    <p>
+                        Registro, consulta, pesquisa
+                        e atualização das ocorrências
+                        cadastradas no sistema.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/ocorrencias/nova}">
+                            Nova Ocorrência
+                        </a>
+
+                        <a th:href="@{/ocorrencias/listar}">
+                            Consultar Ocorrências
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     03 - CLASSIFICAÇÃO
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        03
+                    </span>
+
+                    <h3>Classificação</h3>
+
+                    <p>
+                        Registro e consulta da prioridade
+                        atribuída às ocorrências,
+                        utilizando níveis identificados
+                        por cores.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/ocorrencias/classificacao}">
+                            Classificar Ocorrências
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     04 - LOCALIZAÇÃO
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        04
+                    </span>
+
+                    <h3>Localização</h3>
+
+                    <p>
+                        Registro e atualização dos
+                        endereços das ocorrências,
+                        com consulta automática de CEP.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/ocorrencias/localizacao}">
+                            Consultar Localizações
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     05 - EQUIPES
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        05
+                    </span>
+
+                    <h3>Equipes</h3>
+
+                    <p>
+                        Cadastro e gerenciamento das
+                        equipes responsáveis pelos
+                        atendimentos cadastrados.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/equipes}">
+                            Gerenciar Equipes
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     06 - AMBULÂNCIAS
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        06
+                    </span>
+
+                    <h3>Ambulâncias</h3>
+
+                    <p>
+                        Cadastro, consulta e gerenciamento
+                        da disponibilidade das ambulâncias
+                        utilizadas nos atendimentos.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/ambulancias}">
+                            Gerenciar Ambulâncias
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     07 - DISTRIBUIÇÃO
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        07
+                    </span>
+
+                    <h3>Distribuição</h3>
+
+                    <p>
+                        Distribuição de ocorrências
+                        para equipes e ambulâncias
+                        disponíveis, com controle
+                        dos recursos utilizados.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/ocorrencias/distribuicao}">
+                            Distribuir Atendimento
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     08 - ACOMPANHAMENTO
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        08
+                    </span>
+
+                    <h3>Acompanhamento</h3>
+
+                    <p>
+                        Consulta dos atendimentos
+                        em andamento e finalizados,
+                        com indicadores e filtros
+                        para acompanhamento.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/ocorrencias/acompanhamento}">
+                            Acompanhar Atendimentos
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- =====================================
+                     09 - HISTÓRICO
+                     ===================================== -->
+
+                <article class="card-modulo-painel">
+
+                    <span class="numero-modulo-painel">
+                        09
+                    </span>
+
+                    <h3>Histórico</h3>
+
+                    <p>
+                        Pesquisa e consulta das
+                        distribuições registradas,
+                        incluindo informações
+                        dos atendimentos anteriores.
+                    </p>
+
+                    <div class="links-modulo-painel">
+
+                        <a th:href="@{/ocorrencias/historico}">
+                            Consultar Histórico
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

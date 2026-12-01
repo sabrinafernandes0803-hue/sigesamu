@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Localização de Ocorrências | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-localizacao">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container navegacao">
+
+            <a class="marca" th:href="@{/}">
+                <img class="logo-sigesamu"
+                     th:src="@{/img/logo_sigesamu.png}"
+                     alt="Logo SIGESAMU">
+
+                <div class="marca-texto">
+                    <strong>SIGESAMU</strong>
+                    <span>Sistema de Gestão do SAMU</span>
+                </div>
+            </a>
+
+            <nav class="menu menu-interno"
+                 aria-label="Navegação do sistema">
+
+                <a th:href="@{/}">
+                    Início
+                </a>
+
+                <a th:href="@{/pacientes/novo}">
+                    Cadastrar paciente
+                </a>
+
+                <a th:href="@{/pacientes}">
+                    Lista de pacientes
+                </a>
+
+                <a th:href="@{/ocorrencias/nova}">
+                    Nova ocorrência
+                </a>
+
+                <a th:href="@{/ocorrencias/listar}">
+                    Consultar ocorrências
+                </a>
+
+                <a th:href="@{/ocorrencias/classificacao}">
+                    Classificação
+                </a>
+
+                <a th:href="@{/ocorrencias/localizacao}"
+                   aria-current="page">
+                    Localização
+                </a>
+
+                <a th:href="@{/ocorrencias/historico}">
+                    Histórico
+                </a>
+
+            </nav>
+
+            <!-- BOTÃO SAIR -->
+            <form class="form-sair"
+                  th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="botao-sair">
+                    Sair
+                </button>
+
+            </form>
+
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE OCORRÊNCIAS
+            </span>
+
+            <h1>Localização de Ocorrências</h1>
+
+            <p>
+                Consulte as ocorrências cadastradas e registre
+                ou atualize o endereço do atendimento.
+            </p>
+
+        </div>
+
+        <!-- PAINEL DE LOCALIZAÇÃO -->
+        <section class="painel-formulario">
+
+            <div class="cabecalho-listagem">
+
+                <h2>Endereços dos Atendimentos</h2>
+
+                <a class="botao botao-primario"
+                   th:href="@{/ocorrencias/nova}">
+                    + Nova Ocorrência
+                </a>
+
+            </div>
+
+            <!-- MENSAGEM DE SUCESSO -->
+            <div class="alerta-sucesso"
+                 th:if="${param.sucesso}">
+                Localização salva com sucesso!
+            </div>
+
+            <!-- MENSAGEM DE ERRO -->
+            <div class="alerta-erro"
+                 th:if="${param.naoEncontrada}">
+                Ocorrência não encontrada.
+            </div>
+
+            <!-- TABELA -->
+            <div class="tabela-rolagem">
+
+                <table class="tabela-ocorrencias">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Solicitante</th>
+                            <th>Tipo</th>
+                            <th>Endereço</th>
+                            <th>Bairro</th>
+                            <th>Cidade</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="ocorrencia : ${ocorrencias}">
+
+                            <td th:text="${ocorrencia.id}">
+                                1
+                            </td>
+
+                            <td th:text="${ocorrencia.solicitante}">
+                                Solicitante
+                            </td>
+
+                            <td th:text="${ocorrencia.tipoOcorrencia}">
+                                Tipo
+                            </td>
+
+                            <!-- ENDEREÇO -->
+                            <td th:text="${ocorrencia.endereco != null
+                                and !#strings.isEmpty(ocorrencia.endereco)
+                                ? ocorrencia.endereco
+                                : 'Não informado'}">
+                                Endereço
+                            </td>
+
+                            <!-- BAIRRO -->
+                            <td th:text="${ocorrencia.bairro != null
+                                and !#strings.isEmpty(ocorrencia.bairro)
+                                ? ocorrencia.bairro
+                                : 'Não informado'}">
+                                Bairro
+                            </td>
+
+                            <!-- CIDADE -->
+                            <td th:text="${ocorrencia.cidade != null
+                                and !#strings.isEmpty(ocorrencia.cidade)
+                                ? ocorrencia.cidade
+                                : 'Não informado'}">
+                                Cidade
+                            </td>
+
+                            <!-- BOTÃO REGISTRAR / EDITAR -->
+                            <td>
+
+                                <a class="botao-editar"
+                                   th:href="@{/ocorrencias/localizacao/{id}(id=${ocorrencia.id})}"
+                                   th:text="${ocorrencia.endereco != null
+                                       and !#strings.isEmpty(ocorrencia.endereco)
+                                       ? 'Editar'
+                                       : 'Registrar'}">
+                                    Registrar
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- NENHUMA OCORRÊNCIA -->
+                        <tr th:if="${#lists.isEmpty(ocorrencias)}">
+
+                            <td colspan="7"
+                                class="sem-registros-localizacao">
+                                Nenhuma ocorrência cadastrada.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- VOLTAR -->
+            <div class="form-actions">
+
+                 <a th:href="@{/painel}"
+               class="botao botao-secundario">
+                Voltar ao Painel
+            </a>
+
+
+                <a class="botao botao-secundario"
+                   th:href="@{/ocorrencias/listar}">
+                    Consultar Ocorrências
+                </a>
+
+            </div>
+
+            <p class="aviso-demonstracao">
+                Projeto acadêmico independente.
+                Os endereços registrados são destinados
+                à demonstração das funcionalidades do sistema.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>

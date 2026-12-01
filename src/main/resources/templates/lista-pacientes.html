@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Lista de Pacientes | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="pagina-interna pagina-lista-pacientes">
+
+<header th:replace="~{fragments/menu :: cabecalhoInterno}">
+</header>
+
+<main class="container conteudo-interno conteudo-lista-pacientes">
+
+    <!-- TITULO -->
+
+    <div class="titulo-pagina">
+
+        <span class="subtitulo">
+            GESTÃO DE PACIENTES
+        </span>
+
+        <h1>Pacientes Cadastrados</h1>
+
+        <p>
+            Consulte, pesquise e edite os pacientes
+            registrados no sistema.
+        </p>
+
+    </div>
+
+    <!-- MENSAGENS -->
+
+    <div th:if="${sucesso}"
+         class="mensagem-sucesso-pacientes"
+         role="status"
+         th:text="${sucesso}">
+    </div>
+
+    <div th:if="${erro}"
+         class="mensagem-erro-pacientes"
+         role="alert"
+         th:text="${erro}">
+    </div>
+
+    <!-- PESQUISA -->
+
+    <section class="painel-formulario painel-lista-pacientes">
+
+        <div class="cabecalho-lista-pacientes">
+
+            <div>
+
+                <h2>Pesquisar Paciente</h2>
+
+                <p>
+                    Consulte pelo nome, CPF ou Cartão SUS
+                    antes de realizar um novo cadastro.
+                </p>
+
+            </div>
+
+            <a th:href="@{/pacientes/novo}"
+               class="botao-novo-paciente">
+                + Novo Paciente
+            </a>
+
+        </div>
+
+        <form th:action="@{/pacientes}"
+              method="get"
+              class="pesquisa-pacientes">
+
+            <input type="search"
+                   id="pesquisa"
+                   name="pesquisa"
+                   th:value="${pesquisa}"
+                   placeholder="Digite o nome, CPF ou Cartão SUS"
+                   aria-label="Pesquisar paciente">
+
+            <button type="submit"
+                    class="btn-salvar">
+                Pesquisar
+            </button>
+
+            <a th:href="@{/pacientes}"
+               class="btn-limpar">
+                Limpar
+            </a>
+
+        </form>
+
+    </section>
+
+    <!-- LISTA DE PACIENTES -->
+
+    <section class="painel-formulario painel-lista-pacientes">
+
+        <div class="cabecalho-lista-pacientes">
+
+            <div>
+
+                <h2>Lista de Pacientes</h2>
+
+                <p>
+
+                    Registros encontrados:
+
+                    <strong th:text="${pacientes != null
+                        ? #lists.size(pacientes)
+                        : 0}">
+                        0
+                    </strong>
+
+                </p>
+
+            </div>
+
+            <a th:href="@{/painel}"
+               class="botao-voltar-painel-pacientes">
+                Voltar ao Painel
+            </a>
+
+        </div>
+
+        <!-- TABELA -->
+
+        <div class="tabela-responsiva-pacientes">
+
+            <table class="tabela-pacientes">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Cartão SUS</th>
+                        <th>Data de Nascimento</th>
+                        <th>Telefone</th>
+                        <th>Ocorrências</th>
+                        <th>Ações</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="paciente : ${pacientes}">
+
+                        <!-- ID -->
+
+                        <td th:text="${paciente.id}">
+                            1
+                        </td>
+
+                        <!-- NOME -->
+
+                        <td th:text="${paciente.nome}">
+                            Nome do paciente
+                        </td>
+
+                        <!-- CPF -->
+
+                        <td th:text="${paciente.cpf != null
+                            and !#strings.isEmpty(paciente.cpf)
+                            ? paciente.cpf : '-'}">
+                            CPF
+                        </td>
+
+                        <!-- CARTAO SUS -->
+
+                        <td th:text="${paciente.sus != null
+                            and !#strings.isEmpty(paciente.sus)
+                            ? paciente.sus : '-'}">
+                            Cartão SUS
+                        </td>
+
+                        <!-- DATA DE NASCIMENTO -->
+
+                        <td th:text="${paciente.dataNascimento != null
+                            ? #temporals.format(
+                                paciente.dataNascimento,
+                                'dd/MM/yyyy')
+                            : '-'}">
+                            Data
+                        </td>
+
+                        <!-- TELEFONE -->
+
+                        <td th:text="${paciente.telefone != null
+                            and !#strings.isEmpty(paciente.telefone)
+                            ? paciente.telefone : '-'}">
+                            Telefone
+                        </td>
+
+                        <!-- VINCULOS US19 -->
+
+                        <td>
+
+                            <span th:if="${#sets.isEmpty(paciente.ocorrencias)}">
+                                Não vinculada
+                            </span>
+
+                            <span th:each="oc, iter : ${paciente.ocorrencias}"
+                                  th:text="|#${oc.id}${iter.last ? '' : ', '}|">
+                            </span>
+
+                        </td>
+
+                        <!-- EDITAR -->
+
+                        <td class="coluna-acoes-pacientes">
+
+                            <a class="botao-editar-pacientes"
+                               th:href="@{/pacientes/editar/{id}(id=${paciente.id})}">
+                                Editar
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- NENHUM PACIENTE ENCONTRADO -->
+
+                    <tr th:if="${pacientes == null
+                        or #lists.isEmpty(pacientes)}">
+
+                        <td colspan="8"
+                            class="sem-registros-pacientes">
+
+                            Nenhum paciente encontrado.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- BOTOES -->
+
+        <div class="acoes-lista-pacientes">
+
+            <a th:href="@{/painel}"
+               class="botao-voltar-painel-pacientes">
+                Voltar ao Painel Principal
+            </a>
+
+            <a th:href="@{/pacientes/novo}"
+               class="botao-novo-paciente">
+                Cadastrar Paciente
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="rodape">
+
+    <div class="container">
+
+        <strong>SIGESAMU</strong>
+
+        <span>Sistema de Gestão do SAMU</span>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Encaminhamento - SIGESAMU</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="pagina-interna">
+
+    <div class="painel-formulario">
+
+        <h1>Encaminhamento do Paciente</h1>
+
+        <p>
+            Selecione o hospital de destino da ocorrência.
+        </p>
+
+        <p th:if="${param.sucesso}"
+           style="color: green;">
+            Encaminhamento salvo com sucesso!
+        </p>
+
+        <p th:if="${param.hospitalInvalido}"
+           style="color: #D92B2B;">
+            Hospital inválido ou inativo.
+        </p>
+
+        <h3>Dados da Ocorrência</h3>
+
+        <p>
+            <strong>Número:</strong>
+            <span th:text="${ocorrencia.id}"></span>
+        </p>
+
+        <p>
+            <strong>Solicitante:</strong>
+            <span th:text="${ocorrencia.solicitante}"></span>
+        </p>
+
+        <p>
+            <strong>Tipo:</strong>
+            <span th:text="${ocorrencia.tipoOcorrencia}"></span>
+        </p>
+
+        <p>
+            <strong>Hospital atual:</strong>
+
+            <span th:if="${ocorrencia.hospitalDestino != null}"
+                  th:text="${ocorrencia.hospitalDestino.nome}">
+            </span>
+
+            <span th:if="${ocorrencia.hospitalDestino == null}">
+                Ainda não encaminhado
+            </span>
+        </p>
+
+        <hr>
+
+        <h3>Selecionar Hospital</h3>
+
+        <p th:if="${#lists.isEmpty(hospitais)}">
+            Nenhum hospital ativo disponível.
+        </p>
+
+        <p><a class="btn-salvar" th:href="@{/ocorrencias/recomendacao/{id}(id=${ocorrencia.id})}">Consultar hospitais por distância</a></p>
+        <form th:action="@{/ocorrencias/encaminhar/{id}(id=${ocorrencia.id})}"
+              method="post"
+              th:unless="${#lists.isEmpty(hospitais)}">
+
+            <label for="hospitalId">
+                Hospital de destino:
+            </label>
+
+            <select id="hospitalId"
+                    name="hospitalId"
+                    required>
+
+                <option value="">
+                    Selecione um hospital
+                </option>
+
+                <option th:each="hospital : ${hospitais}"
+                        th:value="${hospital.id}"
+                        th:text="${hospital.nome + ' - ' + hospital.cidade}">
+                </option>
+
+            </select>
+
+            <div style="margin-top: 20px;">
+
+                <button type="submit"
+                        class="btn-salvar">
+                    Salvar Encaminhamento
+                </button>
+
+            </div>
+
+        </form>
+
+        <p style="margin-top: 20px;">
+            <a th:href="@{/ocorrencias/listar}">
+                Voltar para Ocorrências
+            </a>
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+</html>

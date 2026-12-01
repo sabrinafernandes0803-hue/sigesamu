@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Definir Prioridade | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-definir-prioridade">
+
+    <!-- =====================================
+         CABEÇALHO REUTILIZÁVEL
+         ===================================== -->
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE OCORRÊNCIAS
+            </span>
+
+            <h1>Definir Prioridade</h1>
+
+            <p>
+                Classifique a ocorrência selecionada
+                e registre uma observação.
+            </p>
+
+        </div>
+
+        <!-- =====================================
+             PAINEL DE CLASSIFICAÇÃO
+             ===================================== -->
+
+        <section class="painel-formulario painel-definir-prioridade">
+
+            <h2>
+                Ocorrência
+                <span th:text="${'#' + ocorrencia.id}">
+                    #1
+                </span>
+            </h2>
+
+            <!-- INFORMAÇÕES DA OCORRÊNCIA -->
+            <div class="informacao-prioridade">
+
+                <strong>Solicitante:</strong>
+
+                <p th:text="${ocorrencia.solicitante}">
+                    Nome do solicitante
+                </p>
+
+                <strong>Tipo de ocorrência:</strong>
+
+                <p th:text="${ocorrencia.tipoOcorrencia}">
+                    Tipo
+                </p>
+
+                <strong>Descrição:</strong>
+
+                <p th:text="${ocorrencia.descricao}">
+                    Descrição
+                </p>
+
+            </div>
+
+            <!-- =====================================
+                 FORMULÁRIO DE CLASSIFICAÇÃO
+                 ===================================== -->
+
+            <form class="formulario formulario-definir-prioridade"
+                  method="post"
+                  th:action="@{/ocorrencias/classificar/{id}(id=${ocorrencia.id})}">
+
+                <!-- PRIORIDADE -->
+                <div class="form-row">
+
+                    <div class="form-group w-full">
+
+                        <label for="prioridade">
+                            Prioridade da Ocorrência *
+                        </label>
+
+                        <select id="prioridade"
+                                name="prioridade"
+                                class="selecao-prioridade"
+                                required>
+
+                            <option value="">
+                                Selecione a prioridade...
+                            </option>
+
+                            <option value="VERMELHO"
+                                    class="opcao-vermelho"
+                                    th:selected="${ocorrencia.prioridade == 'VERMELHO'}">
+                                Vermelho - Emergência
+                            </option>
+
+                            <option value="LARANJA"
+                                    class="opcao-laranja"
+                                    th:selected="${ocorrencia.prioridade == 'LARANJA'}">
+                                Laranja - Muito urgente
+                            </option>
+
+                            <option value="AMARELO"
+                                    class="opcao-amarelo"
+                                    th:selected="${ocorrencia.prioridade == 'AMARELO'}">
+                                Amarelo - Urgente
+                            </option>
+
+                            <option value="VERDE"
+                                    class="opcao-verde"
+                                    th:selected="${ocorrencia.prioridade == 'VERDE'}">
+                                Verde - Pouco urgente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- OBSERVAÇÃO -->
+                <div class="form-row">
+
+                    <div class="form-group w-full">
+
+                        <label for="observacaoClassificacao">
+                            Observação da Classificação
+                        </label>
+
+                        <textarea id="observacaoClassificacao"
+                                  name="observacaoClassificacao"
+                                  maxlength="1000"
+                                  rows="3"
+                                  placeholder="Descreva a justificativa da classificação..."
+                                  th:text="${ocorrencia.observacaoClassificacao}"></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- =====================================
+                     BOTÕES
+                     ===================================== -->
+
+                <div class="form-actions acoes-definir-prioridade">
+
+                    <a class="botao botao-secundario"
+                       th:href="@{/ocorrencias/classificacao}">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Salvar Classificação
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- AVISO ACADÊMICO -->
+            <p class="aviso-demonstracao">
+                Classificação para fins acadêmicos.
+                Não utilizar como protocolo clínico
+                ou ferramenta de atendimento real.
+            </p>
+
+        </section>
+
+        <!-- VOLTAR AO PAINEL -->
+        <div class="navegacao-definir-prioridade">
+
+            <a th:href="@{/painel}"
+               class="botao botao-secundario">
+                Voltar ao Painel
+            </a>
+
+            <a th:href="@{/ocorrencias/listar}"
+               class="botao botao-secundario">
+                Consultar Ocorrências
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

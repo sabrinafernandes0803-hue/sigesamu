@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestão de Ambulâncias | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-ambulancias">
+
+    <!-- =====================================
+         CABEÇALHO REUTILIZÁVEL DO SIGESAMU
+         ===================================== -->
+
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+         ===================================== -->
+
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO DA PÁGINA -->
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                GESTÃO DE RECURSOS
+            </span>
+
+            <h1>Gestão de Ambulâncias</h1>
+
+            <p>
+                Cadastre veículos, consulte sua disponibilidade
+                e gerencie os status das ambulâncias.
+            </p>
+
+        </div>
+
+        <!-- =====================================
+             MENSAGENS DO SISTEMA
+             ===================================== -->
+
+        <div class="alerta-sucesso"
+             th:if="${param.sucesso}">
+            Ambulância cadastrada com sucesso!
+        </div>
+
+        <div class="alerta-erro"
+             th:if="${param.erro}">
+            Não foi possível cadastrar a ambulância.
+            Verifique os campos e se a placa já está cadastrada.
+        </div>
+
+        <div class="alerta-sucesso"
+             th:if="${param.statusAtualizado}">
+            Status da ambulância atualizado com sucesso!
+        </div>
+
+        <div class="alerta-erro"
+             th:if="${param.erroStatus}">
+            Não foi possível alterar o status.
+            Ambulâncias em atendimento não podem
+            ser liberadas manualmente.
+        </div>
+
+        <!-- =====================================
+             CADASTRO DE AMBULÂNCIAS
+             ===================================== -->
+
+        <section sec:authorize="hasRole('ADMIN')" class="painel-formulario painel-ambulancias">
+
+            <h2>Cadastrar Ambulância</h2>
+
+            <form th:action="@{/ambulancias/salvar}"
+                  th:object="${ambulancia}"
+                  method="post"
+                  class="formulario-ambulancias">
+
+                <div class="grade-ambulancias">
+
+                    <!-- IDENTIFICAÇÃO -->
+                    <div class="campo-ambulancia">
+
+                        <label for="identificacao">
+                            Identificação *
+                        </label>
+
+                        <input type="text"
+                               id="identificacao"
+                               th:field="*{identificacao}"
+                               maxlength="100"
+                               placeholder="Ex.: USA 01"
+                               required>
+
+                    </div>
+
+                    <!-- PLACA -->
+                    <div class="campo-ambulancia">
+
+                        <label for="placa">
+                            Placa *
+                        </label>
+
+                        <input type="text"
+                               id="placa"
+                               th:field="*{placa}"
+                               maxlength="20"
+                               placeholder="Ex.: ABC1D23"
+                               required>
+
+                    </div>
+
+                    <!-- TIPO -->
+                    <div class="campo-ambulancia">
+
+                        <label for="tipo">
+                            Tipo de Ambulância *
+                        </label>
+
+                        <select id="tipo"
+                                th:field="*{tipo}"
+                                required>
+
+                            <option value="">
+                                Selecione o tipo
+                            </option>
+
+                            <option value="USB">
+                                USB - Suporte Básico
+                            </option>
+
+                            <option value="USA">
+                                USA - Suporte Avançado
+                            </option>
+
+                            <option value="OUTRO">
+                                Outro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- STATUS INICIAL -->
+                    <div class="campo-ambulancia">
+
+                        <label for="status">
+                            Status inicial *
+                        </label>
+
+                        <select id="status"
+                                th:field="*{status}"
+                                required>
+
+                            <option value="DISPONIVEL">
+                                Disponível
+                            </option>
+
+                            <option value="INDISPONIVEL">
+                                Indisponível
+                            </option>
+
+                            <option value="MANUTENCAO">
+                                Em manutenção
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="acoes-ambulancias">
+
+                    <a th:href="@{/painel}"
+                       class="botao-ambulancia-voltar">
+                        Voltar ao Painel
+                    </a>
+
+                    <button type="submit"
+                            class="botao-ambulancia-salvar">
+                        Cadastrar Ambulância
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- =====================================
+             LISTAGEM DE AMBULÂNCIAS
+             ===================================== -->
+
+        <section sec:authorize="hasRole('ADMIN')" class="painel-formulario painel-ambulancias">
+
+            <h2>Ambulâncias Cadastradas</h2>
+
+            <p class="descricao-status-ambulancias">
+                Consulte o status atual e altere a disponibilidade
+                dos veículos que não estejam em atendimento.
+            </p>
+
+            <div class="tabela-ambulancias-rolagem">
+
+                <table class="tabela-ambulancias">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Identificação</th>
+                            <th>Placa</th>
+                            <th>Tipo</th>
+                            <th>Status atual</th>
+                            <th>Alterar status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="a : ${ambulancias}">
+
+                            <!-- ID -->
+                            <td th:text="${a.id}">
+                                1
+                            </td>
+
+                            <!-- IDENTIFICAÇÃO -->
+                            <td th:text="${a.identificacao}">
+                                USA 01
+                            </td>
+
+                            <!-- PLACA -->
+                            <td th:text="${a.placa}">
+                                ABC1D23
+                            </td>
+
+                            <!-- TIPO -->
+                            <td th:text="${a.tipo}">
+                                USA
+                            </td>
+
+                            <!-- STATUS ATUAL -->
+                            <td>
+
+                                <span class="status-ambulancia"
+                                      th:classappend="${a.status != null
+                                          ? ' status-' + #strings.toLowerCase(a.status)
+                                          : ''}"
+                                      th:text="${a.status == 'DISPONIVEL'
+                                          ? 'Disponível'
+                                          : (a.status == 'EM_ATENDIMENTO'
+                                          ? 'Em atendimento'
+                                          : (a.status == 'INDISPONIVEL'
+                                          ? 'Indisponível'
+                                          : (a.status == 'MANUTENCAO'
+                                          ? 'Em manutenção'
+                                          : 'Não informado')))}">
+
+                                    Disponível
+
+                                </span>
+
+                            </td>
+
+                            <!-- ALTERAR STATUS -->
+                            <td>
+
+                                <!-- AMBULÂNCIA LIVRE -->
+                                <form sec:authorize="hasRole('ADMIN')" th:if="${a.status != 'EM_ATENDIMENTO'}"
+                                      th:action="@{/ambulancias/status}"
+                                      method="post"
+                                      class="form-status-ambulancia">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${a.id}">
+
+                                    <select name="status"
+                                            aria-label="Novo status da ambulância"
+                                            required>
+
+                                        <option value="DISPONIVEL"
+                                                th:selected="${a.status == 'DISPONIVEL'}">
+                                            Disponível
+                                        </option>
+
+                                        <option value="INDISPONIVEL"
+                                                th:selected="${a.status == 'INDISPONIVEL'}">
+                                            Indisponível
+                                        </option>
+
+                                        <option value="MANUTENCAO"
+                                                th:selected="${a.status == 'MANUTENCAO'}">
+                                            Em manutenção
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="botao-alterar-status">
+                                        Atualizar
+                                    </button>
+
+                                </form>
+
+                                <!-- AMBULÂNCIA OCUPADA -->
+                                <span th:if="${a.status == 'EM_ATENDIMENTO'}"
+                                      class="aviso-status-bloqueado">
+
+                                    Em atendimento
+
+                                    <small>
+                                        Liberação pelo módulo de distribuição
+                                    </small>
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- LISTA VAZIA -->
+                        <tr th:if="${#lists.isEmpty(ambulancias)}">
+
+                            <td colspan="6"
+                                class="sem-ambulancias">
+                                Nenhuma ambulância cadastrada.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- NAVEGAÇÃO ENTRE MÓDULOS -->
+            <div class="acoes-ambulancias">
+
+                <a th:href="@{/equipes}"
+                   class="botao-ambulancia-voltar">
+                    Consultar Equipes
+                </a>
+
+                <a th:href="@{/ocorrencias/distribuicao}"
+                   class="botao-ambulancia-salvar link-distribuicao">
+                    Ir para Distribuição
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

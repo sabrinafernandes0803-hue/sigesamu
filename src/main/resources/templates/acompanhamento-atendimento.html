@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acompanhamento dos Atendimentos | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-acompanhamento">
+
+    <!-- CABEÇALHO DO SISTEMA -->
+    <header class="cabecalho">
+        <div class="container navegacao">
+
+            <a class="marca" th:href="@{/}">
+                <img class="logo-sigesamu"
+                     th:src="@{/img/logo_sigesamu.png}"
+                     alt="Logo SIGESAMU">
+
+                <div class="marca-texto">
+                    <strong>SIGESAMU</strong>
+                    <span>Sistema de Gestão do SAMU</span>
+                </div>
+            </a>
+
+            <!-- MENU DE NAVEGAÇÃO -->
+            <nav class="menu menu-interno"
+                 aria-label="Navegação do sistema">
+
+                <a th:href="@{/}">Início</a>
+
+                <a th:href="@{/pacientes}">
+                    Pacientes
+                </a>
+
+                <a th:href="@{/ocorrencias/listar}">
+                    Ocorrências
+                </a>
+
+                <a th:href="@{/ocorrencias/classificacao}">
+                    Classificação
+                </a>
+
+                <a th:href="@{/ocorrencias/localizacao}">
+                    Localização
+                </a>
+
+                <a th:href="@{/equipes}">
+                    Equipes
+                </a>
+
+                <a th:href="@{/ambulancias}">
+                    Ambulâncias
+                </a>
+
+                <a th:href="@{/ocorrencias/distribuicao}">
+                    Distribuição
+                </a>
+
+                <a th:href="@{/ocorrencias/acompanhamento}"
+                   aria-current="page">
+                    Acompanhamento
+                </a>
+
+                <a th:href="@{/ocorrencias/historico}">
+                    Histórico
+                </a>
+
+            </nav>
+
+            <!-- BOTÃO SAIR -->
+            <form class="form-sair"
+                  th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit" class="botao-sair">
+                    Sair
+                </button>
+            </form>
+
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container conteudo-interno">
+
+        <!-- TÍTULO -->
+        <div class="titulo-pagina">
+            <span class="subtitulo">
+                CENTRAL DE REGULAÇÃO
+            </span>
+
+            <h1>Acompanhamento dos Atendimentos</h1>
+
+            <p>
+                Consulte as ocorrências distribuídas,
+                acompanhe seus status e utilize os filtros
+                para localizar atendimentos.
+            </p>
+        </div>
+
+        <!-- INDICADORES -->
+        <section class="indicadores-acompanhamento"
+                 aria-label="Indicadores dos atendimentos">
+
+            <article class="indicador-acompanhamento">
+                <p>Total de distribuições</p>
+
+                <strong th:text="${total}">
+                    0
+                </strong>
+            </article>
+
+            <article class="indicador-acompanhamento">
+                <p>Em atendimento</p>
+
+                <strong th:text="${emAtendimento}">
+                    0
+                </strong>
+            </article>
+
+            <article class="indicador-acompanhamento">
+                <p>Finalizados</p>
+
+                <strong th:text="${finalizados}">
+                    0
+                </strong>
+            </article>
+
+        </section>
+
+        <!-- PESQUISA E FILTROS -->
+        <section class="painel-formulario cartao-acompanhamento">
+
+            <div class="titulo-acompanhamento">
+                <h2>Pesquisar Atendimentos</h2>
+
+                <p>
+                    Utilize os filtros para localizar
+                    os registros desejados.
+                </p>
+            </div>
+
+            <form th:action="@{/ocorrencias/acompanhamento}"
+                  method="get"
+                  class="formulario-filtros-acompanhamento">
+
+                <!-- PESQUISA -->
+                <div class="campo-filtro-acompanhamento">
+
+                    <label for="pesquisa">
+                        Número da ocorrência ou solicitante
+                    </label>
+
+                    <input type="text"
+                           id="pesquisa"
+                           name="pesquisa"
+                           th:value="${pesquisa}"
+                           placeholder="Digite o número ou nome">
+
+                </div>
+
+                <!-- FILTROS -->
+                <div class="grade-filtros-acompanhamento">
+
+                    <div class="campo-filtro-acompanhamento">
+
+                        <label for="status">
+                            Status do atendimento
+                        </label>
+
+                        <select id="status" name="status">
+
+                            <option value="">
+                                Todos os status
+                            </option>
+
+                            <option value="EM_ATENDIMENTO"
+                                    th:selected="${statusSelecionado == 'EM_ATENDIMENTO'}">
+                                Em atendimento
+                            </option>
+
+                            <option value="FINALIZADO"
+                                    th:selected="${statusSelecionado == 'FINALIZADO'}">
+                                Finalizado
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="campo-filtro-acompanhamento">
+
+                        <label for="prioridade">
+                            Prioridade
+                        </label>
+
+                        <select id="prioridade" name="prioridade">
+
+                            <option value="">
+                                Todas as prioridades
+                            </option>
+
+                            <option value="VERMELHO"
+                                    th:selected="${prioridadeSelecionada == 'VERMELHO'}">
+                                Vermelho
+                            </option>
+
+                            <option value="LARANJA"
+                                    th:selected="${prioridadeSelecionada == 'LARANJA'}">
+                                Laranja
+                            </option>
+
+                            <option value="AMARELO"
+                                    th:selected="${prioridadeSelecionada == 'AMARELO'}">
+                                Amarelo
+                            </option>
+
+                            <option value="VERDE"
+                                    th:selected="${prioridadeSelecionada == 'VERDE'}">
+                                Verde
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="acoes-filtros-acompanhamento">
+
+                    <a th:href="@{/ocorrencias/acompanhamento}"
+                       class="botao-limpar-acompanhamento">
+                        Limpar Filtros
+                    </a>
+
+                    <button type="submit"
+                            class="botao-filtrar-acompanhamento">
+                        Pesquisar / Filtrar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- LISTAGEM -->
+        <section class="painel-formulario cartao-acompanhamento">
+
+            <div class="topo-resultados-acompanhamento">
+
+                <div class="titulo-acompanhamento">
+                    <h2>Atendimentos Registrados</h2>
+
+                    <p>
+                        <strong th:text="${totalFiltrado}">0</strong>
+                        resultado(s) encontrado(s).
+                    </p>
+                </div>
+
+                <!-- ATUALIZAÇÃO AUTOMÁTICA -->
+                <div class="atualizacao-acompanhamento"
+                     role="status"
+                     aria-live="off">
+
+                    <span class="indicador-atualizacao"></span>
+
+                    Atualização automática em
+                    <strong id="contador-atualizacao">30</strong>s
+
+                </div>
+
+            </div>
+
+            <div class="rolagem-acompanhamento">
+
+                <table class="tabela-acompanhamento">
+
+                    <thead>
+                        <tr>
+                            <th>Distribuição</th>
+                            <th>Ocorrência</th>
+                            <th>Solicitante</th>
+                            <th>Prioridade</th>
+                            <th>Equipe</th>
+                            <th>Ambulância</th>
+                            <th>Data e hora</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="d : ${distribuicoes}">
+
+                            <td th:text="${d.id}">
+                                1
+                            </td>
+
+                            <td th:text="|#${d.ocorrencia.id}|">
+                                #1
+                            </td>
+
+                            <td th:text="${d.ocorrencia.solicitante}">
+                                Solicitante
+                            </td>
+
+                            <!-- PRIORIDADE -->
+                            <td>
+                                <span class="prioridade-acompanhamento"
+                                      th:classappend="${d.ocorrencia.prioridade != null
+                                          ? ' prioridade-' + #strings.toLowerCase(d.ocorrencia.prioridade)
+                                          : ''}"
+                                      th:text="${d.ocorrencia.prioridade != null
+                                          ? d.ocorrencia.prioridade
+                                          : 'Não classificada'}">
+                                    Prioridade
+                                </span>
+                            </td>
+
+                            <td th:text="${d.equipe.nome}">
+                                Equipe Alfa
+                            </td>
+
+                            <td th:text="${d.ambulancia.identificacao}">
+                                USA 01
+                            </td>
+
+                            <td th:text="${#temporals.format(d.dataDistribuicao, 'dd/MM/yyyy HH:mm')}">
+                                01/01/2026 10:00
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+                                <span class="etiqueta-acompanhamento"
+                                      th:classappend="${d.status == 'EM_ATENDIMENTO'
+                                          ? ' etiqueta-andamento'
+                                          : ' etiqueta-finalizado'}"
+                                      th:text="${d.status == 'EM_ATENDIMENTO'
+                                          ? 'Em atendimento'
+                                          : 'Finalizado'}">
+                                    Em atendimento
+                                </span>
+                                <p th:text="${d.etapa}"></p>
+                                <p th:if="${d.dataEncerramento != null}" th:text="${#temporals.format(d.dataEncerramento, 'dd/MM/yyyy HH:mm')}"></p>
+                                <form th:if="${d.status == 'EM_ATENDIMENTO' and d.etapa != 'ENCAMINHADO'}" th:action="@{/ocorrencias/acompanhamento/avancar}" method="post">
+                                    <input type="hidden" name="distribuicaoId" th:value="${d.id}">
+                                    <button class="btn-salvar" type="submit">Avançar etapa</button>
+                                </form>
+                                <p th:if="${param.erroEtapa}">Para encaminhar, registre primeiro o destino hospitalar.</p>
+                            </td>
+
+                        </tr>
+
+                        <!-- NENHUM RESULTADO -->
+                        <tr th:if="${#lists.isEmpty(distribuicoes)}">
+
+                            <td colspan="8"
+                                class="acompanhamento-vazio">
+
+                                Nenhum atendimento encontrado
+                                com os filtros selecionados.
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- NAVEGAÇÃO -->
+            <div class="acoes-rodape-acompanhamento">
+
+                <a th:href="@{/ocorrencias/distribuicao}"
+                   class="botao-voltar-distribuicao">
+                    Ir para Distribuição
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container">
+
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+    </footer>
+
+    <!-- ATUALIZAÇÃO AUTOMÁTICA -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const contador = document.getElementById(
+                "contador-atualizacao"
+            );
+
+            const intervaloAtualizacao = 30;
+            let tempoRestante = intervaloAtualizacao;
+
+            if (contador) {
+                contador.textContent = tempoRestante;
+            }
+
+            setInterval(function () {
+
+                tempoRestante--;
+
+                if (contador) {
+                    contador.textContent = Math.max(
+                        tempoRestante, 0
+                    );
+                }
+
+                if (tempoRestante <= 0) {
+                    // Mantém os filtros presentes na URL.
+                    window.location.reload();
+                }
+
+            }, 1000);
+
+        });
+    </script>
+
+</body>
+</html>

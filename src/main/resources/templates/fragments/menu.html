@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Interno | SIGESAMU</title>
+</head>
+
+<body>
+
+    <!-- MENU REUTILIZÁVEL DO SIGESAMU -->
+    <header class="cabecalho"
+            th:fragment="cabecalhoInterno">
+
+        <div class="container navegacao">
+
+            <!-- LOGO -->
+            <a class="marca" th:href="@{/painel}">
+
+                <img class="logo-sigesamu"
+                     th:src="@{/img/logo_sigesamu.png}"
+                     alt="Logo SIGESAMU">
+
+                <div class="marca-texto">
+                    <strong>SIGESAMU</strong>
+                    <span>Sistema de Gestão do SAMU</span>
+                </div>
+
+            </a>
+
+            <!-- NAVEGAÇÃO -->
+            <nav class="menu menu-interno"
+                 aria-label="Menu interno do SIGESAMU">
+
+                <a th:href="@{/}">
+                    Início
+                </a>
+
+                <a th:href="@{/painel}">
+                    Painel
+                </a>
+
+                <!-- ADMINISTRADOR E ATENDENTE -->
+                <a sec:authorize="hasAnyRole('ADMIN','ATENDENTE')"
+                   th:href="@{/pacientes}">
+                    Pacientes
+                </a>
+
+                <!-- OCORRÊNCIAS -->
+                <a th:href="@{/ocorrencias/listar}">
+                    Ocorrências
+                </a>
+
+                <a th:href="@{/ocorrencias/busca-operacional}">Pesquisa operacional</a>
+                <!-- CLASSIFICAÇÃO -->
+                <a sec:authorize="hasAnyRole('ADMIN','ATENDENTE')" th:href="@{/ocorrencias/classificacao}">
+                    Classificação
+                </a>
+
+                <!-- LOCALIZAÇÃO -->
+                <a sec:authorize="hasAnyRole('ADMIN','ATENDENTE')" th:href="@{/ocorrencias/localizacao}">
+                    Localização
+                </a>
+
+                <!-- SOMENTE ADMINISTRADOR -->
+                <a sec:authorize="hasAnyRole('ADMIN','OPERADOR')"
+                   th:href="@{/equipes}">
+                    Equipes
+                </a>
+
+                <a sec:authorize="hasAnyRole('ADMIN','OPERADOR')"
+                   th:href="@{/ambulancias}">
+                    Ambulâncias
+                </a>
+
+                <!-- ADMINISTRADOR E OPERADOR -->
+                <a sec:authorize="hasAnyRole('ADMIN','OPERADOR')"
+                   th:href="@{/ocorrencias/distribuicao}">
+                    Distribuição
+                </a>
+
+                <!-- ACOMPANHAMENTO -->
+                <a sec:authorize="hasAnyRole('ADMIN','OPERADOR')" th:href="@{/ocorrencias/acompanhamento}">
+                    Acompanhamento
+                </a>
+
+                <!-- HISTÓRICO -->
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/ocorrencias/historico}">
+                    Histórico
+                </a>
+
+                <!-- NOTIFICAÇÕES -->
+                <a sec:authorize="hasAnyRole('ADMIN','OPERADOR')" th:href="@{/notificacoes}">
+                    Notificações
+                </a>
+
+                <!-- HOSPITAIS -->
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/hospitais}">
+                    Hospitais
+                </a>
+
+                <!-- ENCAMINHAMENTOS -->
+                <a sec:authorize="hasAnyRole('ADMIN','OPERADOR')" th:href="@{/encaminhamentos}">
+                    Encaminhamentos
+                </a>
+
+                <!-- GERENCIAMENTO DE USUÁRIOS -->
+                <a sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/usuarios}">
+                    Usuários
+                </a>
+
+            </nav>
+
+            <!-- SAIR -->
+            <form class="form-sair"
+                  th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="botao-sair">
+                    Sair
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+</body>
+</html>

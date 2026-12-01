@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Usuário | SIGESAMU</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-interna pagina-usuarios pagina-editar-usuario">
+
+    <!-- MENU REUTILIZÁVEL -->
+    <header th:replace="~{fragments/menu :: cabecalhoInterno}">
+    </header>
+
+    <main class="container conteudo-interno">
+
+        <div class="titulo-pagina">
+
+            <span class="subtitulo">
+                ADMINISTRAÇÃO DO SISTEMA
+            </span>
+
+            <h1>Editar Usuário</h1>
+
+            <p>
+                Atualize os dados e gerencie
+                a senha de acesso.
+            </p>
+
+        </div>
+
+        <!-- MENSAGENS -->
+        <div class="mensagem-erro"
+             th:if="${param.erro}">
+            Não foi possível salvar as alterações.
+            Verifique os dados ou as proteções administrativas.
+        </div>
+
+        <div class="mensagem-erro"
+             th:if="${param.erroSenha}">
+            Não foi possível redefinir a senha.
+            Confira se as senhas são iguais e válidas.
+        </div>
+
+        <div class="mensagem-sucesso"
+             th:if="${param.senhaAtualizada}">
+            Senha atualizada com sucesso!
+        </div>
+
+        <!-- EDITAR DADOS -->
+        <section class="painel-formulario painel-usuarios">
+
+            <h2>
+                Usuário
+                <span th:text="|#${usuario.id}|">#1</span>
+            </h2>
+
+            <form th:action="@{/usuarios/atualizar/{id}(id=${usuario.id})}"
+                  method="post"
+                  class="formulario-usuarios">
+
+                <div class="grade-usuarios">
+
+                    <div class="campo-usuario">
+
+                        <label for="nome">
+                            Nome completo *
+                        </label>
+
+                        <input type="text"
+                               id="nome"
+                               name="nome"
+                               th:value="${usuario.nome}"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="campo-usuario">
+
+                        <label for="email">
+                            E-mail *
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               th:value="${usuario.email}"
+                               th:readonly="${propriaConta}"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="campo-usuario">
+
+                        <label for="perfil">
+                            Perfil de acesso *
+                        </label>
+
+                        <select id="perfil"
+                                name="perfil"
+                                th:disabled="${propriaConta}"
+                                required>
+
+                            <option value="ATENDENTE"
+                                    th:selected="${usuario.perfil == 'ATENDENTE'}">
+                                Atendente
+                            </option>
+
+                            <option value="OPERADOR"
+                                    th:selected="${usuario.perfil == 'OPERADOR'}">
+                                Operador
+                            </option>
+
+                            <option value="ADMIN"
+                                    th:selected="${usuario.perfil == 'ADMIN'}">
+                                Administrador
+                            </option>
+
+                        </select>
+
+                        <!-- MANTER PERFIL DA PRÓPRIA CONTA -->
+                        <input type="hidden"
+                               name="perfil"
+                               th:if="${propriaConta}"
+                               th:value="${usuario.perfil}">
+                    </div>
+
+                    <div class="campo-usuario">
+
+                        <label>Status atual</label>
+
+                        <div class="campo-status-edicao"
+                             th:text="${usuario.ativo
+                                 ? 'Ativo'
+                                 : 'Inativo'}">
+                            Ativo
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="observacao-usuarios"
+                   th:if="${propriaConta}">
+                    Por segurança, não é permitido
+                    alterar seu próprio e-mail ou perfil
+                    nesta tela.
+                </p>
+
+                <div class="acoes-usuarios">
+
+                    <a th:href="@{/usuarios}"
+                       class="botao botao-secundario">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Salvar Alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- REDEFINIR SENHA -->
+        <section class="painel-formulario painel-usuarios">
+
+            <h2>Redefinir Senha</h2>
+
+            <p class="descricao-usuarios">
+                Defina uma nova senha para este usuário.
+                A senha será protegida com BCrypt.
+            </p>
+
+            <form th:action="@{/usuarios/senha/{id}(id=${usuario.id})}"
+                  method="post"
+                  class="formulario-usuarios">
+
+                <div class="grade-usuarios">
+
+                    <div class="campo-usuario">
+
+                        <label for="novaSenha">
+                            Nova senha *
+                        </label>
+
+                        <input type="password"
+                               id="novaSenha"
+                               name="novaSenha"
+                               minlength="8"
+                               autocomplete="new-password"
+                               placeholder="Mínimo de 8 caracteres"
+                               required>
+                    </div>
+
+                    <div class="campo-usuario">
+
+                        <label for="confirmarSenha">
+                            Confirmar nova senha *
+                        </label>
+
+                        <input type="password"
+                               id="confirmarSenha"
+                               name="confirmarSenha"
+                               minlength="8"
+                               autocomplete="new-password"
+                               placeholder="Repita a nova senha"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="acoes-usuarios">
+
+                    <button type="submit"
+                            class="btn-salvar">
+                        Redefinir Senha
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <div class="acoes-usuarios">
+            <a th:href="@{/usuarios}"
+               class="botao botao-secundario">
+                Voltar aos Usuários
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <strong>SIGESAMU</strong>
+            <span>Sistema de Gestão do SAMU</span>
+        </div>
+    </footer>
+
+</body>
+</html>
